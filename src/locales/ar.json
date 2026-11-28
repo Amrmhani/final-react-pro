@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "shop": "المتجر",
+    "collections": "المجموعات",
+    "about": "من نحن",
+    "contact": "اتصل بنا",
+    "login": "تسجيل الدخول",
+    "logout": "تسجيل الخروج",
+    "search": "ابحث...",
+    "switchLanguage": "English"
+  },
+  "home": {
+    "categories": "التصنيفات",
+    "products": "المنتجات",
+    "localStoragiesError": "فشل تحميل التصنيفات",
+    "footer": "التذييل"
+  },
+  "products": {
+    "addToCart": "أضف إلى السلة",
+    "adding": "جارٍ الإضافة...",
+    "instock": "متوفر في المخزون",
+    "outStock": "غير متوفر في المخزون",
+    "reviews": "التقييمات",
+    "noReviews": "لا توجد تقييمات حتى الآن"
+  }
+}
