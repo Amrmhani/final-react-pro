@@ -100,6 +100,9 @@ const toggleLanguage = useLanguageStore((state)=>state.toggleLanguage);
           {mode === 'light' ? <DarkModeIcon /> : <LightModeIcon />}
         </IconButton>
         </Tooltip>
+        <Button onClick={toggleLanguage}>
+         {language == "en"?"العربية" :"English"}
+        </Button>
       </Toolbar>
     </AppBar>
   )
