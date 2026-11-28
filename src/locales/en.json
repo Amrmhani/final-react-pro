@@ -1,0 +1,27 @@
+{
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "collections": "Collections",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Login",
+    "logout": "Logout",
+    "search": "Search...",
+    "switchLanguage": "العربية"
+  },
+  "home": {
+    "categories": "Categories",
+    "products": "Products",
+    "localStoragiesError":"Failed to load categories",
+    "footer": "Footer"
+  },
+  "products":{
+    "addToCart":"Add To Cart",
+    "adding":"Adding...",
+    "instock":"In Stock",
+    "outStock":"Out of Stock",
+    "reviews":"Reviews",
+    "noReviews":"No Reviews Yet"
+  }
+}
