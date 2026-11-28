@@ -9,9 +9,11 @@ import {
 
 import { useCategories } from "../../hooks/UseCategories";
 import Categoryitem from "./Categoryitem";
+import { useTranslation } from "react-i18next";
 
 export default function Categories() {
   const { data, isPending, isError } = useCategories();
+  const {t} = useTranslation();
 
   if (isPending) {
     return <CircularProgress />;
@@ -32,7 +34,7 @@ export default function Categories() {
         component="h2"
         sx={{ mb: 2 }}
       >
-        Categories
+        {t("home.categories")}
       </Typography>
 
       <Box sx={{ display: "grid", gap: 2,
