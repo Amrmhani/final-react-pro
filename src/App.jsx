@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { use, useEffect } from 'react';
 import { RouterProvider } from 'react-router-dom';
 import router from './router';
 import {
@@ -10,13 +10,21 @@ import CssBaseline  from '@mui/material/CssBaseline';
 import { getTheme } from './theme';
 import { useThemeStore } from './store/themeStore';
 import { ThemeProvider } from '@mui/material/styles';
+import { useLanguageStore } from './store/languageStore';
 
 const queryClient = new QueryClient();
 
 export default function App() {
 const mode = useThemeStore((state)=>state.mode);
 const theme = getTheme(mode);
-console.log(`mode :${mode}`);
+
+const language = useLanguageStore((state)=>state.language);
+
+
+useEffect(()=>{
+i18n.changeLanguage(language);
+},[language])
+
 
   return (
     <>
