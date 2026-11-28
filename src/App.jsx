@@ -24,6 +24,8 @@ const language = useLanguageStore((state)=>state.language);
 
 useEffect(()=>{
 i18n.changeLanguage(language);
+document.documentElement.dir = language == "ar" ?"rtl":"ltr";
+document.documentElement.lang=language;
 },[language])
 
 
