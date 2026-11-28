@@ -11,6 +11,7 @@ import { getTheme } from './theme';
 import { useThemeStore } from './store/themeStore';
 import { ThemeProvider } from '@mui/material/styles';
 import { useLanguageStore } from './store/languageStore';
+import i18n from './i18';
 
 const queryClient = new QueryClient();
 
