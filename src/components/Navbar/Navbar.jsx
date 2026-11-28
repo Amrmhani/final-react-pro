@@ -12,6 +12,7 @@ import { useAuthstore } from '../../store/useAuthStore';
 import { useThemeStore } from '../../store/themeStore';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
+import { useLanguageStore } from '../../store/languageStore';
 
 export default function Navbar() {
   const Search = styled('div')(({ theme }) => ({
@@ -58,6 +59,9 @@ export default function Navbar() {
   const logout = useAuthstore((state) => state.logout);
   const toggleMode = useThemeStore((state) => state.toggleMode);
   const mode = useThemeStore((state) => state.mode);
+
+const language = useLanguageStore((state)=>state.language);
+const toggleLanguage = useLanguageStore((state)=>state.toggleLanguage);
 
   return (
     <AppBar position="static">
