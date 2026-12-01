@@ -12,6 +12,7 @@ import CustomButton from "../../components/UI/Button/Button";
 import LoginSidePanel from "../../components/LoginSidePanel/LoginSidePanel";
 import { useAuthstore } from "../../store/useAuthStore";
 import { useLanguageStore } from "../../store/languageStore";
+import { useTranslation } from "react-i18next";
 
 export default function Register() {
 
@@ -25,6 +26,8 @@ export default function Register() {
 
     const language = useLanguageStore((state) => state.language);
     const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
+
+    const { t } = useTranslation();
 
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
         resolver: yupResolver(loginSchema), mode: "onBlur"
@@ -144,11 +147,11 @@ export default function Register() {
                                     lineHeight: 1.2,
                                 }}
                             >
-                                Welcome back
+                                {t("login.welcomeBack")}
                             </Typography>
 
                             <Typography className="font-secondery" sx={{ fontSize: { xs: 12, sm: 14, md: 16 }, mt: 0.5, }}>
-                                Sign in to your account
+                                {t("login.subtitle")}
                             </Typography>
                         </Box>
 
@@ -163,7 +166,7 @@ export default function Register() {
                             onSubmit={handleSubmit(onSubmit)}
                         >
                             <TextField
-                                label="Email address"
+                                label={t("login.emailAddress")}
                                 fullWidth
                                 {...register("email")}
                                 error={!!errors.email}
@@ -185,12 +188,12 @@ export default function Register() {
                                         textDecoration: "none",
                                     }}
                                 >
-                                    Forgot password?
+                                    {t("login.forgotPassword")}
                                 </RouterLink>
                             </Box>
 
                             <TextField
-                                label="Password"
+                                label={t("login.password")}
                                 type="password"
                                 fullWidth
                                 {...register("password")}
@@ -216,7 +219,7 @@ export default function Register() {
                                 }
                                 disabled={isSubmitting}
                             >
-                                {isSubmitting ? "Loading..." : "Login"}
+                               {isSubmitting ? t("login.loading") : t("login.loginButton")}
                             </CustomButton>
 
                             <Typography
@@ -227,9 +230,9 @@ export default function Register() {
                                     textAlign: "center",
                                 }}
                             >
-                                Don't have an account?{" "}
+                                {t("login.noAccount")}{" "}
                                 <RouterLink to="/register" style={{ color: "#4E45D5" }}>
-                                    Create one
+                                    {t("login.createAccount")}
                                 </RouterLink>
                             </Typography>
                         </Box>
