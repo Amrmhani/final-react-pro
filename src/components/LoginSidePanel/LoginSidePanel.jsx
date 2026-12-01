@@ -209,12 +209,30 @@ const LoginSidePanel = () => {
             <Paper
                 elevation={0}
                 sx={{
-                    mt: 3,
-                    p: 1.8,
-                    maxWidth: 370,
+                    mt: {
+                        xs: 2,
+                        sm: 2.5,
+                        md: 3,
+                    },
+                    p: {
+                        xs: 1.2,
+                        sm: 1.5,
+                        md: 1.8,
+                    },
+                    width: "100%",
+                    maxWidth: {
+                        xs: "100%",
+                        sm: 370,
+                        md: 370,
+                    },
+                    boxSizing: "border-box",
                     display: "flex",
                     alignItems: "center",
-                    gap: 1.5,
+                    gap: {
+                        xs: 1,
+                        sm: 1.2,
+                        md: 1.5,
+                    },
                     bgcolor: "rgba(255,255,255,0.07)",
                     borderRadius: 2,
                     color: "#FFFFFF",
@@ -222,8 +240,16 @@ const LoginSidePanel = () => {
             >
                 <Box
                     sx={{
-                        width: 48,
-                        height: 48,
+                        width: {
+                            xs: 40,
+                            sm: 44,
+                            md: 48,
+                        },
+                        height: {
+                            xs: 40,
+                            sm: 44,
+                            md: 48,
+                        },
                         flexShrink: 0,
                         borderRadius: 1,
                         overflow: "hidden",
@@ -250,7 +276,11 @@ const LoginSidePanel = () => {
                         <Typography
                             className="font-secondery"
                             sx={{
-                                fontSize: 10,
+                                fontSize: {
+                                    xs: 9,
+                                    sm: 10,
+                                    md: 10,
+                                },
                                 fontWeight: 700,
                                 color: "#C6C4E5",
                                 letterSpacing: 0.66,
@@ -265,7 +295,11 @@ const LoginSidePanel = () => {
                     <Typography
                         className="font-Primary"
                         sx={{
-                            fontSize: 11,
+                            fontSize: {
+                                xs: 10,
+                                sm: 11,
+                                md: 11,
+                            },
                             fontWeight: 600,
                             mt: 0.5,
                         }}
