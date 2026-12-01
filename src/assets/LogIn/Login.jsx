@@ -1,7 +1,7 @@
 
 import { Box, Container, TextField, Typography, Button, Alert } from "@mui/material";
 import Icon from "./Icon.png";
-import { useEffect, useState } from "react";
+import {  useState } from "react";
 import { Link as RouterLink, useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 
@@ -14,13 +14,8 @@ import { useAuthstore } from "../../store/useAuthStore";
 
 export default function Register() {
 
-    useEffect(() => {
-        document.body.style.overflow = "hidden";
+    
 
-        return () => {
-            document.body.style.overflow = "";
-        };
-    }, []);
     const navigate = useNavigate();
     const login = useAuthstore((state) => state.login);
     const [serverError, setServerError] = useState(null);
