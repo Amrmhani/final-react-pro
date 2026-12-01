@@ -50,155 +50,177 @@ export default function Register() {
                 minHeight: "100vh",
                 width: "100%",
                 display: "flex",
-                flexDirection: { xs: "column", md: "row" },
+                justifyContent: "center",
+                alignItems: "center",
+                boxSizing: "border-box",
+                backgroundColor: "#FAF8FF",
+                p: { xs: 0, md: 2 }
             }}
         >
             <Box
                 sx={{
-                    width: { xs: "100%", md: "50%", },
-                    minHeight: { xs: "auto", md: "100vh", },
-                    display: "block",
-
-                }}
-            >
-                <LoginSidePanel />
-            </Box>
-
-            <Box
-                sx={{
-                    flex: 1,
+                    width: "100%",
+                    maxWidth: 1200,
+                    minHeight: { xs: "100vh", md: 535 },
+                    height: { xs: "auto", md: 727 },
                     display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    px: { xs: 2, md: 4 },
-                    py: 4,
+                    flexDirection: { xs: "column", md: "row" },
+                    borderRadius: { xs: 0, md: 1.5 },
+                    overflow: "hidden",
+                    boxShadow: { xs: "none", md: "0 8px 25px rgba(0,0,0,0.12)" },
+                    backgroundColor: "#FFFFFF",
+
                 }}
             >
-                <Container
-                    maxWidth={false}
+                <Box
                     sx={{
-                        width: "100%",
-                        maxWidth: 448,
-                        p: 0,
-                        m: 0,
+                        width: { xs: "100%", md: "55%" },
+                        minHeight: { xs: "auto", md: 535 },
+                        display: "block",
                     }}
                 >
-                    <Box
+                    <LoginSidePanel />
+                </Box>
+
+                <Box
+                    sx={{
+                        width: { xs: "100%", md: "45%" },
+                        flex: { xs: "none", md: 1 },
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        px: { xs: 2.5, sm: 3, md: 4 },
+                        py: { xs: 4, md: 3 },
+                        boxSizing: "border-box",
+                    }}
+                >
+                    <Container
+                        maxWidth={false}
                         sx={{
-                            display: "flex",
-                            justifyContent: "flex-end",
-                            mb: { xs: 3, sm: 4 },
+                            width: "100%",
+                            maxWidth: 540,
+                            p: 0,
+                            m: 0,
                         }}
                     >
-                        <Button
-                            onClick={toggleLanguage}
-                            sx={{
-                                color: "inherit",
-                                textTransform: "none",
-                                fontWeight: 600,
-                            }}
-                        >
-                            {language === "en" ? "العربية" : "English"}
-                        </Button>
-                    </Box>
-                    <Box sx={{ mb: 5 }}>
-                        <Typography
-                            className="font-Primary"
-                            sx={{
-                                fontSize: { xs: 20, sm: 30, md: 40 },
-                                lineHeight: 1.2,
-                            }}
-                        >
-                            Welcome back
-                        </Typography>
-
-                        <Typography className="font-secondery" sx={{ fontSize: { xs: 12, sm: 14, md: 16 }, mt: 0.5, }}>
-                            Sign in to your account
-                        </Typography>
-                    </Box>
-
-                    {serverError && (
-                        <Alert severity="error" sx={{ mb: 2 }}>
-                            {serverError}
-                        </Alert>
-                    )}
-
-                    <Box
-                        component="form"
-                        onSubmit={handleSubmit(onSubmit)}
-                    >
-                        <TextField
-                            label="Email address"
-                            fullWidth
-                            {...register("email")}
-                            error={!!errors.email}
-                            helperText={errors.email?.message}
-                        />
-
                         <Box
                             sx={{
                                 display: "flex",
                                 justifyContent: "flex-end",
-                                mt: { xs: 2, sm: 3, md: 7 },
-                                mb: 1,
+                                mb: { xs: 3, md: 3 },
                             }}
                         >
-                            <RouterLink
-                                to="/send-code"
-                                style={{
-                                    color: "#4E45D5",
-                                    textDecoration: "none",
+                            <Button
+                                onClick={toggleLanguage}
+                                sx={{
+                                    color: "#47464F",
+                                    textTransform: "none",
+                                    fontSize:12,
+                                    fontWeight: 500,
                                 }}
                             >
-                                Forgot password?
-                            </RouterLink>
+                                {language === "en" ? "العربية" : "English"}
+                            </Button>
+                        </Box>
+                        <Box sx={{ mb: 5 }}>
+                            <Typography
+                                className="font-Primary"
+                                sx={{
+                                    fontSize: { xs: 20, sm: 30, md: 40 },
+                                    lineHeight: 1.2,
+                                }}
+                            >
+                                Welcome back
+                            </Typography>
+
+                            <Typography className="font-secondery" sx={{ fontSize: { xs: 12, sm: 14, md: 16 }, mt: 0.5, }}>
+                                Sign in to your account
+                            </Typography>
                         </Box>
 
-                        <TextField
-                            label="Password"
-                            type="password"
-                            fullWidth
-                            {...register("password")}
-                            error={!!errors.password}
-                            helperText={errors.password?.message}
-                        />
+                        {serverError && (
+                            <Alert severity="error" sx={{ mb: 2 }}>
+                                {serverError}
+                            </Alert>
+                        )}
 
-                        <CustomButton
-                            type="submit"
-                            fullWidth
-                            sx={{
-                                height: 50,
-                                gap: 1,
-                                mt: 5,
-                            }}
-                            endIcon={
-                                <img
-                                    src={Icon}
-                                    alt="Icon"
-                                    width="12"
-                                    height="12"
-                                />
-                            }
-                            disabled={isSubmitting}
+                        <Box
+                            component="form"
+                            onSubmit={handleSubmit(onSubmit)}
                         >
-                            {isSubmitting ? "Loading..." : "Login"}
-                        </CustomButton>
+                            <TextField
+                                label="Email address"
+                                fullWidth
+                                {...register("email")}
+                                error={!!errors.email}
+                                helperText={errors.email?.message}
+                            />
 
-                        <Typography
-                            variant="Login-1"
-                            sx={{
-                                mt: { xs: 3, sm: 4, md: 5 },
-                                display: "block",
-                                textAlign: "center",
-                            }}
-                        >
-                            Don't have an account?{" "}
-                            <RouterLink to="/register" style={{ color: "#4E45D5" }}>
-                                Create one
-                            </RouterLink>
-                        </Typography>
-                    </Box>
-                </Container>
+                            <Box
+                                sx={{
+                                    display: "flex",
+                                    justifyContent: "flex-end",
+                                    mt: { xs: 2, sm: 3, md: 7 },
+                                    mb: 1,
+                                }}
+                            >
+                                <RouterLink
+                                    to="/send-code"
+                                    style={{
+                                        color: "#4E45D5",
+                                        textDecoration: "none",
+                                    }}
+                                >
+                                    Forgot password?
+                                </RouterLink>
+                            </Box>
+
+                            <TextField
+                                label="Password"
+                                type="password"
+                                fullWidth
+                                {...register("password")}
+                                error={!!errors.password}
+                                helperText={errors.password?.message}
+                            />
+
+                            <CustomButton
+                                type="submit"
+                                fullWidth
+                                sx={{
+                                    height: 50,
+                                    gap: 1,
+                                    mt: 5,
+                                }}
+                                endIcon={
+                                    <img
+                                        src={Icon}
+                                        alt="Icon"
+                                        width="12"
+                                        height="12"
+                                    />
+                                }
+                                disabled={isSubmitting}
+                            >
+                                {isSubmitting ? "Loading..." : "Login"}
+                            </CustomButton>
+
+                            <Typography
+                                variant="Login-1"
+                                sx={{
+                                    mt: { xs: 3, sm: 4, md: 5 },
+                                    display: "block",
+                                    textAlign: "center",
+                                }}
+                            >
+                                Don't have an account?{" "}
+                                <RouterLink to="/register" style={{ color: "#4E45D5" }}>
+                                    Create one
+                                </RouterLink>
+                            </Typography>
+                        </Box>
+                    </Container>
+                </Box>
             </Box>
         </Box>
     );
