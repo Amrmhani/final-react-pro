@@ -20,7 +20,7 @@ const LoginSidePanel = () => {
                 minHeight: { xs: 270, sm: 320, md: 535 },
                 height: { xs: "auto", md: "100%" },
                 boxSizing: "border-box",
-                p: { xs: 2.5, sm: 3, md: 6 },
+                p: { xs: 2.5, sm: 3, md: 4 },
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "flex-start",
@@ -132,7 +132,7 @@ const LoginSidePanel = () => {
                     maxWidth: 532,
                     display: "flex",
                     flexDirection: "column",
-                    mt: { xs: 4, sm: 5, md: 10 },
+                    mt: { xs: 4, sm: 5, md: 5 },
                 }}
             >
                 <Typography
