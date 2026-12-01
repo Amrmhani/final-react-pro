@@ -170,12 +170,20 @@ const LoginSidePanel = () => {
                 <Typography
                     className="font-Primary"
                     sx={{
-                        mt: 2,
+                        mt: { xs: 1.5, sm: 2, md: 2 },
                         width: "100%",
                         maxWidth: 500,
                         color: "#BDBCE0",
-                        fontSize: 18,
-                        lineHeight: 1.65,
+                        fontSize: {
+                            xs: 12,
+                            sm: 14,
+                            md: 18,
+                        },
+                        lineHeight: {
+                            xs: 1.5,
+                            sm: 1.6,
+                            md: 1.65,
+                        },
                         fontWeight: 400,
                     }}
                 >
