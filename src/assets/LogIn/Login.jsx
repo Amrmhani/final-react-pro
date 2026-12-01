@@ -108,15 +108,29 @@ export default function Register() {
                                 display: "flex",
                                 justifyContent: "flex-end",
                                 mb: { xs: 3, md: 3 },
+                                width: "100%",
                             }}
                         >
                             <Button
                                 onClick={toggleLanguage}
                                 sx={{
-                                    color: "#47464F",
+                                    color: "#131B2E",
                                     textTransform: "none",
-                                    fontSize:12,
-                                    fontWeight: 500,
+                                    fontSize: 12,
+                                    fontWeight: 700,
+                                    border: "1px solid #E5E5EF",
+                                    borderRadius: "20px",
+                                    px: 2,
+                                    py: 0.7,
+                                    minWidth: "auto",
+                                    backgroundColor: "#FFFFFF",
+                                    boxShadow: "0 2px 6px rgba(0,0,0,0.05)",
+                                    transition: "all 0.2s ease",
+                                    "&:hover": {
+                                        backgroundColor: "#F5F4FF",
+                                        borderColor: "#4E45D5",
+                                        color: "#4E45D5",
+                                    },
                                 }}
                             >
                                 {language === "en" ? "العربية" : "English"}
