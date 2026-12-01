@@ -132,16 +132,24 @@ const LoginSidePanel = () => {
                     maxWidth: 532,
                     display: "flex",
                     flexDirection: "column",
-                    mt: 10,
+                    mt: { xs: 4, sm: 5, md: 10 },
                 }}
             >
                 <Typography
                     className="font-Primary"
                     component="h1"
                     sx={{
-                        fontSize: 56,
+                        fontSize: {
+                            xs: 28,
+                            sm: 36,
+                            md: 56,
+                        },
                         lineHeight: 1.12,
-                        letterSpacing: "-1.68px",
+                        letterSpacing: {
+                            xs: "-0.5px",
+                            sm: "-1px",
+                            md: "-1.68px",
+                        },
                         fontWeight: 750,
                     }}
                 >
