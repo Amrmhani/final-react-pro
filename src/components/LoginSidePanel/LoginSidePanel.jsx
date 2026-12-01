@@ -170,21 +170,34 @@ const LoginSidePanel = () => {
                 <Typography
                     className="font-Primary"
                     sx={{
-                        mt: { xs: 1.5, sm: 2, md: 2 },
+                        mt: {
+                            xs: 1.5,
+                            sm: 2,
+                            md: 2,
+                            lg: 2,
+                        },
                         width: "100%",
-                        maxWidth: 500,
+                        maxWidth: {
+                            xs: "100%",
+                            sm: 450,
+                            md: 500,
+                            lg: 500,
+                        },
                         color: "#BDBCE0",
                         fontSize: {
                             xs: 12,
                             sm: 14,
-                            md: 18,
+                            md: 16,
+                            lg: 18,
                         },
                         lineHeight: {
                             xs: 1.5,
                             sm: 1.6,
-                            md: 1.65,
+                            md: 1.6,
+                            lg: 1.65,
                         },
                         fontWeight: 400,
+
                     }}
                 >
                     Join IndigoStore today. Secure authentication keeps
