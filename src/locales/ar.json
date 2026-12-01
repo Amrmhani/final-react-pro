@@ -23,5 +23,42 @@
     "outStock": "غير متوفر في المخزون",
     "reviews": "التقييمات",
     "noReviews": "لا توجد تقييمات حتى الآن"
+  },
+   "login": {
+    "welcomeBack": "مرحباً بعودتك",
+    "subtitle": "سجّل الدخول إلى حسابك",
+    "emailAddress": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "forgotPassword": "هل نسيت كلمة المرور؟",
+    "loginButton": "تسجيل الدخول",
+    "loading": "جارٍ التحميل...",
+    "noAccount": "ليس لديك حساب؟",
+    "createAccount": "أنشئ حساباً",
+    "loginFailed": "فشل تسجيل الدخول",
+
+    "brand": "IndigoStore",
+    "brandSubtitle": "مجموعة مختارة بعناية",
+    "catalogVersion": "كتالوج مختار v4.2",
+
+    "heroTitle": "كل ما تحتاجه،",
+    "heroHighlight": "في مكان واحد.",
+    "heroDescription": "انضم إلى IndigoStore اليوم. يضمن نظام المصادقة الآمن حماية طلباتك ومجموعاتك وطرق الدفع الخاصة بك باستخدام التشفير الشامل.",
+
+    "productTitle": "أساسيات التصميم المعماري",
+    "productDescription": "تشكيلة الربيع الجديدة جاهزة للشحن",
+
+    "verifiedSecurity": "أمان موثّق",
+    "encryptedSessions": "جلسات مشفّرة من الطرف إلى الطرف",
+
+    "secureEntry": "دخول آمن",
+    "simulateError": "محاكاة خطأ",
+    "tlsStatus": "TLS 1.3 نشط",
+
+    "footer": {
+      "copyright": "© 2025 IndigoStore Inc.",
+      "privacy": "الخصوصية",
+      "terms": "الشروط والأحكام",
+      "support": "الدعم"
+    }
   }
 }
