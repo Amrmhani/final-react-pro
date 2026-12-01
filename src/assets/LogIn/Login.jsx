@@ -82,12 +82,15 @@ export default function Register() {
                     <Box sx={{ mb: 5 }}>
                         <Typography
                             className="font-Primary"
-                            sx={{ fontSize: 40 }}
+                            sx={{
+                                fontSize: { xs: 20, sm: 30, md: 40 },
+                                lineHeight: 1.2,
+                            }}
                         >
                             Welcome back
                         </Typography>
 
-                        <Typography className=".Inter-login">
+                        <Typography className="font-secondery" sx={{ fontSize: { xs: 12, sm: 14, md: 16 }, mt:0.5 , }}>
                             Sign in to your account
                         </Typography>
                     </Box>
@@ -114,7 +117,7 @@ export default function Register() {
                             sx={{
                                 display: "flex",
                                 justifyContent: "flex-end",
-                                mt: {xs: 2, sm: 3, md: 7},
+                                mt: { xs: 2, sm: 3, md: 7 },
                                 mb: 1,
                             }}
                         >
@@ -162,7 +165,7 @@ export default function Register() {
                         <Typography
                             variant="Login-1"
                             sx={{
-                                mt: {xs:3 , sm:4 , md:5},
+                                mt: { xs: 3, sm: 4, md: 5 },
                                 display: "block",
                                 textAlign: "center",
                             }}
