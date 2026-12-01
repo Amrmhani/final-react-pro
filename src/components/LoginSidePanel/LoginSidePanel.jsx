@@ -11,8 +11,12 @@ import registerpicture from "../../assets/Pictures/register.png";
 import Logo from "../../assets/Icons/Logo.png";
 import ShieldIcon from "../../assets/Icons/Login-shield.png";
 import LockIcon from "../../assets/Icons/lock-icon.png";
+import { useTranslation } from "react-i18next";
+
 
 const LoginSidePanel = () => {
+    const { t } = useTranslation();
+
     return (
         <Box
             sx={{
@@ -84,7 +88,8 @@ const LoginSidePanel = () => {
                                 fontWeight: 700,
                             }}
                         >
-                            IndigoStore
+                                {t("login.brand")}
+
                         </Typography>
 
                         <Typography
@@ -95,7 +100,7 @@ const LoginSidePanel = () => {
                                 color: "#C4C1FB",
                             }}
                         >
-                            CURATED RESERVE
+                            {t("login.brandSubtitle")}
                         </Typography>
                     </Box>
                 </Stack>
@@ -113,7 +118,7 @@ const LoginSidePanel = () => {
                             }}
                         />
                     }
-                    label="Curated Catalog v4.2"
+                    label={t("login.catalogVersion")}
                     sx={{
                         width: 175,
                         height: 24,
@@ -153,7 +158,7 @@ const LoginSidePanel = () => {
                         fontWeight: 750,
                     }}
                 >
-                    Everything you need,
+                   {t("login.heroTitle")}
 
                     <Box
                         className="font-Primary"
@@ -163,7 +168,7 @@ const LoginSidePanel = () => {
                             color: "#AAA5F5",
                         }}
                     >
-                        in one place.
+                        {t("login.heroHighlight")}
                     </Box>
                 </Typography>
 
@@ -200,9 +205,8 @@ const LoginSidePanel = () => {
 
                     }}
                 >
-                    Join IndigoStore today. Secure authentication keeps
-                    your orders, curations, and payment methods protected
-                    with end-to-end encryption.
+                        {t("login.heroDescription")}
+
                 </Typography>
             </Box>
 
@@ -286,7 +290,8 @@ const LoginSidePanel = () => {
                                 letterSpacing: 0.66,
                             }}
                         >
-                            Architectural Essentials
+                             {t("login.productTitle")}
+
                         </Typography>
 
 
@@ -304,7 +309,7 @@ const LoginSidePanel = () => {
                             mt: 0.5,
                         }}
                     >
-                        New Spring allocation ready for dispatch
+                        {t("login.productDescription")}
                     </Typography>
 
 
@@ -349,7 +354,7 @@ const LoginSidePanel = () => {
                             color: "#FFFFFF",
                         }}
                     >
-                        Verified Security
+                        {t("login.verifiedSecurity")}
                     </Typography>
                 </Box>
 
@@ -382,7 +387,7 @@ const LoginSidePanel = () => {
                             color: "#FFFFFF",
                         }}
                     >
-                        End-to-end encrypted sessions
+                        {t("login.encryptedSessions")}
                     </Typography>
                 </Box>
             </Stack>
