@@ -23,5 +23,36 @@
     "outStock":"Out of Stock",
     "reviews":"Reviews",
     "noReviews":"No Reviews Yet"
+  },
+   "login": {
+    "welcomeBack": "Welcome back",
+    "subtitle": "Sign in to your account",
+    "emailAddress": "Email address",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "loginButton": "Login",
+    "loading": "Loading...",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Create one",
+    "loginFailed": "Login failed",
+    "brand": "IndigoStore",
+    "brandSubtitle": "CURATED RESERVE",
+    "catalogVersion": "Curated Catalog v4.2",
+    "heroTitle": "Everything you need,",
+    "heroHighlight": "in one place.",
+    "heroDescription": "Join IndigoStore today. Secure authentication keeps your orders, curations, and payment methods protected with end-to-end encryption.",
+    "productTitle": "Architectural Essentials",
+    "productDescription": "New Spring allocation ready for dispatch",
+    "verifiedSecurity": "Verified Security",
+    "encryptedSessions": "End-to-end encrypted sessions",
+    "secureEntry": "SECURE ENTRY",
+    "simulateError": "Simulate Error",
+    "tlsStatus": "TLS 1.3 ACTIVE",
+    "footer": {
+      "copyright": "© 2025 IndigoStore Inc.",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "support": "Support"
+    }
   }
 }
