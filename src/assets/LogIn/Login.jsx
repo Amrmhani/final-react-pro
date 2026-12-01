@@ -11,6 +11,7 @@ import axios from "axios";
 import CustomButton from "../../components/UI/Button/Button";
 import LoginSidePanel from "../../components/LoginSidePanel/LoginSidePanel";
 import { useAuthstore } from "../../store/useAuthStore";
+import { useLanguageStore } from "../../store/languageStore";
 
 export default function Register() {
 
@@ -21,6 +22,9 @@ export default function Register() {
     const [serverError, setServerError] = useState(null);
     const [succes, setsucces] = useState(false);
 
+
+    const language = useLanguageStore((state) => state.language);
+    const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
 
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
         resolver: yupResolver(loginSchema), mode: "onBlur"
@@ -79,6 +83,24 @@ export default function Register() {
                         m: 0,
                     }}
                 >
+                    <Box
+                        sx={{
+                            display: "flex",
+                            justifyContent: "flex-end",
+                            mb: { xs: 3, sm: 4 },
+                        }}
+                    >
+                        <Button
+                            onClick={toggleLanguage}
+                            sx={{
+                                color: "inherit",
+                                textTransform: "none",
+                                fontWeight: 600,
+                            }}
+                        >
+                            {language === "en" ? "العربية" : "English"}
+                        </Button>
+                    </Box>
                     <Box sx={{ mb: 5 }}>
                         <Typography
                             className="font-Primary"
@@ -90,7 +112,7 @@ export default function Register() {
                             Welcome back
                         </Typography>
 
-                        <Typography className="font-secondery" sx={{ fontSize: { xs: 12, sm: 14, md: 16 }, mt:0.5 , }}>
+                        <Typography className="font-secondery" sx={{ fontSize: { xs: 12, sm: 14, md: 16 }, mt: 0.5, }}>
                             Sign in to your account
                         </Typography>
                     </Box>

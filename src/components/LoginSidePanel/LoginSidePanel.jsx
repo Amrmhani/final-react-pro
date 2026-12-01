@@ -17,7 +17,7 @@ const LoginSidePanel = () => {
         <Box
             sx={{
                 width: "100%",
-                minHeight: { xs: 270, sm: 320, md: 710 },
+                minHeight: { xs: 270, sm: 320, md: 535 },
                 height: { xs: "auto", md: "100%" },
                 boxSizing: "border-box",
                 p: { xs: 2.5, sm: 3, md: 6 },
