@@ -312,21 +312,21 @@ const LoginSidePanel = () => {
             </Paper>
             <Stack
                 direction="row"
-                spacing={1.5}
+                spacing={{ xs: 1, sm: 1.5, md: 1.5 }}
                 sx={{
                     mt: "auto",
-                    pt: 3,
+                    pt: { xs: 2, sm: 2.5, md: 3 },
                     flexWrap: "wrap",
-                    gap: 1,
+                    gap: { xs: 1, sm: 1.2, md: 1 },
                 }}
             >
                 <Box
                     sx={{
                         display: "flex",
                         alignItems: "center",
-                        gap: 1,
-                        px: 1.5,
-                        py: 0.8,
+                        gap: { xs: 0.7, sm: 1 },
+                        px: { xs: 1, sm: 1.5 },
+                        py: { xs: 0.6, sm: 0.8 },
                         borderRadius: 2,
                         bgcolor: "rgba(255,255,255,0.09)",
                     }}
@@ -336,8 +336,8 @@ const LoginSidePanel = () => {
                         src={ShieldIcon}
                         alt="Verified Security"
                         sx={{
-                            width: 16,
-                            height: 16,
+                            width: { xs: 13, sm: 16 },
+                            height: { xs: 13, sm: 16 },
                             objectFit: "contain",
                         }}
                     />
@@ -345,7 +345,7 @@ const LoginSidePanel = () => {
                     <Typography
                         className="font-secondery"
                         sx={{
-                            fontSize: 12,
+                            fontSize: { xs: 10, sm: 11, md: 12 },
                             color: "#FFFFFF",
                         }}
                     >
@@ -357,9 +357,9 @@ const LoginSidePanel = () => {
                     sx={{
                         display: "flex",
                         alignItems: "center",
-                        gap: 1,
-                        px: 1.5,
-                        py: 0.8,
+                        gap: { xs: 0.7, sm: 1 },
+                        px: { xs: 1, sm: 1.5 },
+                        py: { xs: 0.6, sm: 0.8 },
                         borderRadius: 2,
                         bgcolor: "rgba(255,255,255,0.09)",
                     }}
@@ -369,8 +369,8 @@ const LoginSidePanel = () => {
                         src={LockIcon}
                         alt="Encrypted Sessions"
                         sx={{
-                            width: 16,
-                            height: 16,
+                            width: { xs: 13, sm: 16 },
+                            height: { xs: 13, sm: 16 },
                             objectFit: "contain",
                         }}
                     />
@@ -378,7 +378,7 @@ const LoginSidePanel = () => {
                     <Typography
                         className="font-secondery"
                         sx={{
-                            fontSize: 12,
+                            fontSize: { xs: 10, sm: 11, md: 12 },
                             color: "#FFFFFF",
                         }}
                     >
