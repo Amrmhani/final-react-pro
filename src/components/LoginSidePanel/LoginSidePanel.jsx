@@ -17,35 +17,36 @@ const LoginSidePanel = () => {
         <Box
             sx={{
                 width: "100%",
-                minHeight: 710,
-                height: "100%",
+                minHeight: { xs: 270, sm: 320, md: 710 },
+                height: { xs: "auto", md: "100%" },
                 boxSizing: "border-box",
-                p: { xs: 3, md: 6 },
+                p: { xs: 2.5, sm: 3, md: 6 },
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "flex-start",
                 color: "#FFFFFF",
-                borderRadius: 2,
+                borderRadius: { xs: 0, md: 2 },
                 background: `
-          radial-gradient(
-            ellipse at 15% 10%,
-            rgba(93, 83, 190, 0.35),
-            transparent 45%
-          ),
-          radial-gradient(
-            ellipse at 90% 85%,
-            rgba(63, 56, 145, 0.28),
-            transparent 40%
-          ),
-          #1E1B4B
+            radial-gradient(
+                ellipse at 15% 10%,
+                rgba(93, 83, 190, 0.35),
+                transparent 45%
+            ),
+            radial-gradient(
+                ellipse at 90% 85%,
+                rgba(63, 56, 145, 0.28),
+                transparent 40%
+            ),
+            #1E1B4B
         `,
             }}
         >
             <Stack
-                direction="column"
+                direction={{ xs: "row", md: "column" }}
+                alignItems={{ xs: "center", md: "flex-start" }}
+                justifyContent={{ xs: "space-between", md: "flex-start" }}
                 sx={{
-                    alignItems: "flex-start",
-                    gap: 2,
+                    gap: { xs: 1, md: 2 },
                 }}
             >
                 <Stack direction="row" alignItems="center" spacing={1.2}>
@@ -247,81 +248,81 @@ const LoginSidePanel = () => {
                 </Box>
             </Paper>
             <Stack
-  direction="row"
-  spacing={1.5}
-  sx={{
-    mt: "auto",
-    pt: 3,
-    flexWrap: "wrap",
-    gap: 1,
-  }}
->
-  <Box
-    sx={{
-      display: "flex",
-      alignItems: "center",
-      gap: 1,
-      px: 1.5,
-      py: 0.8,
-      borderRadius: 2,
-      bgcolor: "rgba(255,255,255,0.09)",
-    }}
-  >
-    <Box
-      component="img"
-      src={ShieldIcon}
-      alt="Verified Security"
-      sx={{
-        width: 16,
-        height: 16,
-        objectFit: "contain",
-      }}
-    />
+                direction="row"
+                spacing={1.5}
+                sx={{
+                    mt: "auto",
+                    pt: 3,
+                    flexWrap: "wrap",
+                    gap: 1,
+                }}
+            >
+                <Box
+                    sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 1,
+                        px: 1.5,
+                        py: 0.8,
+                        borderRadius: 2,
+                        bgcolor: "rgba(255,255,255,0.09)",
+                    }}
+                >
+                    <Box
+                        component="img"
+                        src={ShieldIcon}
+                        alt="Verified Security"
+                        sx={{
+                            width: 16,
+                            height: 16,
+                            objectFit: "contain",
+                        }}
+                    />
 
-    <Typography
-      className="font-secondery"
-      sx={{
-        fontSize: 12,
-        color: "#FFFFFF",
-      }}
-    >
-      Verified Security
-    </Typography>
-  </Box>
+                    <Typography
+                        className="font-secondery"
+                        sx={{
+                            fontSize: 12,
+                            color: "#FFFFFF",
+                        }}
+                    >
+                        Verified Security
+                    </Typography>
+                </Box>
 
-  <Box
-    sx={{
-      display: "flex",
-      alignItems: "center",
-      gap: 1,
-      px: 1.5,
-      py: 0.8,
-      borderRadius: 2,
-      bgcolor: "rgba(255,255,255,0.09)",
-    }}
-  >
-    <Box
-      component="img"
-      src={LockIcon}
-      alt="Encrypted Sessions"
-      sx={{
-        width: 16,
-        height: 16,
-        objectFit: "contain",
-      }}
-    />
+                <Box
+                    sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 1,
+                        px: 1.5,
+                        py: 0.8,
+                        borderRadius: 2,
+                        bgcolor: "rgba(255,255,255,0.09)",
+                    }}
+                >
+                    <Box
+                        component="img"
+                        src={LockIcon}
+                        alt="Encrypted Sessions"
+                        sx={{
+                            width: 16,
+                            height: 16,
+                            objectFit: "contain",
+                        }}
+                    />
 
-    <Typography
-      className="font-secondery"
-      sx={{
-        fontSize: 12,
-        color: "#FFFFFF",
-      }}
-    >
-      End-to-end encrypted sessions
-    </Typography>
-  </Box>
-</Stack>
+                    <Typography
+                        className="font-secondery"
+                        sx={{
+                            fontSize: 12,
+                            color: "#FFFFFF",
+                        }}
+                    >
+                        End-to-end encrypted sessions
+                    </Typography>
+                </Box>
+            </Stack>
         </Box>
     );
 };
