@@ -42,10 +42,11 @@ export default function SendCode() {
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
-                p: { xs: 0, sm: 2 },
+                p: { xs: 3, sm: 2 },
                 boxSizing: "border-box",
                 backgroundColor: "#F8F7FF",
             }}
+            
         >
             <Box
                 sx={{
@@ -66,7 +67,7 @@ export default function SendCode() {
             >
                 <Box
                     sx={{
-                       width: { xs: "auto", md: 493 },
+                        width: { xs: "auto", md: 493 },
                         minHeight: { xs: "auto", md: 535 },
                         display: "block",
                     }}
