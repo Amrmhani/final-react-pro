@@ -53,7 +53,7 @@ export default function SendCode() {
                     maxWidth: 1280,
                     minHeight: { xs: "auto", md: 727 },
                     display: "flex",
-                    flexDirection: { xs: "column", md: "row" },
+                    flexDirection: { xs: "column", sm: "row" },
                     borderRadius: { xs: 0, md: 1.5 },
                     overflow: "hidden",
                     boxShadow: {
