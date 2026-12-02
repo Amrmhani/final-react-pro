@@ -47,6 +47,14 @@ export default function Register() {
                 p: 2,
             }}
         >
+            <Box
+                sx={{
+                    display: { xs: "none", md: "flex" },
+                    minWidth: 0,
+                }}
+            >
+                <RegisterSidePanel />
+            </Box>
 
             <Box>
                 <Container sx={{
@@ -163,15 +171,6 @@ export default function Register() {
 
                     </Box>
                 </Container>
-            </Box>
-
-            <Box
-                sx={{
-                    display: { xs: "none", md: "flex" },
-                    minWidth: 0,
-                }}
-            >
-                <RegisterSidePanel />
             </Box>
 
         </Box>
