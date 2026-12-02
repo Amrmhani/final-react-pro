@@ -1,86 +1,71 @@
 
-import {
-    Box,
-    Stack,
-    Typography,
-    Paper,
-    Chip,
-} from "@mui/material";
-
-import registerpicture from "../../assets/Pictures/register.png";
+import { Box, Stack, Typography } from "@mui/material";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import Logo from "../../assets/Icons/Logo.png";
-import ShieldIcon from "../../assets/Icons/Login-shield.png";
-import LockIcon from "../../assets/Icons/lock-icon.png";
 
-const SendCodeSidePanel = () => {
+export default function SendCodeSidePanel() {
     return (
         <Box
             sx={{
                 width: "100%",
-                minHeight: 710,
+                minHeight: { xs: 560, sm: 650, md: 727 },
                 height: "100%",
                 boxSizing: "border-box",
-                p: { xs: 3, md: 6 },
+                p: {
+                    xs: 3,
+                    sm: 4,
+                    md: 6,
+                },
                 display: "flex",
                 flexDirection: "column",
-                justifyContent: "flex-start",
+                justifyContent: "space-between",
                 color: "#FFFFFF",
                 borderRadius: 2,
+                overflow: "hidden",
+                position: "relative",
                 background: `
-          radial-gradient(
-            ellipse at 15% 10%,
-            rgba(93, 83, 190, 0.35),
-            transparent 45%
-          ),
-          radial-gradient(
-            ellipse at 90% 85%,
-            rgba(63, 56, 145, 0.28),
-            transparent 40%
-          ),
-          #1E1B4B
-        `,
+                    radial-gradient(
+                        circle at 15% 10%,
+                        rgba(91, 79, 190, 0.35),
+                        transparent 40%
+                    ),
+                    radial-gradient(
+                        circle at 100% 100%,
+                        rgba(78, 69, 213, 0.35),
+                        transparent 35%
+                    ),
+                    #1E1B4B
+                `,
             }}
         >
-            <Stack
-                direction="column"
-                sx={{
-                    alignItems: "flex-start",
-                    gap: 2,
-                }}
-            >
-                <Stack direction="row" alignItems="center" spacing={1.2}>
+            <Box>
+                <Stack
+                    direction="row"
+                    alignItems="center"
+                    spacing={1.5}
+                >
                     <Box
+                        component="img"
+                        src={Logo}
+                        alt="Logo"
                         sx={{
-                            width: 30,
-                            height: 30,
-                            bgcolor: "#5146DF",
-                            borderRadius: 1,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            fontSize: 22,
-                            fontWeight: "bold",
+                            height: 44,
+                            width: 44,
+                            position: "relative",
+                            top: 2,
+                            flexShrink: 0,
+                            objectFit: "contain",
                         }}
-                    >
-                        <Box
-                            component="img"
-                            src={Logo}
-                            alt="Logo"
-                            sx={{
-                                height: 30,
-                                width: 30,
-                                position: "relative",
-                                top: 2,
-                            }}
-                        />
-                    </Box>
+                    />
 
                     <Box>
                         <Typography
                             className="font-Primary"
                             sx={{
-                                fontSize: 15,
+                                fontSize: 18,
                                 fontWeight: 700,
+                                lineHeight: 1.2,
                             }}
                         >
                             IndigoStore
@@ -89,241 +74,238 @@ const SendCodeSidePanel = () => {
                         <Typography
                             className="font-secondery"
                             sx={{
-                                fontSize: 9,
+                                fontSize: 10,
                                 letterSpacing: 0.8,
-                                color: "#C4C1FB",
+                                color: "#8D8AB9",
+                                mt: 0.3,
                             }}
                         >
-                            CURATED RESERVE
+                            AUTHENTICATION
                         </Typography>
                     </Box>
                 </Stack>
 
-                <Chip
-                    size="small"
-                    icon={
-                        <Box
-                            sx={{
-                                width: 6,
-                                height: 6,
-                                borderRadius: "50%",
-                                bgcolor: "#6860EF",
-                                ml: 1,
-                            }}
-                        />
-                    }
-                    label="Curated Catalog v4.2"
+                <Typography
+                    className="font-secondery"
                     sx={{
-                        width: 175,
-                        height: 24,
-                        color: "#C4C1FB",
-                        fontSize: 9,
-                        "& .MuiChip-icon": {
-                            mr: 0.5,
+                        mt: 2.5,
+                        fontSize: {
+                            xs: 12,
+                            sm: 13,
+                            md: 14,
                         },
-                    }}
-                />
-            </Stack>
-
-            <Box
-                sx={{
-                    width: "100%",
-                    maxWidth: 532,
-                    display: "flex",
-                    flexDirection: "column",
-                    mt: 10,
-                }}
-            >
-                <Typography
-                    className="font-Primary"
-                    component="h1"
-                    sx={{
-                        fontSize: 56,
-                        lineHeight: 1.12,
-                        letterSpacing: "-1.68px",
-                        fontWeight: 750,
+                        color: "#8D8AB9",
+                        lineHeight: 1.6,
                     }}
                 >
-                    Everything you need,
-
-                    <Box
-                        className="font-Primary"
-                        component="span"
-                        sx={{
-                            display: "block",
-                            color: "#AAA5F5",
-                        }}
-                    >
-                        in one place.
-                    </Box>
-                </Typography>
-
-                <Typography
-                    className="font-Primary"
-                    sx={{
-                        mt: 2,
-                        width: "100%",
-                        maxWidth: 500,
-                        color: "#BDBCE0",
-                        fontSize: 18,
-                        lineHeight: 1.65,
-                        fontWeight: 400,
-                    }}
-                >
-                    Join IndigoStore today. Secure authentication keeps
-                    your orders, curations, and payment methods protected
-                    with end-to-end encryption.
+                    Everything you need, in one place.
                 </Typography>
             </Box>
 
-            <Paper
-                elevation={0}
+            <Box
                 sx={{
-                    mt: 3,
-                    p: 1.8,
-                    maxWidth: 370,
                     display: "flex",
+                    flexDirection: "column",
                     alignItems: "center",
-                    gap: 1.5,
-                    bgcolor: "rgba(255,255,255,0.07)",
-                    borderRadius: 2,
-                    color: "#FFFFFF",
+                    justifyContent: "center",
+                    flex: 1,
+                    py: 4,
                 }}
             >
                 <Box
                     sx={{
-                        width: 48,
-                        height: 48,
-                        flexShrink: 0,
-                        borderRadius: 1,
-                        overflow: "hidden",
+                        width: {
+                            xs: 210,
+                            sm: 240,
+                            md: 250,
+                        },
+                        height: {
+                            xs: 210,
+                            sm: 240,
+                            md: 250,
+                        },
+                        position: "relative",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
                     }}
                 >
                     <Box
-                        component="img"
-                        src={registerpicture}
-                        alt="Autonomous Sync"
                         sx={{
-                            width: "100%",
-                            height: "100%",
-                            objectFit: "contain",
+                            position: "absolute",
+                            inset: 0,
+                            border: "1px dashed rgba(78,69,213,0.65)",
+                            borderRadius: "50%",
                         }}
                     />
-                </Box>
 
-                <Box sx={{ minWidth: 0 }}>
-                    <Stack
-                        direction="row"
-                        spacing={1}
-                        sx={{ flexWrap: "wrap" }}
+                    <Box
+                        sx={{
+                            position: "absolute",
+                            inset: "10%",
+                            border: "2px solid rgba(78,69,213,0.2)",
+                            borderRadius: "50%",
+                        }}
+                    />
+
+                    <Box
+                        sx={{
+                            position: "absolute",
+                            inset: "20%",
+                            border: "1px dashed rgba(78,69,213,0.5)",
+                            borderRadius: "50%",
+                        }}
+                    />
+
+                    <Box
+                        sx={{
+                            width: 114,
+                            height: 114,
+                            borderRadius: 2,
+                            backgroundColor: "#100D3D",
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            position: "relative",
+                            zIndex: 1,
+                            gap: 0.5,
+                        }}
                     >
+                        <Box
+                            sx={{
+                                width: 36,
+                                height: 36,
+                                borderRadius: 2,
+                                backgroundColor: "#29236F",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                mb: 0.5,
+                            }}
+                        >
+                            <VerifiedUserOutlinedIcon
+                                sx={{
+                                    fontSize: 21,
+                                    color: "#D5D2FF",
+                                }}
+                            />
+                        </Box>
+
                         <Typography
-                            className="font-secondery"
+                            className="font-Primary"
                             sx={{
                                 fontSize: 10,
                                 fontWeight: 700,
-                                color: "#C6C4E5",
-                                letterSpacing: 0.66,
+                                letterSpacing: 0.8,
                             }}
                         >
-                            Architectural Essentials
+                            256-BIT
                         </Typography>
 
+                        <Typography
+                            className="font-secondery"
+                            sx={{
+                                fontSize: 11,
+                                color: "#8986B5",
+                                textAlign: "center",
+                                lineHeight: 1.25,
+                            }}
+                        >
+                            Hardware
+                            <br />
+                            Encrypted
+                        </Typography>
+                    </Box>
+                </Box>
 
-                    </Stack>
+                <Box
+                    sx={{
+                        mt: 3.5,
+                        px: 1.8,
+                        py: 0.8,
+                        borderRadius: 5,
+                        backgroundColor: "#100D3D",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 1,
+                    }}
+                >
+                    <Box
+                        sx={{
+                            width: 7,
+                            height: 7,
+                            borderRadius: "50%",
+                            backgroundColor: "#D5D2FF",
+                        }}
+                    />
+
+                    <Typography
+                        className="font-secondery"
+                        sx={{
+                            fontSize: 11,
+                            color: "#FFFFFF",
+                            fontWeight: 500,
+                        }}
+                    >
+                        Multi-Factor Gateway v4.8
+                    </Typography>
+                </Box>
+            </Box>
+
+            <Box
+                sx={{
+                    width: "100%",
+                    maxWidth: 370,
+                    mx: "auto",
+                    p: 2.2,
+                    boxSizing: "border-box",
+                    borderRadius: 1,
+                    backgroundColor: "rgba(255,255,255,0.09)",
+                    backdropFilter: "blur(10px)",
+                }}
+            >
+                <Stack
+                    direction="row"
+                    alignItems="center"
+                    spacing={1}
+                >
+                    <LockOutlinedIcon
+                        sx={{
+                            fontSize: 15,
+                            color: "#D5D2FF",
+                        }}
+                    />
 
                     <Typography
                         className="font-Primary"
                         sx={{
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: 600,
-                            mt: 0.5,
+                            color: "#FFFFFF",
                         }}
                     >
-                        New Spring allocation ready for dispatch
+                        High-Trust Architecture
                     </Typography>
+                </Stack>
 
-
-                </Box>
-            </Paper>
-            <Stack
-  direction="row"
-  spacing={1.5}
-  sx={{
-    mt: "auto",
-    pt: 3,
-    flexWrap: "wrap",
-    gap: 1,
-  }}
->
-  <Box
-    sx={{
-      display: "flex",
-      alignItems: "center",
-      gap: 1,
-      px: 1.5,
-      py: 0.8,
-      borderRadius: 2,
-      bgcolor: "rgba(255,255,255,0.09)",
-    }}
-  >
-    <Box
-      component="img"
-      src={ShieldIcon}
-      alt="Verified Security"
-      sx={{
-        width: 16,
-        height: 16,
-        objectFit: "contain",
-      }}
-    />
-
-    <Typography
-      className="font-secondery"
-      sx={{
-        fontSize: 12,
-        color: "#FFFFFF",
-      }}
-    >
-      Verified Security
-    </Typography>
-  </Box>
-
-  <Box
-    sx={{
-      display: "flex",
-      alignItems: "center",
-      gap: 1,
-      px: 1.5,
-      py: 0.8,
-      borderRadius: 2,
-      bgcolor: "rgba(255,255,255,0.09)",
-    }}
-  >
-    <Box
-      component="img"
-      src={LockIcon}
-      alt="Encrypted Sessions"
-      sx={{
-        width: 16,
-        height: 16,
-        objectFit: "contain",
-      }}
-    />
-
-    <Typography
-      className="font-secondery"
-      sx={{
-        fontSize: 12,
-        color: "#FFFFFF",
-      }}
-    >
-      End-to-end encrypted sessions
-    </Typography>
-  </Box>
-</Stack>
+                <Typography
+                    className="font-secondery"
+                    sx={{
+                        mt: 0.8,
+                        fontSize: {
+                            xs: 11,
+                            sm: 12,
+                        },
+                        lineHeight: 1.65,
+                        color: "#8D8AB9",
+                    }}
+                >
+                    Secure verification for your peace of mind. We
+                    safeguard account modifications with synchronized
+                    one-time security challenges.
+                </Typography>
+            </Box>
         </Box>
     );
-};
-
-export default SendCodeSidePanel;
+}
