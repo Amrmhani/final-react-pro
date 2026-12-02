@@ -43,13 +43,14 @@ export default function Register() {
                     xs: "1fr",
                     md: "1fr 1fr"
                 },
-                gap: 2,
-                p: 2,
+                gap: { xs: 0, md: 2 },
+                p: { xs: 0, sm: 2 },
+                boxSizing: "border-box",
             }}
         >
             <Box
                 sx={{
-                    display: { xs: "none", md: "flex" },
+                    display: "block",
                     minWidth: 0,
                 }}
             >
@@ -57,15 +58,32 @@ export default function Register() {
             </Box>
 
             <Box>
-                <Container sx={{
-                    mt: 10,
-                    ml: "auto",
-                    mr: 8,
-                    height: 805,
-                    width: 448
-                }}>
+                <Container
+                    maxWidth={false}
+                    sx={{
+                        width: "100%",
+                        maxWidth: { xs: 480, md: 448 },
+                        boxSizing: "border-box",
+                        mx: "auto",
+                        mt: { xs: 4, sm: 5, md: 10 },
+                        mb: { xs: 4, md: 0 },
+                        px: { xs: 2, sm: 3, md: 0 },
+                    }}>
                     <Box>
-                        <Typography className="font-Primary" sx={{fontSize:40 }}>
+                        <Typography className="font-Primary"
+                            sx={{
+                                fontSize: {
+                                    xs: 20,
+                                    sm: 30,
+                                    md: 40,
+                                },
+                                fontWeight: 700,
+                                lineHeight: 1.2,
+                                letterSpacing: {
+                                    xs: "-0.5px",
+                                    md: "-1px",
+                                },
+                            }}>
                             Create your account
                         </Typography>
                     </Box>
@@ -76,7 +94,7 @@ export default function Register() {
                         <TextField
                             label="FullName"
                             fullWidth
-                            margin="normal"
+                            margin="dense"
                             {...register('fullName')}
                             error={errors.fullName}
                             helperText={errors.fullName?.message}
@@ -85,7 +103,7 @@ export default function Register() {
                         <TextField
                             label="User Name"
                             fullWidth
-                            margin="normal"
+                            margin="dense"
                             {...register('userName')}
                             error={errors.userName}
                             helperText={errors.userName?.message}
@@ -93,7 +111,7 @@ export default function Register() {
                         <TextField
                             label="Email address"
                             fullWidth
-                            margin="normal"
+                            margin="dense"
                             {...register('email')}
                             error={errors.email}
                             helperText={errors.email?.message}
@@ -102,7 +120,7 @@ export default function Register() {
                         <TextField
                             label="Phone number"
                             fullWidth
-                            margin="normal"
+                            margin="dense"
                             {...register('phoneNumber')}
                             error={errors.phoneNumber}
                             helperText={errors.phoneNumber?.message}
@@ -112,7 +130,7 @@ export default function Register() {
                             label="Password"
                             type="password"
                             fullWidth
-                            margin="normal"
+                            margin="dense"
                             {...register("password")}
                             error={errors.password}
                             helperText={errors.password?.message}
@@ -122,7 +140,7 @@ export default function Register() {
                             label="Confirm password"
                             type="password"
                             fullWidth
-                            margin="normal"
+                            margin="dense"
                             {...register("confirmPassword")}
                             error={errors.confirmPassword}
                             helperText={errors.confirmPassword?.message}
@@ -130,10 +148,19 @@ export default function Register() {
 
                         <FormControlLabel
                             sx={{
+                                alignItems: "flex-start",
+                                width: "100%",
+                                mx: 0,
+                                my: { xs: 1, sm: 1.5 },
                                 "& .MuiFormControlLabel-label": {
-                                    lineHeight: "21px",
+                                    fontSize: { xs: 12, sm: 13, md: 14 },
+                                    lineHeight: 1.6,
                                     letterSpacing: "0px",
-                                }, py: 2
+                                },
+                                "& .MuiCheckbox-root": {
+                                    p: 0.5,
+                                    mr: 0.5,
+                                },
                             }}
 
                             control={<Checkbox />}
@@ -154,7 +181,12 @@ export default function Register() {
                         <CustomButton
                             type="submit"
                             fullWidth
-                            sx={{ height: 50, gap: 1, mt: 5 }}
+                            sx={{
+                                height: { xs: 46, sm: 48, md: 50 },
+                                gap: 1,
+                                mt: { xs: 2, sm: 3, md: 3 },
+                                fontSize: { xs: 13, sm: 14, md: 15 },
+                            }}
                             endIcon={
                                 <img src={Icon} alt="Icon" width="12" height="12" />
                             }
@@ -163,8 +195,14 @@ export default function Register() {
                             {isSubmitting ? "Loading..." : "register"}
                         </CustomButton>
 
-                        <Typography variant="register-1" sx={{ mt: 5, display: 'block', textAlign: 'center' }}>Already have an account?
-                            <RouterLink to="/login" color="blue">
+                        <Typography variant="register-1" sx={{
+                            mt: { xs: 2.5, sm: 3, md: 4 },
+                            display: "block",
+                            textAlign: "center",
+                            fontSize: { xs: 12, sm: 13, md: 14 },
+                            lineHeight: 1.6,
+                        }}>Already have an account?
+                            <RouterLink to="/login" style={{ color: "#4E45D5" }}>
                                 Sign in
                             </RouterLink>
                         </Typography>
