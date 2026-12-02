@@ -255,13 +255,9 @@ const RegisterSidePanel = () => {
               alt="Autonomous Sync"
               sx={{
                 width: "100%",
-                height: {
-                  xs: 120,
-                  sm: 140,
-                  md: 150,
-                },
+                height: "100%",
                 objectFit: "contain",
-                flexShrink: 0,
+
               }}
             />
           </Box>
@@ -299,7 +295,7 @@ const RegisterSidePanel = () => {
             <Typography
               className="font-Primary"
               sx={{
-                ontSize: { xs: 10, sm: 11, md: 11 },
+                fontSize: { xs: 10, sm: 11, md: 11 },
                 fontWeight: 600,
                 mt: 0.5,
               }}
