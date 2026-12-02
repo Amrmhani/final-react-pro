@@ -18,15 +18,16 @@ const RegisterSidePanel = () => {
     <Box
       sx={{
         width: "100%",
-        minHeight: 710,
+        minHeight: { xs: "auto", sm: 420, md: 710 },
         height: "100%",
         boxSizing: "border-box",
-        p: { xs: 3, md: 6 },
+        p: { xs: 2.5, sm: 3, md: 6 },
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between",
+        justifyContent: { xs: "flex-start", md: "space-between" },
+        gap: { xs: 4, sm: 5, md: 0 },
         color: "#FFFFFF",
-        borderRadius: 2,
+        borderRadius: { xs: 0, md: 2 },
         background: `
           radial-gradient(
             ellipse at 15% 10%,
@@ -46,7 +47,10 @@ const RegisterSidePanel = () => {
         direction="row"
         alignItems="center"
         justifyContent="space-between"
-        sx={{ gap: 30 }}
+        sx={{
+          gap: { xs: 1, sm: 2, md: 3 },
+          flexWrap: "wrap",
+        }}
       >
         <Stack direction="row" alignItems="center" spacing={1.2}>
           <Box
@@ -77,7 +81,7 @@ const RegisterSidePanel = () => {
 
           <Box>
             <Typography
-             className="font-Primary"
+              className="font-Primary"
               sx={{
                 fontSize: 15,
                 fontWeight: 700,
@@ -87,7 +91,7 @@ const RegisterSidePanel = () => {
             </Typography>
 
             <Typography
-             className="font-secondery"
+              className="font-secondery"
               sx={{
                 fontSize: 9,
                 letterSpacing: 0.8,
@@ -162,19 +166,27 @@ const RegisterSidePanel = () => {
         />
 
         <Typography
-        className="font-Primary"
+          className="font-Primary"
           component="h1"
           sx={{
-            fontSize: { xs: 34, md: 44 },
+            fontSize: {
+              xs: 28,
+              sm: 36,
+              md: 44,
+            },
             lineHeight: 1.12,
-            letterSpacing: "-1.8px",
+            letterSpacing: {
+              xs: "-0.5px",
+              sm: "-1px",
+              md: "-1.8px",
+            },
             fontWeight: 750,
           }}
         >
           Everything you need,
 
           <Box
-           className="font-Primary"
+            className="font-Primary"
             component="span"
             sx={{
               display: "block",
@@ -187,11 +199,24 @@ const RegisterSidePanel = () => {
 
         <Typography
           sx={{
-            mt: 2,
-            maxWidth: 390,
+            mt: { xs: 1.5, sm: 2, md: 2 },
+            width: "100%",
+            maxWidth: {
+              xs: "100%",
+              sm: 390,
+              md: 390,
+            },
             color: "#BDBCE0",
-            fontSize: 14,
-            lineHeight: 1.65,
+            fontSize: {
+              xs: 12,
+              sm: 14,
+              md: 14,
+            },
+            lineHeight: {
+              xs: 1.5,
+              sm: 1.6,
+              md: 1.65,
+            },
           }}
         >
           Join IndigoStore today. Secure authentication keeps
@@ -202,12 +227,14 @@ const RegisterSidePanel = () => {
         <Paper
           elevation={0}
           sx={{
-            mt: 3,
-            p: 1.8,
+            mt: { xs: 2, sm: 2.5, md: 3 },
+            p: { xs: 1.2, sm: 1.5, md: 1.8 },
+            width: "100%",
             maxWidth: 370,
+            boxSizing: "border-box",
             display: "flex",
             alignItems: "center",
-            gap: 1.5,
+            gap: { xs: 1, sm: 1.2, md: 1.5 },
             bgcolor: "rgba(255,255,255,0.07)",
             borderRadius: 2,
             color: "#FFFFFF",
@@ -228,8 +255,13 @@ const RegisterSidePanel = () => {
               alt="Autonomous Sync"
               sx={{
                 width: "100%",
-                height: "100%",
+                height: {
+                  xs: 120,
+                  sm: 140,
+                  md: 150,
+                },
                 objectFit: "contain",
+                flexShrink: 0,
               }}
             />
           </Box>
@@ -241,9 +273,9 @@ const RegisterSidePanel = () => {
               flexWrap="wrap"
             >
               <Typography
-              className="font-secondery"
+                className="font-secondery"
                 sx={{
-                  fontSize: 10,
+                  fontSize: { xs: 8, sm: 9, md: 10 },
                   fontWeight: 700,
                   color: "#C6C4E5",
                   letterSpacing: 0.66,
@@ -255,7 +287,7 @@ const RegisterSidePanel = () => {
               <Typography
                 className="font-secondery"
                 sx={{
-                  fontSize: 10,
+                  fontSize: { xs: 8, sm: 9, md: 10 },
                   fontWeight: 700,
                   color: "#34D399",
                 }}
@@ -265,9 +297,9 @@ const RegisterSidePanel = () => {
             </Stack>
 
             <Typography
-            className="font-Primary"
+              className="font-Primary"
               sx={{
-                fontSize: 11,
+                ontSize: { xs: 10, sm: 11, md: 11 },
                 fontWeight: 600,
                 mt: 0.5,
               }}
@@ -276,9 +308,9 @@ const RegisterSidePanel = () => {
             </Typography>
 
             <Typography
-            className="font-secondery"
+              className="font-secondery"
               sx={{
-                fontSize: 10,
+                fontSize: { xs: 9, sm: 10, md: 10 },
                 color: "#B8B7D8",
                 mt: 0.5,
               }}
@@ -293,7 +325,11 @@ const RegisterSidePanel = () => {
         direction={{ xs: "column", sm: "row" }}
         justifyContent="flex-start"
         alignItems={{ xs: "flex-start", sm: "center" }}
-        sx={{ gap: 15 }}
+        sx={{
+          gap: { xs: 1.5, sm: 2, md: 3 },
+          flexWrap: "wrap",
+          mt: { xs: 2, sm: 3, md: 0 },
+        }}
       >
         <Stack
           direction="row"
@@ -316,7 +352,7 @@ const RegisterSidePanel = () => {
 
           <Typography
             sx={{
-              fontSize: 10,
+              fontSize: { xs: 9, sm: 10, md: 10 },
               lineHeight: 1,
               color: "#C4C1FB",
             }}
