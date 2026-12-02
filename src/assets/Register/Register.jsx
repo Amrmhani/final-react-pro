@@ -38,179 +38,196 @@ export default function Register() {
         <Box
             sx={{
                 minHeight: "100vh",
-                display: "grid",
-                gridTemplateColumns: {
-                    xs: "1fr",
-                    md: "1fr 1fr"
-                },
-                gap: { xs: 0, md: 2 },
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
                 p: { xs: 0, sm: 2 },
                 boxSizing: "border-box",
             }}
         >
             <Box
                 sx={{
-                    display: "block",
-                    minWidth: 0,
+                    width: "100%",
+                    maxWidth: 1280,
+                    minHeight: { xs: "auto", md: 727 },
+                    display: "flex",
+                    flexDirection: { xs: "column", md: "row" },
+                    borderRadius: { xs: 0, md: 1.5 },
+                    overflow: "hidden",
+                    boxShadow: { xs: "none", md: "0 8px 25px rgba(0,0,0,0.12)" },
+                    backgroundColor: "#FFFFFF",
+
                 }}
             >
-                <RegisterSidePanel />
-            </Box>
-
-            <Box>
-                <Container
-                    maxWidth={false}
+                <Box
                     sx={{
-                        width: "100%",
-                        maxWidth: { xs: 480, md: 448 },
-                        boxSizing: "border-box",
-                        mx: "auto",
-                        mt: { xs: 4, sm: 5, md: 10 },
-                        mb: { xs: 4, md: 0 },
-                        px: { xs: 2, sm: 3, md: 0 },
-                    }}>
-                    <Box>
-                        <Typography className="font-Primary"
-                            sx={{
-                                fontSize: {
-                                    xs: 20,
-                                    sm: 30,
-                                    md: 40,
-                                },
-                                fontWeight: 700,
-                                lineHeight: 1.2,
-                                letterSpacing: {
-                                    xs: "-0.5px",
-                                    md: "-1px",
-                                },
-                            }}>
-                            Create your account
-                        </Typography>
-                    </Box>
+                        display: "block",
+                        width: { xs: "100%", md: "55%" },
+                        minWidth: 0,
+                    }}
+                >
+                    <RegisterSidePanel />
+                </Box>
 
-                    {serverError ? <Alert severity="error">{serverError}</Alert> : null}
+                <Box sx={{
+                    width: { xs: "100%", md: "45%" },
+                    minWidth: 0,
+                    display: "flex",
+                    justifyContent: "center",
+                }}>
+                    <Container
+                        maxWidth={false}
+                        sx={{
+                            width: "100%",
+                            maxWidth: { xs: 480, md: 448 },
+                            boxSizing: "border-box",
+                            mx: "auto",
+                            mt: { xs: 4, sm: 5, md: 10 },
+                            mb: { xs: 4, md: 0 },
+                            px: { xs: 2, sm: 3, md: 0 },
+                        }}>
+                        <Box>
+                            <Typography className="font-Primary"
+                                sx={{
+                                    fontSize: {
+                                        xs: 20,
+                                        sm: 30,
+                                        md: 40,
+                                    },
+                                    fontWeight: 700,
+                                    lineHeight: 1.2,
+                                    letterSpacing: {
+                                        xs: "-0.5px",
+                                        md: "-1px",
+                                    },
+                                }}>
+                                Create your account
+                            </Typography>
+                        </Box>
 
-                    <Box component={'form'} onSubmit={handleSubmit(onSubmit)}>
-                        <TextField
-                            label="FullName"
-                            fullWidth
-                            margin="dense"
-                            {...register('fullName')}
-                            error={errors.fullName}
-                            helperText={errors.fullName?.message}
-                        />
+                        {serverError ? <Alert severity="error">{serverError}</Alert> : null}
 
-                        <TextField
-                            label="User Name"
-                            fullWidth
-                            margin="dense"
-                            {...register('userName')}
-                            error={errors.userName}
-                            helperText={errors.userName?.message}
-                        />
-                        <TextField
-                            label="Email address"
-                            fullWidth
-                            margin="dense"
-                            {...register('email')}
-                            error={errors.email}
-                            helperText={errors.email?.message}
-                        />
+                        <Box component={'form'} onSubmit={handleSubmit(onSubmit)}>
+                            <TextField
+                                label="FullName"
+                                fullWidth
+                                margin="dense"
+                                {...register('fullName')}
+                                error={errors.fullName}
+                                helperText={errors.fullName?.message}
+                            />
 
-                        <TextField
-                            label="Phone number"
-                            fullWidth
-                            margin="dense"
-                            {...register('phoneNumber')}
-                            error={errors.phoneNumber}
-                            helperText={errors.phoneNumber?.message}
-                        />
+                            <TextField
+                                label="User Name"
+                                fullWidth
+                                margin="dense"
+                                {...register('userName')}
+                                error={errors.userName}
+                                helperText={errors.userName?.message}
+                            />
+                            <TextField
+                                label="Email address"
+                                fullWidth
+                                margin="dense"
+                                {...register('email')}
+                                error={errors.email}
+                                helperText={errors.email?.message}
+                            />
 
-                        <TextField
-                            label="Password"
-                            type="password"
-                            fullWidth
-                            margin="dense"
-                            {...register("password")}
-                            error={errors.password}
-                            helperText={errors.password?.message}
-                        />
+                            <TextField
+                                label="Phone number"
+                                fullWidth
+                                margin="dense"
+                                {...register('phoneNumber')}
+                                error={errors.phoneNumber}
+                                helperText={errors.phoneNumber?.message}
+                            />
 
-                        <TextField
-                            label="Confirm password"
-                            type="password"
-                            fullWidth
-                            margin="dense"
-                            {...register("confirmPassword")}
-                            error={errors.confirmPassword}
-                            helperText={errors.confirmPassword?.message}
-                        />
+                            <TextField
+                                label="Password"
+                                type="password"
+                                fullWidth
+                                margin="dense"
+                                {...register("password")}
+                                error={errors.password}
+                                helperText={errors.password?.message}
+                            />
 
-                        <FormControlLabel
-                            sx={{
-                                alignItems: "flex-start",
-                                width: "100%",
-                                mx: 0,
-                                my: { xs: 1, sm: 1.5 },
-                                "& .MuiFormControlLabel-label": {
-                                    fontSize: { xs: 12, sm: 13, md: 14 },
-                                    lineHeight: 1.6,
-                                    letterSpacing: "0px",
-                                },
-                                "& .MuiCheckbox-root": {
-                                    p: 0.5,
-                                    mr: 0.5,
-                                },
-                            }}
+                            <TextField
+                                label="Confirm password"
+                                type="password"
+                                fullWidth
+                                margin="dense"
+                                {...register("confirmPassword")}
+                                error={errors.confirmPassword}
+                                helperText={errors.confirmPassword?.message}
+                            />
 
-                            control={<Checkbox />}
-                            label={
-                                <>
-                                    I agree to the{" "}
-                                    <MuiLink href="/terms" underline="hover">
-                                        Terms of Service
-                                    </MuiLink>
-                                    {" "}and{" "}
-                                    <MuiLink href="/privacy" underline="hover">
-                                        Privacy Policy
-                                    </MuiLink>
-                                </>
-                            }
-                        />
+                            <FormControlLabel
+                                sx={{
+                                    alignItems: "flex-start",
+                                    width: "100%",
+                                    mx: 0,
+                                    my: { xs: 1, sm: 1.5 },
+                                    "& .MuiFormControlLabel-label": {
+                                        fontSize: { xs: 12, sm: 13, md: 14 },
+                                        lineHeight: 1.6,
+                                        letterSpacing: "0px",
+                                    },
+                                    "& .MuiCheckbox-root": {
+                                        p: 0.5,
+                                        mr: 0.5,
+                                    },
+                                }}
 
-                        <CustomButton
-                            type="submit"
-                            fullWidth
-                            sx={{
-                                height: { xs: 46, sm: 48, md: 50 },
-                                gap: 1,
-                                mt: { xs: 2, sm: 3, md: 3 },
-                                fontSize: { xs: 13, sm: 14, md: 15 },
-                            }}
-                            endIcon={
-                                <img src={Icon} alt="Icon" width="12" height="12" />
-                            }
-                            disabled={isSubmitting}
-                        >
-                            {isSubmitting ? "Loading..." : "register"}
-                        </CustomButton>
+                                control={<Checkbox />}
+                                label={
+                                    <>
+                                        I agree to the{" "}
+                                        <MuiLink href="/terms" underline="hover">
+                                            Terms of Service
+                                        </MuiLink>
+                                        {" "}and{" "}
+                                        <MuiLink href="/privacy" underline="hover">
+                                            Privacy Policy
+                                        </MuiLink>
+                                    </>
+                                }
+                            />
 
-                        <Typography variant="register-1" sx={{
-                            mt: { xs: 2.5, sm: 3, md: 4 },
-                            display: "block",
-                            textAlign: "center",
-                            fontSize: { xs: 12, sm: 13, md: 14 },
-                            lineHeight: 1.6,
-                        }}>Already have an account?
-                            <RouterLink to="/login" style={{ color: "#4E45D5" }}>
-                                Sign in
-                            </RouterLink>
-                        </Typography>
+                            <CustomButton
+                                type="submit"
+                                fullWidth
+                                sx={{
+                                    height: { xs: 46, sm: 48, md: 50 },
+                                    gap: 1,
+                                    mt: { xs: 2, sm: 3, md: 3 },
+                                    fontSize: { xs: 13, sm: 14, md: 15 },
+                                }}
+                                endIcon={
+                                    <img src={Icon} alt="Icon" width="12" height="12" />
+                                }
+                                disabled={isSubmitting}
+                            >
+                                {isSubmitting ? "Loading..." : "register"}
+                            </CustomButton>
 
-                    </Box>
-                </Container>
+                            <Typography variant="register-1" sx={{
+                                mt: { xs: 2.5, sm: 3, md: 4 },
+                                display: "block",
+                                textAlign: "center",
+                                fontSize: { xs: 12, sm: 13, md: 14 },
+                                lineHeight: 1.6,
+                            }}>Already have an account?
+                                <RouterLink to="/login" style={{ color: "#4E45D5" }}>
+                                    Sign in
+                                </RouterLink>
+                            </Typography>
+
+                        </Box>
+                    </Container>
+                </Box>
             </Box>
-
         </Box>
     );
 }
