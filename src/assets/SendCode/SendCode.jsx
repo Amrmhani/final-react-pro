@@ -1,5 +1,5 @@
 import { Alert, Box, Container, TextField, Typography } from '@mui/material'
-import  { useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from "react-router";
 import { sendCodeSchema } from '../../validations/authSchemas';
 import { useForm } from 'react-hook-form';
@@ -35,82 +35,105 @@ export default function SendCode() {
     }
 
     return (
-        <Box 
-        sx={{
-            minHeight: "100vh",
-            width: "100%",
-            display: "flex",
-        }}
-        >
-            <Box
+        <Box
             sx={{
-                width: "50%",
                 minHeight: "100vh",
-                display: { xs: "none", md: "block" },
-            }}
-         >
-            <SendCodeSidePanel />
-            </Box>
-            <Box
-            sx={{
-                flex: 1,
+                width: "100%",
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
-                px: { xs: 2, md: 4 },
-                py: 4,
+                p: { xs: 0, sm: 2 },
+                boxSizing: "border-box",
+                backgroundColor: "#F8F7FF",
             }}
-            >
-            <Container
-                maxWidth={false}
+        >
+            <Box
                 sx={{
                     width: "100%",
-                    maxWidth: 448,
-                    p: 0,
-                    m: 0,
-                }}>
-                <Box sx={{ mb: 5 }}>
-                    <Typography
-                        className="font-Primary"
-                        sx={{ fontSize: 40 }}
-                    >
-                        Verification Code
-                    </Typography>
+                    maxWidth: 1280,
+                    minHeight: { xs: "auto", md: 727 },
+                    display: "flex",
+                    flexDirection: { xs: "column", md: "row" },
+                    borderRadius: { xs: 0, md: 1.5 },
+                    overflow: "hidden",
+                    boxShadow: {
+                        xs: "none",
+                        md: "0 8px 25px rgba(0,0,0,0.12)",
+                    },
+                    backgroundColor: "#FFFFFF",
 
-                    <Typography className="font-secondery">
-                        Enter your registered email address to receive a 6-digit confirmation code
-                    </Typography>
+                }}
+            >
+                <Box
+                    sx={{
+                       width: { xs: "auto", md: 493 },
+                        minHeight: { xs: "auto", md: 535 },
+                        display: "block",
+                    }}
+                >
+                    <SendCodeSidePanel />
                 </Box>
-                {serverError && (
-                    <Alert severity="error" sx={{ mb: 2 }}>
-                        {serverError}
-                    </Alert>
-                )}
-                <Box 
-                 component="form"
-                 onSubmit={handleSubmit(onSubmit)}>
-                    <TextField
-                        label="Email adress"
-                        fullWidth
-                        {...register("email")}
-                        error={!!errors.email}
-                        helperText={errors.email?.message}
-                    />
-                    <CustomButton
-                        type="submit"
-                        fullWidth
+                <Box
+                    sx={{
+                        flex: 1,
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        px: { xs: 2, md: 4 },
+                        py: 4,
+                    }}
+                >
+                    <Container
+                        maxWidth={false}
                         sx={{
-                            height: 50,
-                            gap: 1,
-                            mt: 5,
-                        }}
-                        disabled={isSubmitting}
-                    >
-                        {isSubmitting ? "Sending..." : "Send Code"}
-                    </CustomButton>
+                            width: 690,
+                            maxWidth: 448,
+                            p: 0,
+                            m: 0,
+                        }}>
+                        <Box sx={{ mb: 5 }}>
+                            <Typography
+                                className="font-Primary"
+                                sx={{ fontSize: 40 }}
+                            >
+                                Verification Code
+                            </Typography>
+
+                            <Typography className="font-secondery">
+                                Enter your registered email address to receive a 6-digit confirmation code
+                            </Typography>
+                        </Box>
+                        {serverError && (
+                            <Alert severity="error" sx={{ mb: 2 }}>
+                                {serverError}
+                            </Alert>
+                        )}
+                        <Box
+                            component="form"
+                            onSubmit={handleSubmit(onSubmit)}>
+                            <TextField
+                                label="Email adress"
+                                fullWidth
+                                {...register("email")}
+                                error={!!errors.email}
+                                helperText={errors.email?.message}
+                            />
+                            <CustomButton
+                                type="submit"
+                                fullWidth
+                                sx={{
+                                    height: 50,
+                                    gap: 1,
+                                    mt: 5,
+                                }}
+                                disabled={isSubmitting}
+                            >
+                                {isSubmitting ? "Sending..." : "Send Code"}
+                            </CustomButton>
+                        </Box>
+                    </Container>
                 </Box>
-            </Container>
+            </Box>
         </Box>
-    </Box>
     )
 }
