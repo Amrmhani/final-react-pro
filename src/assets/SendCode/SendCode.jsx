@@ -46,7 +46,7 @@ export default function SendCode() {
                 boxSizing: "border-box",
                 backgroundColor: "#F8F7FF",
             }}
-            
+
         >
             <Box
                 sx={{
@@ -93,6 +93,37 @@ export default function SendCode() {
                             m: 0,
                         }}>
                         <Box sx={{ mb: 5 }}>
+
+                            <Box
+                                onClick={() => navigate("/login")}
+                                sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 1,
+                                    mb: 3,
+                                    cursor: "pointer",
+                                    color: "#4E45D5",
+                                    width: "fit-content",
+                                    "&:hover": {
+                                        color: "#1E1B4B",
+                                    },
+                                }}
+                            >
+                                <Typography sx={{ fontSize: 20 }}>
+                                    ←
+                                </Typography>
+
+                                <Typography
+                                    className="font-Primary"
+                                    sx={{
+                                        fontSize: 16,
+                                        fontWeight: 500,
+                                    }}
+                                >
+                                    Back to Login
+                                </Typography>
+                            </Box>
+
                             <Typography
                                 className="font-Primary"
                                 sx={{ fontSize: 40 }}
