@@ -89,16 +89,26 @@
       "checkout": "Sub-second Checkout"
     }
   },
-    "sendCode": {
-      "backToLogin": "Back to Login",
-      "title": "Verification Code",
-      "description": "Enter your registered email address to receive a 6-digit confirmation code",
-      "email": "Email address",
-      "sending": "Sending...",
-      "submit": "Send Code",
-      "errors": {
-        "sendingFailed": "Sending Code Failed"
-      }
-    
+  "sendCode": {
+    "backToLogin": "Back to Login",
+    "title": "Verification Code",
+    "description": "Enter your registered email address to receive a 6-digit confirmation code",
+    "email": "Email address",
+    "sending": "Sending...",
+    "submit": "Send Code",
+    "errors": {
+      "sendingFailed": "Sending Code Failed"
+    },
+    "sidePanel": {
+      "authentication": "AUTHENTICATION",
+      "hardwareEncrypted": "256-BIT Hardware Encrypted",
+      "gateway": "Multi-Factor Gateway v4.8",
+      "description": "Everything you need, in one place.",
+      "bit": "256-BIT",
+      "hardware": "Hardware",
+      "encrypted": "Encrypted",
+      "trustArchitecture": "High-Trust Architecture",
+      "securityDescription": "Secure verification for your peace of mind. We safeguard account modifications with synchronized one-time security challenges."
+    }
   }
 }
