@@ -1,4 +1,4 @@
-import { Alert, Box, Container, TextField, Typography } from '@mui/material'
+import { Alert, Box, Button, Container, TextField, Typography } from '@mui/material'
 import { useState } from 'react'
 import { useNavigate } from "react-router";
 import { sendCodeSchema } from '../../validations/authSchemas';
@@ -8,6 +8,7 @@ import CustomButton from '../../components/UI/Button/Button';
 import axios from 'axios';
 import SendCodeSidePanel from '../../components/SendCodeSidePanel/SendCodeSidePanel';
 import { useTranslation } from 'react-i18next';
+import { useLanguageStore } from '../../store/languageStore';
 
 
 
@@ -18,6 +19,9 @@ export default function SendCode() {
     const [serverError, setServerError] = useState(null);
     const [succes, setsucces] = useState(false);
     const { t } = useTranslation();
+    const language = useLanguageStore((state) => state.language);
+    const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
+
 
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
         resolver: yupResolver(sendCodeSchema), mode: "onBlur"
@@ -94,6 +98,39 @@ export default function SendCode() {
                             p: 0,
                             m: 0,
                         }}>
+                        <Box
+                            sx={{
+                                display: "flex",
+                                justifyContent: "flex-end",
+                                mb: { xs: 3, md: 3 },
+                                width: "100%",
+                            }}
+                        >
+                            <Button
+                                onClick={toggleLanguage}
+                                sx={{
+                                    color: "#131B2E",
+                                    textTransform: "none",
+                                    fontSize: 12,
+                                    fontWeight: 700,
+                                    border: "1px solid #E5E5EF",
+                                    borderRadius: "20px",
+                                    px: 2,
+                                    py: 0.7,
+                                    minWidth: "auto",
+                                    backgroundColor: "#FFFFFF",
+                                    boxShadow: "0 2px 6px rgba(0,0,0,0.05)",
+                                    transition: "all 0.2s ease",
+                                    "&:hover": {
+                                        backgroundColor: "#F5F4FF",
+                                        borderColor: "#4E45D5",
+                                        color: "#4E45D5",
+                                    },
+                                }}
+                            >
+                                {language === "en" ? "العربية" : "English"}
+                            </Button>
+                        </Box>
                         <Box sx={{ mb: 5 }}>
 
                             <Box
