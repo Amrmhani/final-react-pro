@@ -12,8 +12,11 @@ import LightningIcon from "../../assets/Icons/lightning-icon.png";
 import Logo from "../../assets/Icons/Logo.png";
 import MemberIcon from "../../assets/Icons/Member-icon.png";
 import registerpicture from "../../assets/Pictures/register.png";
+import { useTranslation } from "react-i18next";
 
 const RegisterSidePanel = () => {
+const { t } = useTranslation();
+
   return (
     <Box
       sx={{
@@ -98,7 +101,7 @@ const RegisterSidePanel = () => {
                 color: "#C4C1FB",
               }}
             >
-              CURATED RESERVE
+              	{t("register.sidePanel.curatedReserve")}
             </Typography>
           </Box>
         </Stack>
@@ -116,7 +119,7 @@ const RegisterSidePanel = () => {
               }}
             />
           }
-          label="TLS 1.3 256-bit Secure"
+          label={t("register.sidePanel.secure")}
           sx={{
             width: 175,
             height: 24,
@@ -149,7 +152,7 @@ const RegisterSidePanel = () => {
               }}
             />
           }
-          label="MEMBER ONBOARDING"
+          label={t("register.sidePanel.memberOnboarding")}
           size="small"
           sx={{
             color: "#E1DFFF",
@@ -183,7 +186,7 @@ const RegisterSidePanel = () => {
             fontWeight: 750,
           }}
         >
-          Everything you need,
+          {t("register.sidePanel.heading")}
 
           <Box
             className="font-Primary"
@@ -193,7 +196,7 @@ const RegisterSidePanel = () => {
               color: "#AAA5F5",
             }}
           >
-            in one place.
+            {t("register.sidePanel.headingHighlight")}
           </Box>
         </Typography>
 
@@ -219,9 +222,7 @@ const RegisterSidePanel = () => {
             },
           }}
         >
-          Join IndigoStore today. Secure authentication keeps
-          your orders, curations, and payment methods protected
-          with end-to-end encryption.
+         {t("register.sidePanel.description")}
         </Typography>
 
         <Paper
@@ -277,7 +278,7 @@ const RegisterSidePanel = () => {
                   letterSpacing: 0.66,
                 }}
               >
-                AUTONOMOUS SYNC
+                {t("register.sidePanel.autonomousSync")}
               </Typography>
 
               <Typography
@@ -288,7 +289,7 @@ const RegisterSidePanel = () => {
                   color: "#34D399",
                 }}
               >
-                Encrypted
+                {t("register.sidePanel.encrypted")}
               </Typography>
             </Stack>
 
@@ -300,7 +301,7 @@ const RegisterSidePanel = () => {
                 mt: 0.5,
               }}
             >
-              Vault Architecture & Curation Engine
+              {t("register.sidePanel.vaultArchitecture")}
             </Typography>
 
             <Typography
@@ -311,7 +312,7 @@ const RegisterSidePanel = () => {
                 mt: 0.5,
               }}
             >
-              Zero-trust credential shielding
+              {t("register.sidePanel.zeroTrust")}
             </Typography>
           </Box>
         </Paper>
@@ -353,7 +354,7 @@ const RegisterSidePanel = () => {
               color: "#C4C1FB",
             }}
           >
-            Zero-Knowledge Storage
+           {t("register.sidePanel.storage")}
           </Typography>
         </Stack>
 
@@ -383,7 +384,7 @@ const RegisterSidePanel = () => {
               color: "#C4C1FB",
             }}
           >
-            Sub-second Checkout
+            {t("register.sidePanel.checkout")}
           </Typography>
         </Stack>
 
