@@ -7,6 +7,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import CustomButton from '../../components/UI/Button/Button';
 import axios from 'axios';
 import SendCodeSidePanel from '../../components/SendCodeSidePanel/SendCodeSidePanel';
+import { useTranslation } from 'react-i18next';
 
 
 
@@ -16,6 +17,7 @@ export default function SendCode() {
     const navigate = useNavigate();
     const [serverError, setServerError] = useState(null);
     const [succes, setsucces] = useState(false);
+    const { t } = useTranslation();
 
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
         resolver: yupResolver(sendCodeSchema), mode: "onBlur"
@@ -30,7 +32,7 @@ export default function SendCode() {
             navigate('/reset-password');
         } catch (err) {
             console.log(err.response);
-            setServerError("Sending Code Failed");
+            setServerError(t("sendCode.errors.sendingFailed"));
         }
     }
 
@@ -120,7 +122,7 @@ export default function SendCode() {
                                         fontWeight: 500,
                                     }}
                                 >
-                                    Back to Login
+                                    {t("sendCode.backToLogin")}
                                 </Typography>
                             </Box>
 
@@ -128,23 +130,23 @@ export default function SendCode() {
                                 className="font-Primary"
                                 sx={{ fontSize: 40 }}
                             >
-                                Verification Code
+                                {t("sendCode.title")}
                             </Typography>
 
                             <Typography className="font-secondery">
-                                Enter your registered email address to receive a 6-digit confirmation code
+                                {t("sendCode.description")}
                             </Typography>
                         </Box>
                         {serverError && (
                             <Alert severity="error" sx={{ mb: 2 }}>
-                                {serverError}
+                                {t("sendCode.errors.sendingFailed")}
                             </Alert>
                         )}
                         <Box
                             component="form"
                             onSubmit={handleSubmit(onSubmit)}>
                             <TextField
-                                label="Email adress"
+                                label={t("sendCode.email")}
                                 fullWidth
                                 {...register("email")}
                                 error={!!errors.email}
@@ -160,7 +162,7 @@ export default function SendCode() {
                                 }}
                                 disabled={isSubmitting}
                             >
-                                {isSubmitting ? "Sending..." : "Send Code"}
+                                {isSubmitting ? t("sendCode.sending") : t("sendCode.submit")}
                             </CustomButton>
                         </Box>
                     </Container>
