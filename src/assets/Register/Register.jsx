@@ -12,6 +12,7 @@ import axios from "axios";
 import CustomButton from "../../components/UI/Button/Button";
 import RegisterSidePanel from "../../components/RegisterSidePanel/RegisterSidePanel";
 import { useTranslation } from "react-i18next";
+import { useLanguageStore } from "../../store/languageStore";
 
 export default function Register() {
 
@@ -19,6 +20,8 @@ export default function Register() {
     const [serverError, setServerError] = useState(null);
     const [succes, setucces] = useState(false);
     const { t } = useTranslation();
+    const language = useLanguageStore((state) => state.language);
+        const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
 
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
         resolver: yupResolver(registerSchema), mode: "onBlur"
@@ -88,6 +91,39 @@ export default function Register() {
                             mb: { xs: 4, md: 0 },
                             px: { xs: 2, sm: 3, md: 0 },
                         }}>
+                            <Box
+                            sx={{
+                                display: "flex",
+                                justifyContent: "flex-end",
+                                mb: { xs: 3, md: 3 },
+                                width: "100%",
+                            }}
+                        >
+                            <Button
+                                onClick={toggleLanguage}
+                                sx={{
+                                    color: "#131B2E",
+                                    textTransform: "none",
+                                    fontSize: 12,
+                                    fontWeight: 700,
+                                    border: "1px solid #E5E5EF",
+                                    borderRadius: "20px",
+                                    px: 2,
+                                    py: 0.7,
+                                    minWidth: "auto",
+                                    backgroundColor: "#FFFFFF",
+                                    boxShadow: "0 2px 6px rgba(0,0,0,0.05)",
+                                    transition: "all 0.2s ease",
+                                    "&:hover": {
+                                        backgroundColor: "#F5F4FF",
+                                        borderColor: "#4E45D5",
+                                        color: "#4E45D5",
+                                    },
+                                }}
+                            >
+                                {language === "en" ? "العربية" : "English"}
+                            </Button>
+                        </Box>
                         <Box>
                             <Typography className="font-Primary"
                                 sx={{
