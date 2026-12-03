@@ -73,9 +73,9 @@ export default function SendCode() {
             >
                 <Box
                     sx={{
-                        width: { xs: "auto", md: 493 },
+                        width: { xs: "100%", sm: "40%", lg: 493 },
+                        flexShrink: 0,
                         minHeight: { xs: "auto", md: 535 },
-                        display: "block",
                     }}
                 >
                     <SendCodeSidePanel />
@@ -83,6 +83,7 @@ export default function SendCode() {
                 <Box
                     sx={{
                         flex: 1,
+                        minWidth: 0,
                         display: "flex",
                         justifyContent: "center",
                         alignItems: "center",
@@ -93,7 +94,7 @@ export default function SendCode() {
                     <Container
                         maxWidth={false}
                         sx={{
-                            width: 690,
+                            width: "100%",
                             maxWidth: 448,
                             p: 0,
                             m: 0,
@@ -165,7 +166,7 @@ export default function SendCode() {
 
                             <Typography
                                 className="font-Primary"
-                                sx={{ fontSize: 40 }}
+                                sx={{ fontSize: { xs: 28, md: 40 } }}
                             >
                                 {t("sendCode.title")}
                             </Typography>
