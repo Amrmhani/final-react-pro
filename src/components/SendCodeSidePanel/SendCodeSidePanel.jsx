@@ -3,8 +3,10 @@ import { Box, Stack, Typography } from "@mui/material";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import Logo from "../../assets/Icons/Logo.png";
+import { useTranslation } from "react-i18next";
 
 export default function SendCodeSidePanel() {
+    const { t } = useTranslation();
     return (
         <>
 
@@ -35,7 +37,7 @@ export default function SendCodeSidePanel() {
                             IndigoStore
                         </Typography>
                         <Typography sx={{ fontSize: 9, color: "#8D8AB9" }}>
-                            AUTHENTICATION
+                            {t("sendCode.sidePanel.authentication")}
                         </Typography>
                     </Box>
                 </Stack>
@@ -44,12 +46,12 @@ export default function SendCodeSidePanel() {
                     <Stack direction="row" alignItems="center" spacing={0.5}>
                         <LockOutlinedIcon sx={{ fontSize: 13, color: "#D5D2FF" }} />
                         <Typography sx={{ fontSize: { xs: 9, sm: 11 }, fontWeight: 700, color: "#FFFFFF" }}>
-                            256-BIT Hardware Encrypted
+                            {t("sendCode.sidePanel.hardwareEncrypted")}
                         </Typography>
                     </Stack>
 
                     <Typography sx={{ fontSize: 9, color: "#8D8AB9" }}>
-                        Multi-Factor Gateway v4.8
+                       {t("sendCode.sidePanel.gateway")}
                     </Typography>
                 </Box>
             </Box>
@@ -128,7 +130,7 @@ export default function SendCodeSidePanel() {
                                     mt: 0.3,
                                 }}
                             >
-                                AUTHENTICATION
+                                {t("sendCode.sidePanel.authentication")}
                             </Typography>
                         </Box>
                     </Stack>
@@ -146,7 +148,7 @@ export default function SendCodeSidePanel() {
                             lineHeight: 1.6,
                         }}
                     >
-                        Everything you need, in one place.
+                        {t("sendCode.sidePanel.description")}
                     </Typography>
                 </Box>
 
@@ -248,7 +250,7 @@ export default function SendCodeSidePanel() {
                                     letterSpacing: 0.8,
                                 }}
                             >
-                                256-BIT
+                                {t("sendCode.sidePanel.bit")}
                             </Typography>
 
                             <Typography
@@ -260,9 +262,9 @@ export default function SendCodeSidePanel() {
                                     lineHeight: 1.25,
                                 }}
                             >
-                                Hardware
+                                {t("sendCode.sidePanel.hardware")}
                                 <br />
-                                Encrypted
+                                {t("sendCode.sidePanel.encrypted")}
                             </Typography>
                         </Box>
                     </Box>
@@ -296,7 +298,7 @@ export default function SendCodeSidePanel() {
                                 fontWeight: 500,
                             }}
                         >
-                            Multi-Factor Gateway v4.8
+                            {t("sendCode.sidePanel.gateway")}
                         </Typography>
                     </Box>
                 </Box>
@@ -333,7 +335,7 @@ export default function SendCodeSidePanel() {
                                 color: "#FFFFFF",
                             }}
                         >
-                            High-Trust Architecture
+                            {t("sendCode.sidePanel.trustArchitecture")}
                         </Typography>
                     </Stack>
 
@@ -349,9 +351,7 @@ export default function SendCodeSidePanel() {
                             color: "#8D8AB9",
                         }}
                     >
-                        Secure verification for your peace of mind. We
-                        safeguard account modifications with synchronized
-                        one-time security challenges.
+                       {t("sendCode.sidePanel.securityDescription")}
                     </Typography>
                 </Box>
             </Box>
