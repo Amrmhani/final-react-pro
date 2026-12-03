@@ -87,7 +87,8 @@
       "zeroTrust": "Zero-trust credential shielding",
       "storage": "Zero-Knowledge Storage",
       "checkout": "Sub-second Checkout"
-    },
+    }
+  },
     "sendCode": {
       "backToLogin": "Back to Login",
       "title": "Verification Code",
@@ -98,6 +99,6 @@
       "errors": {
         "sendingFailed": "Sending Code Failed"
       }
-    }
+    
   }
 }
