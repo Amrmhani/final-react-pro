@@ -13,18 +13,18 @@
   "home": {
     "categories": "Categories",
     "products": "Products",
-    "localStoragiesError":"Failed to load categories",
+    "localStoragiesError": "Failed to load categories",
     "footer": "Footer"
   },
-  "products":{
-    "addToCart":"Add To Cart",
-    "adding":"Adding...",
-    "instock":"In Stock",
-    "outStock":"Out of Stock",
-    "reviews":"Reviews",
-    "noReviews":"No Reviews Yet"
+  "products": {
+    "addToCart": "Add To Cart",
+    "adding": "Adding...",
+    "instock": "In Stock",
+    "outStock": "Out of Stock",
+    "reviews": "Reviews",
+    "noReviews": "No Reviews Yet"
   },
-   "login": {
+  "login": {
     "welcomeBack": "Welcome back",
     "subtitle": "Sign in to your account",
     "emailAddress": "Email address",
@@ -55,7 +55,7 @@
       "support": "Support"
     }
   },
-     "register": {
+  "register": {
     "title": "Create your account",
     "fullName": "Full Name",
     "userName": "User Name",
@@ -87,6 +87,17 @@
       "zeroTrust": "Zero-trust credential shielding",
       "storage": "Zero-Knowledge Storage",
       "checkout": "Sub-second Checkout"
+    },
+    "sendCode": {
+      "backToLogin": "Back to Login",
+      "title": "Verification Code",
+      "description": "Enter your registered email address to receive a 6-digit confirmation code",
+      "email": "Email address",
+      "sending": "Sending...",
+      "submit": "Send Code",
+      "errors": {
+        "sendingFailed": "Sending Code Failed"
+      }
     }
   }
 }
