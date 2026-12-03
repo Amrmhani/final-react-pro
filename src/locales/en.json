@@ -54,5 +54,39 @@
       "terms": "Terms",
       "support": "Support"
     }
+  },
+     "register": {
+    "title": "Create your account",
+    "fullName": "Full Name",
+    "userName": "User Name",
+    "email": "Email address",
+    "phoneNumber": "Phone number",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "agreeTo": "I agree to the",
+    "terms": "Terms of Service",
+    "and": "and",
+    "privacy": "Privacy Policy",
+    "loading": "Loading...",
+    "submit": "Register",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "errors": {
+      "registrationFailed": "Registration Failed"
+    },
+    "sidePanel": {
+      "curatedReserve": "CURATED RESERVE",
+      "secure": "TLS 1.3 256-bit Secure",
+      "memberOnboarding": "MEMBER ONBOARDING",
+      "heading": "Everything you need,",
+      "headingHighlight": "in one place.",
+      "description": "Join IndigoStore today. Secure authentication keeps your orders, curations, and payment methods protected with end-to-end encryption.",
+      "autonomousSync": "AUTONOMOUS SYNC",
+      "encrypted": "Encrypted",
+      "vaultArchitecture": "Vault Architecture & Curation Engine",
+      "zeroTrust": "Zero-trust credential shielding",
+      "storage": "Zero-Knowledge Storage",
+      "checkout": "Sub-second Checkout"
+    }
   }
 }
