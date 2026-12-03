@@ -11,12 +11,14 @@ import { registerSchema } from "../../validations/authSchemas";
 import axios from "axios";
 import CustomButton from "../../components/UI/Button/Button";
 import RegisterSidePanel from "../../components/RegisterSidePanel/RegisterSidePanel";
+import { useTranslation } from "react-i18next";
 
 export default function Register() {
 
     const navigate = useNavigate();
     const [serverError, setServerError] = useState(null);
     const [succes, setucces] = useState(false);
+    const { t } = useTranslation();
 
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
         resolver: yupResolver(registerSchema), mode: "onBlur"
@@ -29,7 +31,7 @@ export default function Register() {
             navigate('/login');
         } catch (err) {
             console.log(err.response);
-            setServerError("Registeration Failed");
+           setServerError(t("register.errors.registrationFailed"));
         }
     }
 
@@ -101,7 +103,7 @@ export default function Register() {
                                         md: "-1px",
                                     },
                                 }}>
-                                Create your account
+                                {t("register.title")}
                             </Typography>
                         </Box>
 
@@ -109,7 +111,7 @@ export default function Register() {
 
                         <Box component={'form'} onSubmit={handleSubmit(onSubmit)}>
                             <TextField
-                                label="FullName"
+                                label={t("register.fullName")}
                                 fullWidth
                                 margin="dense"
                                 {...register('fullName')}
@@ -118,7 +120,7 @@ export default function Register() {
                             />
 
                             <TextField
-                                label="User Name"
+                                label={t("register.userName")}
                                 fullWidth
                                 margin="dense"
                                 {...register('userName')}
@@ -126,7 +128,7 @@ export default function Register() {
                                 helperText={errors.userName?.message}
                             />
                             <TextField
-                                label="Email address"
+                                label={t("register.email")}
                                 fullWidth
                                 margin="dense"
                                 {...register('email')}
@@ -135,7 +137,7 @@ export default function Register() {
                             />
 
                             <TextField
-                                label="Phone number"
+                                label={t("register.phoneNumber")}
                                 fullWidth
                                 margin="dense"
                                 {...register('phoneNumber')}
@@ -144,7 +146,7 @@ export default function Register() {
                             />
 
                             <TextField
-                                label="Password"
+                                label={t("register.password")}
                                 type="password"
                                 fullWidth
                                 margin="dense"
@@ -154,7 +156,7 @@ export default function Register() {
                             />
 
                             <TextField
-                                label="Confirm password"
+                                label={t("register.confirmPassword")}
                                 type="password"
                                 fullWidth
                                 margin="dense"
@@ -183,13 +185,13 @@ export default function Register() {
                                 control={<Checkbox />}
                                 label={
                                     <>
-                                        I agree to the{" "}
+                                        {t("register.agreeTo")}{" "}
                                         <MuiLink href="/terms" underline="hover">
-                                            Terms of Service
+                                            {t("register.terms")}
                                         </MuiLink>
-                                        {" "}and{" "}
+                                        {" "}{t("register.and")}{" "}
                                         <MuiLink href="/privacy" underline="hover">
-                                            Privacy Policy
+                                            {t("register.privacy")}
                                         </MuiLink>
                                     </>
                                 }
@@ -209,7 +211,9 @@ export default function Register() {
                                 }
                                 disabled={isSubmitting}
                             >
-                                {isSubmitting ? "Loading..." : "register"}
+                                {isSubmitting
+                                    ? t("register.loading")
+                                    : t("register.submit")}
                             </CustomButton>
 
                             <Typography variant="register-1" sx={{
@@ -218,9 +222,9 @@ export default function Register() {
                                 textAlign: "center",
                                 fontSize: { xs: 12, sm: 13, md: 14 },
                                 lineHeight: 1.6,
-                            }}>Already have an account?
+                            }}>{t("register.haveAccount")}{" "}
                                 <RouterLink to="/login" style={{ color: "#4E45D5" }}>
-                                    Sign in
+                                     {t("register.signIn")}
                                 </RouterLink>
                             </Typography>
 
