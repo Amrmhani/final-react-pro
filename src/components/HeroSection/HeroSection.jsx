@@ -157,21 +157,12 @@ export default function () {
                             </Box>
 
                         </Box>
-                        <Box
-                            sx={{
-                                position: "relative",
-                                width: { xs: "100%", md: "45%" },
-                                maxWidth: 520,
-                                height: { xs: 380, sm: 480, md: 600 },
-                                mx: "auto",
-                                flexShrink: 0,
-                            }}
-                        >
+                        
                             <Box
                                 sx={{
                                     position: "relative",
                                     width: { xs: "100%", md: "45%" },
-                                    maxWidth: 520,
+                                    maxWidth: 560,
                                     height: { xs: 380, sm: 480, md: 600 },
                                     mx: "auto",
                                     flexShrink: 0,
@@ -279,7 +270,7 @@ export default function () {
                                         </Typography>
                                     </Box>
                                 </Box>
-                            </Box>
+                            
                         </Box>
                     </Box>
                 </Container>
