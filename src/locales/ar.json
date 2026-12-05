@@ -11,10 +11,31 @@
     "switchLanguage": "English"
   },
   "home": {
-    "categories": "التصنيفات",
+    "hero": {
+      "badge": "مجموعة أزياء خريف وشتاء 2025",
+      "title": "أساسيات مختارة بعناية، لتناسب أناقة حياتك اليومية.",
+      "description": "اكتشف تصاميم معمارية مميزة، وأقمشة صوفية مستدامة، وقطعاً منزلية حرفية صُنعت بأعلى درجات الدقة والإتقان.",
+      "shopNow": "تسوق الآن",
+      "exploreCollection": "استكشف المجموعة",
+      "statistics": {
+        "materialsValue": "100%",
+        "materialsLabel": "مواد قابلة للتتبع",
+        "dispatchValue": "48 ساعة",
+        "dispatchLabel": "شحن سريع",
+        "ratingValue": "4.9/5",
+        "ratingLabel": "تقييم المجموعة"
+      },
+      "imageCard": {
+        "release": "إصدار أتيليه 04",
+        "title": "مجموعة منتصف الليل المنحوتة",
+        "crafted": "صُنع في إيطاليا واليابان",
+        "subtitle": "إصدارات محدودة الكمية"
+      }
+    },
+    "categories": "الفئات",
     "products": "المنتجات",
-    "localStoragiesError": "فشل تحميل التصنيفات",
-    "footer": "التذييل"
+    "localStoragiesError": "فشل تحميل الفئات",
+    "footer":"التذييل"
   },
   "products": {
     "addToCart": "أضف إلى السلة",
