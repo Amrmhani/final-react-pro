@@ -1,212 +1,468 @@
-import { styled, alpha } from '@mui/material/styles';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
-import react, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Button, IconButton, Tooltip } from '@mui/material';
+
+import { useState } from "react";
+import { styled, alpha } from "@mui/material/styles";
+import {
+  AppBar, Box, Toolbar, Typography, Button
+  , IconButton, Tooltip, InputBase, Drawer
+  , List, ListItem, ListItemButton,
+  ListItemText, Divider,
+} from "@mui/material";
+
+import { Link } from "react-router-dom";
+
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
+import DarkModeIcon from "@mui/icons-material/DarkMode";
+import LightModeIcon from "@mui/icons-material/LightMode";
+import PersonIcon from "@mui/icons-material/Person";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+import ShoppingBagIcon from "@mui/icons-material/ShoppingBag";
+
 import SearchIcon from "../../assets/icons/search.png";
-import InputBase from '@mui/material/InputBase';
-import { useAuthstore } from '../../store/useAuthStore';
-import { useThemeStore } from '../../store/themeStore';
-import DarkModeIcon from '@mui/icons-material/DarkMode';
-import LightModeIcon from '@mui/icons-material/LightMode';
-import { useLanguageStore } from '../../store/languageStore';
-import PersonIcon from '@mui/icons-material/Person';
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
-import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
-import Logo from '../../assets/Icons/IndigoStoreLogo.png'
+import Logo from "../../assets/Icons/IndigoStoreLogo.png";
+import { useEffect } from "react";
+import { useTheme, useMediaQuery } from "@mui/material";
+import { useAuthstore } from "../../store/useAuthStore";
+import { useThemeStore } from "../../store/themeStore";
+import { useLanguageStore } from "../../store/languageStore";
+
+
+
+
+const Search = styled("div")(({ theme }) => ({
+  position: "relative",
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: alpha(theme.palette.text.primary, 0.06),
+  "&:hover": {
+    backgroundColor: alpha(theme.palette.text.primary, 0.1),
+  },
+  width: "100%",
+}));
+
+const SearchIconWrapper = styled("div")(({ theme }) => ({
+  padding: theme.spacing(0, 1.5),
+  height: "100%",
+  position: "absolute",
+  pointerEvents: "none",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+}));
+
+const StyledInputBase = styled(InputBase)(({ theme }) => ({
+  color: "inherit",
+  width: "100%",
+  "& .MuiInputBase-input": {
+    padding: theme.spacing(1.2, 1, 1.2, 0),
+    paddingLeft: `calc(1em + ${theme.spacing(4)})`,
+    width: "100%",
+  },
+}));
+
+const navLinks = [
+  { label: "Home", path: "/" },
+  { label: "Shop", path: "/shop" },
+  { label: "Collections", path: "/collections" },
+  { label: "About", path: "/about" },
+  { label: "Contact", path: "/contact" },
+];
 
 export default function Navbar() {
-  const Search = styled('div')(({ theme }) => ({
-    position: 'relative',
-    borderRadius: theme.shape.borderRadius,
-    backgroundColor: alpha(theme.palette.common.white, 0.15),
-    '&:hover': {
-      backgroundColor: alpha(theme.palette.common.white, 0.25),
-    },
-    marginLeft: 0,
-    width: '100%',
-    [theme.breakpoints.up('sm')]: {
-      marginLeft: theme.spacing(1),
-      width: 'auto',
-    },
-  }));
 
-  const SearchIconWrapper = styled('div')(({ theme }) => ({
-    padding: theme.spacing(0, 2),
-    height: '100%',
-    position: 'absolute',
-    pointerEvents: 'none',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-  }));
-  const StyledInputBase = styled(InputBase)(({ theme }) => ({
-    color: 'inherit',
-    width: '100%',
-    '& .MuiInputBase-input': {
-      padding: theme.spacing(1, 1, 1, 0),
-      paddingLeft: `calc(1em + ${theme.spacing(4)})`,
-      transition: theme.transitions.create('width'),
-      [theme.breakpoints.up('sm')]: {
-        width: '12ch',
-        '&:focus': {
-          width: '20ch',
-        },
-      },
-    },
-  }));
+  const [openMenu, setOpenMenu] = useState(false);
+  const theme = useTheme();
+  const isDesktop = useMediaQuery(
+    theme.breakpoints.up("lg"),
+    { noSsr: true }
+  );
 
+  useEffect(() => {
+    if (isDesktop && openMenu) {
+      setOpenMenu(false);
+    }
+  }, [isDesktop, openMenu]);
   const token = useAuthstore((state) => state.token);
   const logout = useAuthstore((state) => state.logout);
+
   const toggleMode = useThemeStore((state) => state.toggleMode);
   const mode = useThemeStore((state) => state.mode);
 
   const language = useLanguageStore((state) => state.language);
   const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
 
+  const closeMenu = () => setOpenMenu(false);
+
+  const handleLogout = () => {
+    logout();
+    closeMenu();
+  };
+
   return (
-    <AppBar position="static"
-      sx={{
-        backgroundColor: "background.default",
-        color: "text.primary",
-        boxShadow: "none",
-        borderBottom: "1px solid",
-        borderColor: "divider",
-        height: 80,
-      }}>
-      <Toolbar sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2, }}>
-        <Box
-          component={Link}
-          to="/"
+    <>
+      <AppBar
+        position="static"
+        sx={{
+          backgroundColor: "background.default",
+          color: "text.primary",
+          boxShadow: "none",
+          borderBottom: "1px solid",
+          borderColor: "divider",
+        }}
+      >
+        <Toolbar
           sx={{
+            minHeight: { xs: 68, md: 80 },
+            px: { xs: 2, sm: 3, md: 4 },
             display: "flex",
-            alignItems: "center",
-            gap: 1,
-            textDecoration: "none",
-            color: "inherit",
+            justifyContent: "space-between",
+            gap: { xs: 1, md: 2 },
           }}
         >
+
           <Box
-            component="img"
-            src={Logo}
-            alt="IndigoStore Logo"
+            component={Link}
+            to="/"
             sx={{
-              width: 40,
-              height: 40,
-              objectFit: "contain",
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
+              textDecoration: "none",
+              color: "inherit",
+              flexShrink: 0,
             }}
-          />
-
-          <Typography variant="h6" fontWeight={700}>
-            IndigoStore
-          </Typography>
-        </Box>
-        <Box sx={{ flexGrow: 1, display: "flex", justifyContent: "center", alignItems: "center", gap: 1 }}>
-          <Button component={Link} to='/'
-            sx={{
-              color: "inherit", transition: "all 0.3s ease",
-              "&:hover": {
-                color: "#8683BA",
-                backgroundColor: "primary.main",
-              }
-            }}
-          >Home</Button>
-          <Button component={Link} to='/' sx={{
-            color: "inherit", transition: "all 0.3s ease",
-            "&:hover": {
-              color: "#8683BA",
-              backgroundColor: "primary.main",
-            }
-          }}>Shop</Button>
-          <Button component={Link} to='/' sx={{
-            color: "inherit", transition: "all 0.3s ease",
-            "&:hover": {
-              color: "#8683BA",
-              backgroundColor: "primary.main",
-            }
-          }}>Collections</Button>
-          <Button component={Link} to='/' sx={{
-            color: "inherit", transition: "all 0.3s ease",
-            "&:hover": {
-              color: "#8683BA",
-              backgroundColor: "primary.main",
-            }
-          }}>About</Button>
-          <Button component={Link} to='/' sx={{
-            color: "inherit", transition: "all 0.3s ease",
-            "&:hover": {
-              color: "#8683BA",
-              backgroundColor: "primary.main",
-            }
-          }}>Contact</Button>
-          {token ? <>
-            <Button sx={{ color: "inherit" }} onClick={logout}>Logout</Button>
-          </> : <>
-            <Button component={Link} to='login' sx={{
-              color: "inherit", transition: "all 0.3s ease",
-              "&:hover": {
-                color: "#8683BA",
-                backgroundColor: "primary.main",
-              }
-            }}>Login</Button>
-          </>
-          }
-        </Box>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <Search sx={{ backgroundColor: "#FFFFFF", }}>
-            <SearchIconWrapper>
-              <img src={SearchIcon} alt="search" width={20} height={20} />
-            </SearchIconWrapper>
-            <StyledInputBase
-              placeholder="Search products, categories, brands..."
-              inputProps={{ 'aria-label': 'search' }}
+          >
+            <Box
+              component="img"
+              src={Logo}
+              alt="IndigoStore Logo"
+              sx={{
+                width: { xs: 34, md: 40 },
+                height: { xs: 34, md: 40 },
+                objectFit: "contain",
+              }}
             />
-          </Search>
 
-          <Tooltip title={mode == "light" ? "Dark mode" : "light mode"}>
-            <IconButton
-              onClick={toggleMode}
-              color="inherit"
-              sx={{ ml: 2 }}
+            <Typography
+              sx={{
+                fontSize: { xs: 17, sm: 19, md: 22 },
+                fontWeight: 700,
+              }}
             >
-              {mode === 'light' ? <DarkModeIcon /> : <LightModeIcon />}
+              IndigoStore
+            </Typography>
+          </Box>
+
+          <Box
+            sx={{
+              display: { xs: "none", lg: "flex" },
+              alignItems: "center",
+              justifyContent: "center",
+              flexGrow: 1,
+              gap: { lg: 0.5, xl: 1 },
+            }}
+          >
+            {navLinks.map((item) => (
+              <Button
+                key={item.label}
+                component={Link}
+                to={item.path}
+                sx={{
+                  color: "inherit",
+                  whiteSpace: "nowrap",
+                  fontSize: 14,
+                  transition: "all 0.3s ease",
+                  "&:hover": {
+                    color: "#8683BA",
+                    backgroundColor: "action.hover",
+                  },
+                }}
+              >
+                {item.label}
+              </Button>
+            ))}
+
+            {token ? (
+              <Button
+                onClick={handleLogout}
+                sx={{ color: "inherit" }}
+              >
+                Logout
+              </Button>
+            ) : (
+              <Button
+                component={Link}
+                to="/login"
+                sx={{ color: "inherit" }}
+              >
+                Login
+              </Button>
+            )}
+          </Box>
+
+          <Box
+            sx={{
+              display: { xs: "none", md: "block" },
+              width: { md: 190, lg: 200, xl: 260 },
+              flexShrink: 1,
+            }}
+          >
+            <Search>
+              <SearchIconWrapper>
+                <Box
+                  component="img"
+                  src={SearchIcon}
+                  alt="Search"
+                  sx={{ width: 18, height: 18 }}
+                />
+              </SearchIconWrapper>
+
+              <StyledInputBase
+                placeholder="Search products..."
+                inputProps={{
+                  "aria-label": "search",
+                }}
+              />
+            </Search>
+          </Box>
+
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: { xs: 0, sm: 0.5 },
+              flexShrink: 0,
+            }}
+          >
+            <Tooltip title={mode === "light" ? "Dark mode" : "Light mode"}>
+              <IconButton
+                onClick={toggleMode}
+                color="inherit"
+                size="small"
+              >
+                {mode === "light" ? (
+                  <DarkModeIcon />
+                ) : (
+                  <LightModeIcon />
+                )}
+              </IconButton>
+            </Tooltip>
+
+            <Button
+              onClick={toggleLanguage}
+              sx={{
+                color: "inherit",
+                minWidth: 35,
+                px: 1,
+              }}
+            >
+              {language === "en" ? "AR" : "EN"}
+            </Button>
+
+            {token && (
+              <>
+                <Tooltip title="Wishlist">
+                  <IconButton
+                    color="inherit"
+                    size="small"
+                    sx={{ display: { xs: "none", sm: "flex" } }}
+                  >
+                    <FavoriteBorderIcon />
+                  </IconButton>
+                </Tooltip>
+
+                <Tooltip title="Account">
+                  <IconButton
+                    component={Link}
+                    to="/profile"
+                    color="inherit"
+                    size="small"
+                    sx={{ display: { xs: "none", sm: "flex" } }}
+                  >
+                    <PersonIcon />
+                  </IconButton>
+                </Tooltip>
+
+                <Tooltip title="Cart">
+                  <IconButton
+                    component={Link}
+                    to="/cart"
+                    color="inherit"
+                    size="small"
+                    sx={{ display: { xs: "none", sm: "flex" } }}
+                  >
+                    <ShoppingBagIcon />
+                  </IconButton>
+                </Tooltip>
+              </>
+            )}
+
+            <IconButton
+              onClick={() => setOpenMenu(true)}
+              color="inherit"
+              sx={{
+                display: { xs: "flex", lg: "none" },
+                ml: { xs: 0, sm: 1 },
+              }}
+              aria-label="Open navigation menu"
+            >
+              <MenuIcon />
             </IconButton>
-          </Tooltip>
-          <Button onClick={toggleLanguage} sx={{ color: "inherit" }}>
-            {language == "en" ? "AR" : "EN"}
-          </Button>
-          {token && (
+          </Box>
+
+        </Toolbar>
+      </AppBar>
+
+      <Drawer
+        anchor={language === "ar" ? "right" : "left"}
+        open={openMenu}
+        onClose={closeMenu}
+        PaperProps={{
+          sx: {
+            width: { xs: "85%", sm: 320 },
+            maxWidth: 360,
+            backgroundColor: "background.default",
+            color: "text.primary",
+          },
+        }}
+      >
+        <Box sx={{ p: 2 }}>
+
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              mb: 2,
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+              }}
+            >
+              <Box
+                component="img"
+                src={Logo}
+                alt="IndigoStore"
+                sx={{ width: 35, height: 35 }}
+              />
+
+              <Typography fontWeight={700}>
+                IndigoStore
+              </Typography>
+            </Box>
+
+            <IconButton onClick={closeMenu} color="inherit">
+              <CloseIcon />
+            </IconButton>
+          </Box>
+
+          <Divider sx={{ mb: 2 }} />
+
+          <Box sx={{ mb: 2 }}>
+            <Search>
+              <SearchIconWrapper>
+                <Box
+                  component="img"
+                  src={SearchIcon}
+                  alt="Search"
+                  sx={{ width: 18, height: 18 }}
+                />
+              </SearchIconWrapper>
+
+              <StyledInputBase
+                placeholder="Search products..."
+                inputProps={{ "aria-label": "search" }}
+              />
+            </Search>
+          </Box>
+
+          <List>
+            {navLinks.map((item) => (
+              <ListItem key={item.label} disablePadding>
+                <ListItemButton
+                  component={Link}
+                  to={item.path}
+                  onClick={closeMenu}
+                  sx={{
+                    borderRadius: 2,
+                    "&:hover": {
+                      backgroundColor: "action.hover",
+                    },
+                  }}
+                >
+                  <ListItemText primary={item.label} />
+                </ListItemButton>
+              </ListItem>
+            ))}
+          </List>
+
+          <Divider sx={{ my: 2 }} />
+
+          {token ? (
             <>
-              <Tooltip title="Wishlist">
-                <IconButton color="inherit">
-                  <FavoriteBorderIcon />
-                </IconButton>
-              </Tooltip>
-              <Tooltip title="Account">
-                <IconButton
-                  color="inherit"
-                  component={Link}
-                  to="/profile"
-                >
-                  <PersonIcon />
-                </IconButton>
-              </Tooltip>
-              <Tooltip title="Cart">
-                <IconButton
-                  color="inherit"
-                  component={Link}
-                  to="/cart"
-                >
-                  <ShoppingBagIcon />
-                </IconButton>
-              </Tooltip>
+              <List>
+                <ListItem disablePadding>
+                  <ListItemButton
+                    component={Link}
+                    to="/wishlist"
+                    onClick={closeMenu}
+                  >
+                    <FavoriteBorderIcon sx={{ mr: 2 }} />
+                    <ListItemText primary="Wishlist" />
+                  </ListItemButton>
+                </ListItem>
+
+                <ListItem disablePadding>
+                  <ListItemButton
+                    component={Link}
+                    to="/profile"
+                    onClick={closeMenu}
+                  >
+                    <PersonIcon sx={{ mr: 2 }} />
+                    <ListItemText primary="Account" />
+                  </ListItemButton>
+                </ListItem>
+
+                <ListItem disablePadding>
+                  <ListItemButton
+                    component={Link}
+                    to="/cart"
+                    onClick={closeMenu}
+                  >
+                    <ShoppingBagIcon sx={{ mr: 2 }} />
+                    <ListItemText primary="Cart" />
+                  </ListItemButton>
+                </ListItem>
+              </List>
+
+              <Button
+                fullWidth
+                variant="outlined"
+                color="inherit"
+                onClick={handleLogout}
+                sx={{ mt: 1 }}
+              >
+                Logout
+              </Button>
             </>
+          ) : (
+            <Button
+              fullWidth
+              component={Link}
+              to="/login"
+              variant="contained"
+              onClick={closeMenu}
+              sx={{ mt: 1 }}
+            >
+              Login
+            </Button>
           )}
+
         </Box>
-      </Toolbar>
-    </AppBar>
-  )
+      </Drawer>
+    </>
+  );
 }
