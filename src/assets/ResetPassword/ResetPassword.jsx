@@ -84,13 +84,18 @@ export default function ResetPassword() {
         minHeight: "100vh",
         width: "100%",
         display: "flex",
+        flexDirection: { xs: "column", md: "row" },
+        backgroundColor: "#F8F7FF",
+        boxSizing: "border-box",
       }}
     >
       <Box
         sx={{
-          width: "50%",
-          minHeight: "100vh",
-          display: { xs: "none", md: "block" },
+          width: { xs: "100%", md: "50%" },
+          minWidth: 0,
+          minHeight: { xs: "auto", md: "100vh" },
+          display: "block",
+          flexShrink: 0,
         }}
       >
         <ResetPasswordSidePanel />
@@ -98,6 +103,9 @@ export default function ResetPassword() {
       <Box
         sx={{
           flex: 1,
+          minWidth: 0,
+          width: "100%",
+          boxSizing: "border-box",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
@@ -117,7 +125,7 @@ export default function ResetPassword() {
         >
           <Box>
             <Typography className="font-Primary"
-              sx={{ fontSize: 40, mb: 1 }}>
+              sx={{ fontSize: {xs:20,sm:30,md:40}, mb: 1 }}>
               Reset Password
             </Typography>
             <Typography className="font-secondery" sx={{ mb: 4 }}>
