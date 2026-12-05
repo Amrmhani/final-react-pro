@@ -9,10 +9,11 @@ import {
 
 import registerpicture from "../../assets/Pictures/register.png";
 import Logo from "../../assets/Icons/Logo.png";
-import ShieldIcon from "../../assets/Icons/Login-shield.png";
-import LockIcon from "../../assets/Icons/lock-icon.png";
+import { useTranslation } from "react-i18next";
+
 
 const ResetPasswordSidePanel = () => {
+    const { t } = useTranslation();
     return (
 
         <Box
@@ -100,14 +101,14 @@ const ResetPasswordSidePanel = () => {
                                 maxWidth: 105,
                             }}
                         >
-                            VERIFIED SECURITY
+                            {t("resetPassword.sidePanel.verifiedSecurity")}
                         </Typography>
                     </Box>
                 </Stack>
 
                 <Chip
                     size="small"
-                    label="Account Recovery Service"
+                    label={t("resetPassword.sidePanel.accountRecovery")}
                     sx={{
                         color: "#FFFFFF",
                         backgroundColor: "rgba(255,255,255,0.12)",
@@ -187,7 +188,7 @@ const ResetPasswordSidePanel = () => {
                                     color: "#C4C1FB",
                                 }}
                             >
-                                CURATED RESERVE
+                                {t("resetPassword.sidePanel.curatedReserve")}
                             </Typography>
                         </Box>
                     </Stack>
@@ -205,7 +206,7 @@ const ResetPasswordSidePanel = () => {
                                 }}
                             />
                         }
-                        label="Curated Catalog v4.2"
+                        label={t("resetPassword.sidePanel.catalog")}
                         sx={{
                             width: 175,
                             height: 24,
@@ -237,7 +238,7 @@ const ResetPasswordSidePanel = () => {
                             fontWeight: 750,
                         }}
                     >
-                        Everything you need,
+                        {t("resetPassword.sidePanel.heading")}
 
                         <Box
                             className="font-Primary"
@@ -247,7 +248,7 @@ const ResetPasswordSidePanel = () => {
                                 color: "#AAA5F5",
                             }}
                         >
-                            in one place.
+                            {t("resetPassword.sidePanel.headingHighlight")}
                         </Box>
                     </Typography>
 
@@ -263,9 +264,7 @@ const ResetPasswordSidePanel = () => {
                             fontWeight: 400,
                         }}
                     >
-                        Join IndigoStore today. Secure authentication keeps
-                        your orders, curations, and payment methods protected
-                        with end-to-end encryption.
+                        {t("resetPassword.sidePanel.description")}
                     </Typography>
                 </Box>
 
@@ -319,7 +318,7 @@ const ResetPasswordSidePanel = () => {
                                     letterSpacing: 0.66,
                                 }}
                             >
-                                Architectural Essentials
+                                {t("resetPassword.sidePanel.architecturalEssentials")}
                             </Typography>
 
 
@@ -333,7 +332,7 @@ const ResetPasswordSidePanel = () => {
                                 mt: 0.5,
                             }}
                         >
-                            New Spring allocation ready for dispatch
+                            {t("resetPassword.sidePanel.allocation")}
                         </Typography>
 
 
@@ -358,7 +357,7 @@ const ResetPasswordSidePanel = () => {
                             color: "#8885C5",
                         }}
                     >
-                        © 2025 IndigoStore Inc.
+                        {t("resetPassword.sidePanel.copyright")}
                     </Typography>
 
                     <Stack
@@ -376,7 +375,7 @@ const ResetPasswordSidePanel = () => {
                                 cursor: "pointer",
                             }}
                         >
-                            Privacy Policy
+                            {t("resetPassword.sidePanel.privacyPolicy")}
                         </Typography>
 
                         <Typography
@@ -387,7 +386,7 @@ const ResetPasswordSidePanel = () => {
                                 cursor: "pointer",
                             }}
                         >
-                            Security Protocol
+                            {t("resetPassword.sidePanel.securityProtocol")}
                         </Typography>
                     </Stack>
                 </Box>
