@@ -16,6 +16,7 @@ import { useLanguageStore } from '../../store/languageStore';
 import PersonIcon from '@mui/icons-material/Person';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
+import Logo from '../../assets/Icons/IndigoStoreLogo.png'
 
 export default function Navbar() {
   const Search = styled('div')(({ theme }) => ({
@@ -67,81 +68,144 @@ export default function Navbar() {
   const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
 
   return (
-    <AppBar position="static">
-      <Toolbar>
-        <Typography variant='h6' component={Link} to='/' sx={{ textDecoration: 'none' }}>
-          IndigoStore
-        </Typography>
-        <Box sx={{ flexGrow: 1 }}>
+    <AppBar position="static"
+      sx={{
+        backgroundColor: "background.default",
+        color: "text.primary",
+        boxShadow: "none",
+        borderBottom: "1px solid",
+        borderColor: "divider",
+        height: 80,
+      }}>
+      <Toolbar sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2, }}>
+        <Box
+          component={Link}
+          to="/"
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
+            textDecoration: "none",
+            color: "inherit",
+          }}
+        >
+          <Box
+            component="img"
+            src={Logo}
+            alt="IndigoStore Logo"
+            sx={{
+              width: 40,
+              height: 40,
+              objectFit: "contain",
+            }}
+          />
+
+          <Typography variant="h6" fontWeight={700}>
+            IndigoStore
+          </Typography>
+        </Box>
+        <Box sx={{ flexGrow: 1, display: "flex", justifyContent: "center", alignItems: "center", gap: 1 }}>
           <Button component={Link} to='/'
             sx={{
               color: "inherit", transition: "all 0.3s ease",
               "&:hover": {
-                color: "primary.main",
-                backgroundColor: "rgba(78, 69, 213, 0.08)",
+                color: "#8683BA",
+                backgroundColor: "primary.main",
               }
             }}
           >Home</Button>
-          <Button sx={{ color: "inherit" }} component={Link} to='/'>Shop</Button>
-          <Button sx={{ color: "inherit" }} component={Link} to='/'>Collections</Button>
-          <Button sx={{ color: "inherit" }} component={Link} to='/'>About</Button>
-          <Button sx={{ color: "inherit" }} component={Link} to='/'>Contact</Button>
+          <Button component={Link} to='/' sx={{
+            color: "inherit", transition: "all 0.3s ease",
+            "&:hover": {
+              color: "#8683BA",
+              backgroundColor: "primary.main",
+            }
+          }}>Shop</Button>
+          <Button component={Link} to='/' sx={{
+            color: "inherit", transition: "all 0.3s ease",
+            "&:hover": {
+              color: "#8683BA",
+              backgroundColor: "primary.main",
+            }
+          }}>Collections</Button>
+          <Button component={Link} to='/' sx={{
+            color: "inherit", transition: "all 0.3s ease",
+            "&:hover": {
+              color: "#8683BA",
+              backgroundColor: "primary.main",
+            }
+          }}>About</Button>
+          <Button component={Link} to='/' sx={{
+            color: "inherit", transition: "all 0.3s ease",
+            "&:hover": {
+              color: "#8683BA",
+              backgroundColor: "primary.main",
+            }
+          }}>Contact</Button>
           {token ? <>
             <Button sx={{ color: "inherit" }} onClick={logout}>Logout</Button>
           </> : <>
-            <Button sx={{ color: "inherit" }} component={Link} to='login'>Login</Button>
+            <Button component={Link} to='login' sx={{
+              color: "inherit", transition: "all 0.3s ease",
+              "&:hover": {
+                color: "#8683BA",
+                backgroundColor: "primary.main",
+              }
+            }}>Login</Button>
           </>
           }
         </Box>
-        <Search>
-          <SearchIconWrapper>
-            <img src={SearchIcon} alt="search" width={20} height={20} />
-          </SearchIconWrapper>
-          <StyledInputBase
-            placeholder="Search…"
-            inputProps={{ 'aria-label': 'search' }}
-          />
-        </Search>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <Search sx={{ backgroundColor: "#FFFFFF", }}>
+            <SearchIconWrapper>
+              <img src={SearchIcon} alt="search" width={20} height={20} />
+            </SearchIconWrapper>
+            <StyledInputBase
+              placeholder="Search products, categories, brands..."
+              inputProps={{ 'aria-label': 'search' }}
+            />
+          </Search>
 
-        <Tooltip title={mode == "light" ? "Dark mode" : "light mode"}>
-          <IconButton
-            onClick={toggleMode}
-            color="inherit"
-            sx={{ ml: 2 }}
-          >
-            {mode === 'light' ? <DarkModeIcon /> : <LightModeIcon />}
-          </IconButton>
-        </Tooltip>
-        <Button onClick={toggleLanguage} sx={{ color: "inherit" }}>
-          {language == "en" ? "AR" : "EN"}
-        </Button>
-        {token && (
-          <>
-            <Tooltip title="Wishlist">
-              <IconButton color="inherit">
-                <FavoriteBorderIcon />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title="Account">
-              <IconButton
-                color="inherit"
-                component={Link}
-                to="/profile"
-              >
-                <PersonIcon />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title="Cart">
-              <IconButton
-                color="inherit"
-                component={Link}
-                to="/cart"
-              >
-                <ShoppingBagIcon />
-              </IconButton>
-            </Tooltip>
-          </>
-        )}
+          <Tooltip title={mode == "light" ? "Dark mode" : "light mode"}>
+            <IconButton
+              onClick={toggleMode}
+              color="inherit"
+              sx={{ ml: 2 }}
+            >
+              {mode === 'light' ? <DarkModeIcon /> : <LightModeIcon />}
+            </IconButton>
+          </Tooltip>
+          <Button onClick={toggleLanguage} sx={{ color: "inherit" }}>
+            {language == "en" ? "AR" : "EN"}
+          </Button>
+          {token && (
+            <>
+              <Tooltip title="Wishlist">
+                <IconButton color="inherit">
+                  <FavoriteBorderIcon />
+                </IconButton>
+              </Tooltip>
+              <Tooltip title="Account">
+                <IconButton
+                  color="inherit"
+                  component={Link}
+                  to="/profile"
+                >
+                  <PersonIcon />
+                </IconButton>
+              </Tooltip>
+              <Tooltip title="Cart">
+                <IconButton
+                  color="inherit"
+                  component={Link}
+                  to="/cart"
+                >
+                  <ShoppingBagIcon />
+                </IconButton>
+              </Tooltip>
+            </>
+          )}
+        </Box>
       </Toolbar>
     </AppBar>
   )
