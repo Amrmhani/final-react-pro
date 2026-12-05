@@ -13,6 +13,9 @@ import { useThemeStore } from '../../store/themeStore';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import { useLanguageStore } from '../../store/languageStore';
+import PersonIcon from '@mui/icons-material/Person';
+import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 
 export default function Navbar() {
   const Search = styled('div')(({ theme }) => ({
@@ -60,8 +63,8 @@ export default function Navbar() {
   const toggleMode = useThemeStore((state) => state.toggleMode);
   const mode = useThemeStore((state) => state.mode);
 
-const language = useLanguageStore((state)=>state.language);
-const toggleLanguage = useLanguageStore((state)=>state.toggleLanguage);
+  const language = useLanguageStore((state) => state.language);
+  const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
 
   return (
     <AppBar position="static">
@@ -91,18 +94,44 @@ const toggleLanguage = useLanguageStore((state)=>state.toggleLanguage);
             inputProps={{ 'aria-label': 'search' }}
           />
         </Search>
-        <Tooltip title={mode == "light"?"Dark mode" : "light mode" }>
-        <IconButton
-          onClick={toggleMode}
-          color="inherit"
-          sx={{ ml: 2 }}
-        >
-          {mode === 'light' ? <DarkModeIcon /> : <LightModeIcon />}
-        </IconButton>
+        
+        <Tooltip title={mode == "light" ? "Dark mode" : "light mode"}>
+          <IconButton
+            onClick={toggleMode}
+            color="inherit"
+            sx={{ ml: 2 }}
+          >
+            {mode === 'light' ? <DarkModeIcon /> : <LightModeIcon />}
+          </IconButton>
         </Tooltip>
-        <Button onClick={toggleLanguage} sx={{color:"inherit"}}>
-         {language == "en"?"العربية" :"English"}
+        <Button onClick={toggleLanguage} sx={{ color: "inherit" }}>
+          {language == "en" ? "AR" : "EN"}
         </Button>
+        <Tooltip title="Wishlist">
+          <IconButton color="inherit">
+            <FavoriteBorderIcon />
+          </IconButton>
+        </Tooltip>
+
+        <Tooltip title="Account">
+          <IconButton
+            color="inherit"
+            component={Link}
+            to="/profile"
+          >
+            <PersonIcon />
+          </IconButton>
+        </Tooltip>
+
+        <Tooltip title="Cart">
+          <IconButton
+            color="inherit"
+            component={Link}
+            to="/cart"
+          >
+            <ShoppingBagIcon />
+          </IconButton>
+        </Tooltip>
       </Toolbar>
     </AppBar>
   )
