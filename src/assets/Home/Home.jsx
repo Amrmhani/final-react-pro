@@ -25,6 +25,7 @@ export default function Home() {
                             justifyContent: "space-between",
                             gap: 4,
                             minHeight: 750,
+                            flexDirection: { xs: "column", md: "row" }
                         }}
                     >
                         <Box sx={{
@@ -58,20 +59,20 @@ export default function Home() {
                                     "& .MuiChip-icon": {
                                         mr: 0.5,
                                     },
-                                    mb:5
+                                    mb: 5
                                 }}
                             />
                             <Typography className="font-Primary" sx={{
-                                fontSize: "56px", lineHeight: "64px",
+                                fontSize: { xs: 36, md: 56 }, lineHeight: "64px",
                                 letterSpacing: "-1.7px",
                             }}>
-                                 {t("home.hero.title")}
+                                {t("home.hero.title")}
                             </Typography>
                             <Typography className="font-secondery" sx={{
                                 fontSize: "18px", lineHeight: "28px",
                                 letterSpacing: "0px",
                             }}>
-                                 {t("home.hero.description")}
+                                {t("home.hero.description")}
                             </Typography>
                             <Box sx={{ flexDirection: "row", display: "flex", alignItems: "center", gap: 4, mt: 10 }}>
                                 <CustomButton
@@ -84,7 +85,7 @@ export default function Home() {
                                         borderRadius: 2,
                                     }}
                                 >
-                                     {t("home.hero.shopNow")}
+                                    {t("home.hero.shopNow")}
                                 </CustomButton>
                                 <SecondaryButton
                                     sx={{
@@ -94,7 +95,7 @@ export default function Home() {
                                         color: "#070235"
                                     }}
                                 >
-                                      {t("home.hero.exploreCollection")}
+                                    {t("home.hero.exploreCollection")}
                                 </SecondaryButton>
                             </Box>
                             <Box
@@ -139,7 +140,7 @@ export default function Home() {
                                     </Typography>
 
                                     <Typography sx={{ fontSize: 12, color: "#55545E" }}>
-                                         {t("home.hero.statistics.dispatchLabel")}
+                                        {t("home.hero.statistics.dispatchLabel")}
                                     </Typography>
                                 </Box>
                                 <Box>
@@ -154,7 +155,7 @@ export default function Home() {
                                     </Typography>
 
                                     <Typography sx={{ fontSize: 12, color: "#55545E" }}>
-                                            {t("home.hero.statistics.ratingLabel")}
+                                        {t("home.hero.statistics.ratingLabel")}
                                     </Typography>
                                 </Box>
                             </Box>
@@ -162,18 +163,22 @@ export default function Home() {
                         </Box>
                         <Box
                             sx={{
-                                width: "45%",
-                                display: "flex",
-                                justifyContent: "center",
-                                alignItems: "center",
+                                position: "relative",
+                                width: { xs: "100%", md: "45%" },
+                                maxWidth: 520,
+                                height: { xs: 380, sm: 480, md: 600 },
+                                mx: "auto",
+                                flexShrink: 0,
                             }}
                         >
                             <Box
                                 sx={{
                                     position: "relative",
-                                    width: "100%",
+                                    width: { xs: "100%", md: "45%" },
                                     maxWidth: 520,
-                                    height: 600,
+                                    height: { xs: 380, sm: 480, md: 600 },
+                                    mx: "auto",
+                                    flexShrink: 0,
                                 }}
                             >
                                 <Box
@@ -183,23 +188,25 @@ export default function Home() {
                                     sx={{
                                         width: "100%",
                                         height: "100%",
-                                        objectFit: "cover",
-                                        objectPosition: "center top",
+                                        objectFit: "contain",
+                                        objectPosition: "center",
                                         borderRadius: 3,
+                                        display: "block",
                                     }}
                                 />
                                 <Box
                                     sx={{
                                         position: "absolute",
-                                        bottom: 14,
+                                        bottom: { xs: 10, sm: 14 },
                                         left: "5%",
                                         right: "5%",
                                         backgroundColor: "#FFFFFF",
                                         borderRadius: 2,
-                                        p: 2,
+                                        p: { xs: 1, sm: 2 },
                                         display: "flex",
                                         alignItems: "center",
                                         justifyContent: "space-between",
+                                        gap: 1,
                                         boxShadow: "0px 8px 25px rgba(0,0,0,0.12)",
                                     }}
                                 >
@@ -215,8 +222,11 @@ export default function Home() {
                                             {t("home.hero.imageCard.release")}
                                         </Typography>
 
-                                        <Typography sx={{ fontSize: 16, fontWeight: 700 }}>
-                                           {t("home.hero.imageCard.title")}
+                                        <Typography sx={{
+                                            fontSize: { xs: 12, sm: 16 },
+                                            fontWeight: 700
+                                        }}>
+                                            {t("home.hero.imageCard.title")}
                                         </Typography>
                                     </Box>
 
@@ -239,11 +249,12 @@ export default function Home() {
                                 <Box
                                     sx={{
                                         position: "absolute",
-                                        bottom: -30,
-                                        left: -20,
+                                        bottom: { xs: -20, sm: -30 },
+                                        left: { xs: 0, sm: -20 },
+                                        maxWidth: "95%",
                                         backgroundColor: "#FFFFFF",
                                         borderRadius: 2,
-                                        p: 1.5,
+                                        p: { xs: 1, sm: 1.5 },
                                         display: "flex",
                                         alignItems: "center",
                                         gap: 1.5,
@@ -263,11 +274,11 @@ export default function Home() {
                                     />
 
                                     <Box>
-                                        <Typography sx={{ fontSize: 14, fontWeight: 700 }}>
-                                              {t("home.hero.imageCard.crafted")}
+                                        <Typography sx={{ fontSize: { xs: 11, sm: 14 }, fontWeight: 700 }}>
+                                            {t("home.hero.imageCard.crafted")}
                                         </Typography>
 
-                                        <Typography sx={{ fontSize: 12, color: "#666" }}>
+                                        <Typography sx={{ fontSize: { xs: 10, sm: 12 }, color: "#666" }}>
                                             {t("home.hero.imageCard.subtitle")}
                                         </Typography>
                                     </Box>
