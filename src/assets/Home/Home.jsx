@@ -6,10 +6,12 @@ import CustomButton from "../../components/UI/Button/Button";
 import SecondaryButton from "../../components/UI/Button/SecondaryButton";
 import heroPicture from "../Pictures/heroSectionPicture.jpg"
 import checkHome from "../../assets/Icons/checkhome.png"
+import { useTranslation } from "react-i18next";
 
 export default function Home() {
 
     const token = useAuthstore((state) => state.token)
+    const { t } = useTranslation();
     return (
         <Box>
             <Box sx={{
@@ -47,7 +49,7 @@ export default function Home() {
                                         }}
                                     />
                                 }
-                                label="AUTUMN / WINTER 2025 ATELIER"
+                                label={t("home.hero.badge")}
                                 sx={{
                                     width: 175,
                                     height: 24,
@@ -63,16 +65,13 @@ export default function Home() {
                                 fontSize: "56px", lineHeight: "64px",
                                 letterSpacing: "-1.7px",
                             }}>
-                                Curated Essentials,
-                                Refined for Everyday
-                                Living.
+                                 {t("home.hero.title")}
                             </Typography>
                             <Typography className="font-secondery" sx={{
                                 fontSize: "18px", lineHeight: "28px",
                                 letterSpacing: "0px",
                             }}>
-                                Discover architectural silhouettes, sustainable wools, and artisanal
-                                homeware crafted with meticulous precision.
+                                 {t("home.hero.description")}
                             </Typography>
                             <Box sx={{ flexDirection: "row", display: "flex", alignItems: "center", gap: 4, mt: 10 }}>
                                 <CustomButton
@@ -85,7 +84,7 @@ export default function Home() {
                                         borderRadius: 2,
                                     }}
                                 >
-                                    Shop Now
+                                     {t("home.hero.shopNow")}
                                 </CustomButton>
                                 <SecondaryButton
                                     sx={{
@@ -95,7 +94,7 @@ export default function Home() {
                                         color: "#070235"
                                     }}
                                 >
-                                    Explore Collection
+                                      {t("home.hero.exploreCollection")}
                                 </SecondaryButton>
                             </Box>
                             <Box
@@ -121,11 +120,11 @@ export default function Home() {
                                             color: "#070235",
                                         }}
                                     >
-                                        100%
+                                        {t("home.hero.statistics.materialsValue")}
                                     </Typography>
 
                                     <Typography sx={{ fontSize: 12, color: "#55545E" }}>
-                                        Traceable Materials
+                                        {t("home.hero.statistics.materialsLabel")}
                                     </Typography>
                                 </Box>
                                 <Box>
@@ -136,11 +135,11 @@ export default function Home() {
                                             color: "#070235",
                                         }}
                                     >
-                                        48h
+                                        {t("home.hero.statistics.dispatchValue")}
                                     </Typography>
 
                                     <Typography sx={{ fontSize: 12, color: "#55545E" }}>
-                                        Express Dispatch
+                                         {t("home.hero.statistics.dispatchLabel")}
                                     </Typography>
                                 </Box>
                                 <Box>
@@ -151,11 +150,11 @@ export default function Home() {
                                             color: "#070235",
                                         }}
                                     >
-                                        4.9/5
+                                        {t("home.hero.statistics.ratingValue")}
                                     </Typography>
 
                                     <Typography sx={{ fontSize: 12, color: "#55545E" }}>
-                                        Atelier Rating
+                                            {t("home.hero.statistics.ratingLabel")}
                                     </Typography>
                                 </Box>
                             </Box>
@@ -213,11 +212,11 @@ export default function Home() {
                                                 letterSpacing: 1,
                                             }}
                                         >
-                                            ATELIER RELEASE 04
+                                            {t("home.hero.imageCard.release")}
                                         </Typography>
 
                                         <Typography sx={{ fontSize: 16, fontWeight: 700 }}>
-                                            The Midnight Sculpted Series
+                                           {t("home.hero.imageCard.title")}
                                         </Typography>
                                     </Box>
 
@@ -265,11 +264,11 @@ export default function Home() {
 
                                     <Box>
                                         <Typography sx={{ fontSize: 14, fontWeight: 700 }}>
-                                            Crafted in Italy & Japan
+                                              {t("home.hero.imageCard.crafted")}
                                         </Typography>
 
                                         <Typography sx={{ fontSize: 12, color: "#666" }}>
-                                            Limited batch releases
+                                            {t("home.hero.imageCard.subtitle")}
                                         </Typography>
                                     </Box>
                                 </Box>
