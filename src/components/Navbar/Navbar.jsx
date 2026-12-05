@@ -94,7 +94,7 @@ export default function Navbar() {
             inputProps={{ 'aria-label': 'search' }}
           />
         </Search>
-        
+
         <Tooltip title={mode == "light" ? "Dark mode" : "light mode"}>
           <IconButton
             onClick={toggleMode}
@@ -107,31 +107,33 @@ export default function Navbar() {
         <Button onClick={toggleLanguage} sx={{ color: "inherit" }}>
           {language == "en" ? "AR" : "EN"}
         </Button>
-        <Tooltip title="Wishlist">
-          <IconButton color="inherit">
-            <FavoriteBorderIcon />
-          </IconButton>
-        </Tooltip>
-
-        <Tooltip title="Account">
-          <IconButton
-            color="inherit"
-            component={Link}
-            to="/profile"
-          >
-            <PersonIcon />
-          </IconButton>
-        </Tooltip>
-
-        <Tooltip title="Cart">
-          <IconButton
-            color="inherit"
-            component={Link}
-            to="/cart"
-          >
-            <ShoppingBagIcon />
-          </IconButton>
-        </Tooltip>
+        {token && (
+          <>
+            <Tooltip title="Wishlist">
+              <IconButton color="inherit">
+                <FavoriteBorderIcon />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title="Account">
+              <IconButton
+                color="inherit"
+                component={Link}
+                to="/profile"
+              >
+                <PersonIcon />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title="Cart">
+              <IconButton
+                color="inherit"
+                component={Link}
+                to="/cart"
+              >
+                <ShoppingBagIcon />
+              </IconButton>
+            </Tooltip>
+          </>
+        )}
       </Toolbar>
     </AppBar>
   )
