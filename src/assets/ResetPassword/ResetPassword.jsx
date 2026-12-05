@@ -7,6 +7,7 @@ import { resetPasswordSchema } from '../../validations/authSchemas';
 import axios from "axios";
 import CustomButton from '../../components/UI/Button/Button';
 import ResetPasswordSidePanel from "../../components/ResetPasswordSidePanel/ResetPasswordSidePanel";
+import { useTranslation } from "react-i18next";
 
 
 
@@ -43,7 +44,7 @@ export default function ResetPassword() {
 
     } catch (err) {
       console.log(err.response);
-      setServerError("Password Reset Failed");
+      setServerError(t("resetPassword.errors.resetFailed"));
     }
   };
 
@@ -69,15 +70,16 @@ export default function ResetPassword() {
         { email }
       );
 
-      setResendMessage("A new verification code has been sent to your email.");
+      setResendMessage(t("resetPassword.success.codeSent"));
 
     } catch (err) {
       console.log(err.response);
-      setResendError("Failed to resend verification code.");
+      setResendError(t("resetPassword.errors.resendFailed"));
     } finally {
       setResendLoading(false);
     }
   };
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -142,10 +144,10 @@ export default function ResetPassword() {
             <Box>
               <Typography className="font-Primary"
                 sx={{ fontSize: { xs: 20, sm: 30, md: 40 }, mb: 1 }}>
-                Reset Password
+                {t("resetPassword.title")}
               </Typography>
               <Typography className="font-secondery" sx={{ mb: 4 }}>
-                Create a strong new password for your IndigoStore account.
+                {t("resetPassword.description")}
               </Typography>
             </Box>
             {serverError && (
@@ -167,7 +169,7 @@ export default function ResetPassword() {
                 }}
               >
                 <TextField
-                  label="Enter a 4-digit code"
+                  label={t("resetPassword.code")}
                   type="text"
                   fullWidth
                   slotProps={{
@@ -191,7 +193,9 @@ export default function ResetPassword() {
                     textTransform: "none",
                   }}
                 >
-                  {resendLoading ? "Sending..." : "Resend Code"}
+                  {resendLoading
+                    ? t("resetPassword.sending")
+                    : t("resetPassword.resendCode")}
                 </Button>
               </Box>
 
@@ -208,7 +212,7 @@ export default function ResetPassword() {
               )}
 
               <TextField
-                label="New Password"
+                label={t("resetPassword.newPassword")}
                 type="password"
                 fullWidth
                 sx={{ mb: 2 }}
@@ -218,7 +222,7 @@ export default function ResetPassword() {
               />
 
               <TextField
-                label="Confirm new Password"
+                label={t("resetPassword.confirmPassword")}
                 type="password"
                 fullWidth
                 {...register("confirmPassword")}
@@ -236,7 +240,7 @@ export default function ResetPassword() {
                 }}
                 disabled={isSubmitting}
               >
-                {isSubmitting ? "Resetting..." : "Reset Password"}
+                {isSubmitting ? 	t("resetPassword.resetting"):	t("resetPassword.submit")}
               </CustomButton>
             </Box>
 
