@@ -11,6 +11,27 @@
     "switchLanguage": "العربية"
   },
   "home": {
+    "hero": {
+      "badge": "AUTUMN / WINTER 2025 ATELIER",
+      "title": "Curated Essentials, Refined for Everyday Living.",
+      "description": "Discover architectural silhouettes, sustainable wools, and artisanal homeware crafted with meticulous precision.",
+      "shopNow": "Shop Now",
+      "exploreCollection": "Explore Collection",
+      "statistics": {
+        "materialsValue": "100%",
+        "materialsLabel": "Traceable Materials",
+        "dispatchValue": "48h",
+        "dispatchLabel": "Express Dispatch",
+        "ratingValue": "4.9/5",
+        "ratingLabel": "Atelier Rating"
+      },
+      "imageCard": {
+        "release": "ATELIER RELEASE 04",
+        "title": "The Midnight Sculpted Series",
+        "crafted": "Crafted in Italy & Japan",
+        "subtitle": "Limited batch releases"
+      }
+    },
     "categories": "Categories",
     "products": "Products",
     "localStoragiesError": "Failed to load categories",
@@ -112,35 +133,35 @@
     }
   },
   "resetPassword": {
-  "title": "Reset Password",
-  "description": "Create a strong new password for your IndigoStore account.",
-  "code": "Enter a 4-digit code",
-  "resendCode": "Resend Code",
-  "sending": "Sending...",
-  "newPassword": "New Password",
-  "confirmPassword": "Confirm new Password",
-  "resetting": "Resetting...",
-  "submit": "Reset Password",
-  "errors": {
-    "resetFailed": "Password Reset Failed",
-    "resendFailed": "Failed to resend verification code."
-  },
-  "success": {
-    "codeSent": "A new verification code has been sent to your email."
-  },
-  "sidePanel": {
-  "verifiedSecurity": "VERIFIED SECURITY",
-  "accountRecovery": "Account Recovery Service",
-  "curatedReserve": "CURATED RESERVE",
-  "catalog": "Curated Catalog v4.2",
-  "heading": "Everything you need,",
-  "headingHighlight": "in one place.",
-  "description": "Join IndigoStore today. Secure authentication keeps your orders, curations, and payment methods protected with end-to-end encryption.",
-  "architecturalEssentials": "Architectural Essentials",
-  "allocation": "New Spring allocation ready for dispatch",
-  "copyright": "© 2025 IndigoStore Inc.",
-  "privacyPolicy": "Privacy Policy",
-  "securityProtocol": "Security Protocol"
-}
-}
+    "title": "Reset Password",
+    "description": "Create a strong new password for your IndigoStore account.",
+    "code": "Enter a 4-digit code",
+    "resendCode": "Resend Code",
+    "sending": "Sending...",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm new Password",
+    "resetting": "Resetting...",
+    "submit": "Reset Password",
+    "errors": {
+      "resetFailed": "Password Reset Failed",
+      "resendFailed": "Failed to resend verification code."
+    },
+    "success": {
+      "codeSent": "A new verification code has been sent to your email."
+    },
+    "sidePanel": {
+      "verifiedSecurity": "VERIFIED SECURITY",
+      "accountRecovery": "Account Recovery Service",
+      "curatedReserve": "CURATED RESERVE",
+      "catalog": "Curated Catalog v4.2",
+      "heading": "Everything you need,",
+      "headingHighlight": "in one place.",
+      "description": "Join IndigoStore today. Secure authentication keeps your orders, curations, and payment methods protected with end-to-end encryption.",
+      "architecturalEssentials": "Architectural Essentials",
+      "allocation": "New Spring allocation ready for dispatch",
+      "copyright": "© 2025 IndigoStore Inc.",
+      "privacyPolicy": "Privacy Policy",
+      "securityProtocol": "Security Protocol"
+    }
+  }
 }
