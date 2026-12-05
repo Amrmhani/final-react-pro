@@ -15,28 +15,28 @@ import LockIcon from "../../assets/Icons/lock-icon.png";
 const ResetPasswordSidePanel = () => {
     return (
 
-       <Box
-    sx={{
-        width: "100%",
-        minHeight: { xs: "auto", md: 710 },
-        height: "100%",
-        boxSizing: "border-box",
-        p: { xs: 0, md: 6 },
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "flex-start",
-        color: "#FFFFFF",
-        borderRadius: { xs: 0, md: 2 },
-        background: {
-            xs: "transparent",
-            md: `
+        <Box
+            sx={{
+                width: "100%",
+                minHeight: { xs: "auto", md: 710 },
+               height: { xs: "auto", md: "100%" },
+                boxSizing: "border-box",
+                p: { xs: 0, md: 6 },
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "flex-start",
+                color: "#FFFFFF",
+                borderRadius: { xs: 0, md: 2 },
+                background: {
+                    xs: "transparent",
+                    md: `
                 radial-gradient(ellipse at 15% 10%, rgba(93, 83, 190, 0.35), transparent 45%),
                 radial-gradient(ellipse at 90% 85%, rgba(63, 56, 145, 0.28), transparent 40%),
                 #1E1B4B
             `,
-        },
-    }}
->
+                },
+            }}
+        >
             <Box
                 sx={{
                     display: { xs: "flex", md: "none" },
@@ -128,6 +128,8 @@ const ResetPasswordSidePanel = () => {
                     flexDirection: "column",
                     flex: 1,
                     minWidth: 0,
+                    minHeight: { md: 710 },
+                    height: "100%",
                     p: { md: 0 },
                     boxSizing: "border-box",
                 }}
@@ -337,82 +339,58 @@ const ResetPasswordSidePanel = () => {
 
                     </Box>
                 </Paper>
-                <Stack
-                    direction="row"
-                    spacing={1.5}
+                <Box
                     sx={{
                         mt: "auto",
                         pt: 3,
+                        width: "100%",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
                         flexWrap: "wrap",
-                        gap: 1,
+                        gap: 2,
                     }}
                 >
-                    <Box
+                    <Typography
+                        className="font-secondery"
                         sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 1,
-                            px: 1.5,
-                            py: 0.8,
-                            borderRadius: 2,
-                            bgcolor: "rgba(255,255,255,0.09)",
+                            fontSize: 12,
+                            color: "#8885C5",
                         }}
                     >
-                        <Box
-                            component="img"
-                            src={ShieldIcon}
-                            alt="Verified Security"
+                        © 2025 IndigoStore Inc.
+                    </Typography>
+
+                    <Stack
+                        direction="row"
+                        spacing={2.5}
+                        sx={{
+                            flexWrap: "wrap",
+                        }}
+                    >
+                        <Typography
+                            className="font-secondery"
                             sx={{
-                                width: 16,
-                                height: 16,
-                                objectFit: "contain",
+                                fontSize: 12,
+                                color: "#8885C5",
+                                cursor: "pointer",
                             }}
-                        />
+                        >
+                            Privacy Policy
+                        </Typography>
 
                         <Typography
                             className="font-secondery"
                             sx={{
                                 fontSize: 12,
-                                color: "#FFFFFF",
+                                color: "#8885C5",
+                                cursor: "pointer",
                             }}
                         >
-                            Verified Security
+                            Security Protocol
                         </Typography>
-                    </Box>
-
-                    <Box
-                        sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 1,
-                            px: 1.5,
-                            py: 0.8,
-                            borderRadius: 2,
-                            bgcolor: "rgba(255,255,255,0.09)",
-                        }}
-                    >
-                        <Box
-                            component="img"
-                            src={LockIcon}
-                            alt="Encrypted Sessions"
-                            sx={{
-                                width: 16,
-                                height: 16,
-                                objectFit: "contain",
-                            }}
-                        />
-
-                        <Typography
-                            className="font-secondery"
-                            sx={{
-                                fontSize: 12,
-                                color: "#FFFFFF",
-                            }}
-                        >
-                            End-to-end encrypted sessions
-                        </Typography>
-                    </Box>
-                </Stack>
+                    </Stack>
+                </Box>
             </Box>
         </Box>
     );
