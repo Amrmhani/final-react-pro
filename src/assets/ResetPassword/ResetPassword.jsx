@@ -96,8 +96,7 @@ export default function ResetPassword() {
           width: "100%",
           maxWidth: 1200,
           minWidth: 0,
-          minHeight: { xs: "100vh", md: 535 },
-          height: { xs: "auto", md: 727 },
+          minHeight: { xs: "100vh", md: 727 },
           display: "flex",
           flexDirection: { xs: "column", md: "row" },
           borderRadius: { xs: 0, md: 1.5 },
@@ -111,8 +110,7 @@ export default function ResetPassword() {
           sx={{
             width: { xs: "100%", md: "50%" },
             minWidth: 0,
-            minHeight: { xs: "auto", md: "100vh" },
-            display: "block",
+            display: "flex",
             flexShrink: 0,
           }}
         >
