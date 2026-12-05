@@ -73,7 +73,15 @@ export default function Navbar() {
           IndigoStore
         </Typography>
         <Box sx={{ flexGrow: 1 }}>
-          <Button sx={{ color: "inherit" }} component={Link} to='/'>Home</Button>
+          <Button component={Link} to='/'
+            sx={{
+              color: "inherit", transition: "all 0.3s ease",
+              "&:hover": {
+                color: "primary.main",
+                backgroundColor: "rgba(78, 69, 213, 0.08)",
+              }
+            }}
+          >Home</Button>
           <Button sx={{ color: "inherit" }} component={Link} to='/'>Shop</Button>
           <Button sx={{ color: "inherit" }} component={Link} to='/'>Collections</Button>
           <Button sx={{ color: "inherit" }} component={Link} to='/'>About</Button>
