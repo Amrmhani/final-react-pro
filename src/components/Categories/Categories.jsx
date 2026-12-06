@@ -2,9 +2,10 @@
 import {
   Alert,
   Box,
-  Chip,
   CircularProgress,
   Typography,
+  Link,
+  Container,
 } from "@mui/material";
 
 import { useCategories } from "../../hooks/UseCategories";
@@ -13,7 +14,7 @@ import { useTranslation } from "react-i18next";
 
 export default function Categories() {
   const { data, isPending, isError } = useCategories();
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   if (isPending) {
     return <CircularProgress />;
@@ -28,29 +29,88 @@ export default function Categories() {
   }
 
   return (
-    <Box>
-      <Typography
-        variant="h5"
-        component="h2"
-        sx={{ mb: 2 }}
+    <Box sx={{ width: "100%"}}>
+      <Container>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "flex-end",
+          justifyContent: "space-between",
+          gap: 2,
+          mt:5,
+          mb: 4,
+          flexWrap: "wrap",
+        }}
       >
-        {t("home.categories")}
-      </Typography>
+        <Box sx={{mb:1}}>
+          <Typography className="font-secodery"
+            sx={{
+              fontSize: 11,
+              fontWeight: 700,
+              color: "primary.main",
+              letterSpacing: 0.55,
+              lineHeight:"14px",
+              mt:3,
+              mb:1,
+            }}
+          >
+            CURATED TAXONOMY
+          </Typography>
 
-      <Box sx={{ display: "grid", gap: 2,
-        gridTemplateColumns:{
-            xs:"repeat(2,1fr)",
-            sm:"repeat(3,1fr)",
-            md:"repeat(4,1fr)",
-        
+          <Typography
+          className="font-Primary"
+            component="h2"
+            sx={{
+              fontSize: { xs: 28, md: 36 },
+              fontWeight: 700,
+              color: "text.primary",
+              lineHeight: 1.2,
+              mb:1,
+            }}
+          >
+            Shop by Category
+          </Typography>
 
+          <Typography
+          className="font-Primary"
+            sx={{
+              fontSize: 14,
+              color: "#47464F",
+            }}
+          >
+            Explore our focused collections designed for timeless utility.
+          </Typography>
+        </Box>
+
+        <Link
+          href="/Categories"
+          underline="none"
+          sx={{
+            color: "primary.main",
+            fontSize: 13,
+            fontWeight: 700,
+            whiteSpace: "nowrap",
+          }}
+        >
+          View all departments →
+        </Link>
+      </Box>
+
+
+      <Box sx={{
+        display: "grid", gap: 2,
+        gridTemplateColumns: {
+          xs: "repeat(2,1fr)",
+          sm: "repeat(3,1fr)",
+          md: "repeat(4,1fr)",
         }
-       }}>
+      }}>
         {data?.map((category) => (
-            
-          <Categoryitem category={category}     key={category.id}/>
+
+          <Categoryitem category={category} key={category.id} />
         ))}
       </Box>
+      </Container>
     </Box>
   );
 }
