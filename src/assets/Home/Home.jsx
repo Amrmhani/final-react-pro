@@ -4,6 +4,7 @@ import Products from "../../components/Products/Products";
 import { useAuthstore } from "../../store/useAuthStore";
 import { useTranslation } from "react-i18next";
 import HeroSection from "../../components/HeroSection/HeroSection";
+import ManifestoSection from "../../components/ManifestoSection/ManifestoSection";
 
 export default function Home() {
 
@@ -15,7 +16,7 @@ export default function Home() {
             {token ? <Alert severity="success">Welcome Back</Alert> : ''}
             <Categories />
             <Products />
-
+            <ManifestoSection />
 
         </Box>
     )
