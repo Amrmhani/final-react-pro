@@ -30,7 +30,7 @@ export default function Categories() {
 
   return (
     <Box sx={{ width: "100%"}}>
-      <Container>
+      <Container maxWidth={false} sx={{ px: { xs: 4, md: 6, lg: 7 },my:10 }}>
       <Box
         sx={{
           display: "flex",
