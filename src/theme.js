@@ -10,7 +10,8 @@ const lightPalette = {
          main:'#1E1B4B'
         },
         background:{
-            default:'#FFFFFF'
+            default:'#FFFFFF',
+            paper:'#F2F3FF'
         },
         text:{
             primary:'#070235'
