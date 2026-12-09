@@ -74,6 +74,8 @@ export default function () {
                             <CustomButton
                                 onClick={() => console.log("Shop Now")}
                                 sx={{
+                                    backgroundColor:"background.surface",
+                                    color:"text.accent",
                                     width: 140,
                                     height: 48,
                                     px: 4,
@@ -88,7 +90,8 @@ export default function () {
                                     width: 160,
                                     height: 48,
                                     borderRadius: 2,
-                                    color: "#070235"
+                                    color: "text.tertiary",
+                                    backgroundColor:"background.default"
                                 }}
                             >
                                 {t("home.hero.exploreCollection")}
@@ -102,7 +105,7 @@ export default function () {
                                 width: "100%",
                                 maxWidth: 512,
                                 minHeight: 102,
-                                backgroundColor: "#FFFFFF",
+                                backgroundColor: "background.default",
                                 borderRadius: 2,
                                 px: 2,
                                 mt: 4,
@@ -114,13 +117,13 @@ export default function () {
                                     sx={{
                                         fontSize: 23,
                                         fontWeight: 700,
-                                        color: "#070235",
+                                        color: "text.tertiary",
                                     }}
                                 >
                                     {t("home.hero.statistics.materialsValue")}
                                 </Typography>
 
-                                <Typography sx={{ fontSize: 12, color: "#55545E" }}>
+                                <Typography sx={{ fontSize: 12, color: "text.tertiary" }}>
                                     {t("home.hero.statistics.materialsLabel")}
                                 </Typography>
                             </Box>
@@ -129,13 +132,13 @@ export default function () {
                                     sx={{
                                         fontSize: 23,
                                         fontWeight: 700,
-                                        color: "#070235",
+                                        color: "text.tertiary",
                                     }}
                                 >
                                     {t("home.hero.statistics.dispatchValue")}
                                 </Typography>
 
-                                <Typography sx={{ fontSize: 12, color: "#55545E" }}>
+                                <Typography sx={{ fontSize: 12, color: "text.tertiary" }}>
                                     {t("home.hero.statistics.dispatchLabel")}
                                 </Typography>
                             </Box>
@@ -144,13 +147,13 @@ export default function () {
                                     sx={{
                                         fontSize: 23,
                                         fontWeight: 700,
-                                        color: "#070235",
+                                        color: "text.tertiary",
                                     }}
                                 >
                                     {t("home.hero.statistics.ratingValue")}
                                 </Typography>
 
-                                <Typography sx={{ fontSize: 12, color: "#55545E" }}>
+                                <Typography sx={{ fontSize: 12, color: "text.tertiary" }}>
                                     {t("home.hero.statistics.ratingLabel")}
                                 </Typography>
                             </Box>
@@ -189,7 +192,7 @@ export default function () {
                                 left: "5%",
                                 right: "5%",
                                 boxSizing: "border-box",
-                                backgroundColor: "#FFFFFF",
+                                backgroundColor: "background.default",
                                 borderRadius: 2,
                                 p: { xs: 0.75, sm: 2 },
                                 display: "flex",
@@ -225,7 +228,7 @@ export default function () {
                                     width: { xs: 30, sm: 40 },
                                     height: { xs: 30, sm: 40 },
                                     flexShrink: 0,
-                                    backgroundColor: "#100A3D",
+                                    backgroundColor: "background.surface",
                                     color: "#FFFFFF",
                                     borderRadius: 2,
                                     display: "flex",
@@ -244,7 +247,7 @@ export default function () {
                                 bottom: { xs: -20, sm: -30 },
                                 left: { xs: 0, sm: -20 },
                                 maxWidth: "95%",
-                                backgroundColor: "#FFFFFF",
+                                backgroundColor: "background.default",
                                 borderRadius: 2,
                                 p: { xs: 1, sm: 1.5 },
                                 alignItems: "center",
