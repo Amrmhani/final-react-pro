@@ -14,7 +14,8 @@ const lightPalette = {
             paper:'#F2F3FF'
         },
         text:{
-            primary:'#070235'
+            primary:'#070235',
+            secondary:'#47464F'
         }
      }
      const darkPallete = {

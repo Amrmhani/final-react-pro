@@ -56,7 +56,7 @@ export default function Footer() {
         <Box
             component="footer"
             sx={{
-                backgroundColor: "#F2F3FF",
+                backgroundColor: "background.paper",
                 width: "100%",
                 py: { xs: 5, md: 8 },
             }}
@@ -100,7 +100,7 @@ export default function Footer() {
                                 sx={{
                                     fontSize: 20,
                                     fontWeight: 700,
-                                    color: "#070235",
+                                    color: "text.primary",
                                 }}
                             >
                                 IndigoStore
@@ -110,7 +110,7 @@ export default function Footer() {
                         <Typography
                             sx={{
                                 fontSize: 14,
-                                color: "#55545E",
+                                color: "text.secondary",
                                 mb: 2.5,
                             }}
                         >
@@ -122,7 +122,7 @@ export default function Footer() {
                                 display: "flex",
                                 alignItems: "center",
                                 gap: 1.5,
-                                color: "#55545E",
+                                color: "text.secondary",
                             }}
                         >
                             <CameraAltOutlinedIcon
@@ -149,7 +149,7 @@ export default function Footer() {
                                 sx={{
                                     fontSize: 14,
                                     fontWeight: 700,
-                                    color: "#070235",
+                                    color: "text.primary",
                                     mb: 1.2,
                                 }}
                             >
@@ -170,7 +170,7 @@ export default function Footer() {
                                         underline="none"
                                         sx={{
                                             fontSize: 13,
-                                            color: "#55545E",
+                                            color: "text.secondary",
                                             width: "fit-content",
                                             transition: "0.2s",
                                             "&:hover": {
@@ -188,7 +188,7 @@ export default function Footer() {
 
                 <Box
                     sx={{
-                        backgroundColor: "#ECEEFF",
+                        backgroundColor: "background.paper",
                         borderRadius: 2,
                         px: { xs: 2, md: 3 },
                         py: 2.5,
@@ -202,7 +202,7 @@ export default function Footer() {
                     <Typography
                         sx={{
                             fontSize: 12,
-                            color: "#55545E",
+                            color: "text.secondary",
                         }}
                     >
                         © 2025 IndigoStore. All rights reserved.
@@ -218,7 +218,7 @@ export default function Footer() {
                         <Typography
                             sx={{
                                 fontSize: 12,
-                                color: "#55545E",
+                                color: "text.secondary",
                             }}
                         >
                             Accepted Payment:
