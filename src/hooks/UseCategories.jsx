@@ -3,19 +3,22 @@ import { useQuery } from "@tanstack/react-query";
 import axiosInstance from "../api/axiosInstance";
 import { useLanguageStore } from "../store/languageStore";
 
-export const useCategories = (id) => {
- 
- const language = useLanguageStore((state)=>state.language);
+export const useCategories = () => {
+  const language = useLanguageStore((state) => state.language);
 
   const getCategories = async () => {
-
-    const response = await axiosInstance.get(`Categories`);
+    const response = await axiosInstance.get("Categories", {
+      params: {
+        page: 1,
+        limit: 14,
+      },
+    });
 
     return response.data.response.data;
   };
 
   return useQuery({
-    queryKey: ["Categories",language],
+    queryKey: ["Categories", language],
     queryFn: getCategories,
     staleTime: 1000 * 60 * 60 * 24 * 3,
   });
