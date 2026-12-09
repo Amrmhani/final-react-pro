@@ -12,10 +12,12 @@ const lightPalette = {
         background:{
             default:'#FFFFFF',
             paper:'#F2F3FF',
+            surface:"#4E45D5"
         },
         text:{
             primary:'#070235',
-            secondary:'#47464F'
+            secondary:'#47464F',
+            tertiary:"#070235"
         }
      }
      const darkPallete = {
@@ -29,9 +31,12 @@ const lightPalette = {
         background:{
             default:'#11131D',
             paper:"#191B26",
+            surface:"#BDC2FF"
         },
         text:{
-            primary:'#FFFFFF'
+            primary:'#FFFFFF',
+            secondary:"#FFFFFF",
+            tertiary:"#C0C1FF"
         }
      }
 
