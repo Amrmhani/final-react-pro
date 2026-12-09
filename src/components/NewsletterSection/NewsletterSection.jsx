@@ -7,7 +7,7 @@ import CustomButton from "../../components/UI/Button/Button";
 
 export default function NewsletterSection() {
     return (
-        <Box sx={{ backgroundColor: "custom.background" }}>
+        <Box sx={{ backgroundColor: "background.paper" }}>
             <Container
                 maxWidth={false}
                 sx={{
@@ -49,7 +49,7 @@ export default function NewsletterSection() {
 
                     <Typography
                         sx={{
-                            color: "#070235",
+                            color: "text.primary",
                             fontWeight: 700,
                             fontSize: { xs: 27, sm: 34, md: 40 },
                             lineHeight: 1.2,
@@ -63,7 +63,7 @@ export default function NewsletterSection() {
                     <Typography
                         className="font-secondary"
                         sx={{
-                            color: "#47464F",
+                            color: "text.secondary",
                             fontSize: 14,
                             lineHeight: 1.6,
                             maxWidth: 500,
@@ -139,7 +139,7 @@ export default function NewsletterSection() {
                     <Typography
                         className="font-secondary"
                         sx={{
-                            color: "#47464F",
+                            color: "text.secondary",
                             fontSize: 12,
                             lineHeight: 1.5,
                         }}
