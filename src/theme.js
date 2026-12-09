@@ -11,7 +11,7 @@ const lightPalette = {
         },
         background:{
             default:'#FFFFFF',
-            paper:'#F2F3FF'
+            paper:'#F2F3FF',
         },
         text:{
             primary:'#070235',
@@ -27,7 +27,8 @@ const lightPalette = {
             main:'#A5A0D6'
         },
         background:{
-            default:'#171010'
+            default:'#11131D',
+            paper:"#191B26",
         },
         text:{
             primary:'#FFFFFF'
