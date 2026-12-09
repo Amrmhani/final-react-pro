@@ -4,13 +4,13 @@ import {
   Box,
   CircularProgress,
   Typography,
-  Link,
   Container,
 } from "@mui/material";
 
 import { useCategories } from "../../hooks/UseCategories";
 import Categoryitem from "./Categoryitem";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 export default function Categories() {
   const { data, isPending, isError } = useCategories();
@@ -75,24 +75,33 @@ export default function Categories() {
           className="font-Primary"
             sx={{
               fontSize: 14,
-              color: "#47464F",
+              color: "text.primary",
             }}
           >
             Explore our focused collections designed for timeless utility.
           </Typography>
         </Box>
 
-        <Link
-          href="/Categories"
-          underline="none"
-          sx={{
-            color: "primary.main",
-            fontSize: 13,
-            fontWeight: 700,
-            whiteSpace: "nowrap",
-          }}
-        >
+       <Link
+  to="/categories"
+  style={{
+    textDecoration: "none",
+    
+  }}
+>
+  <Typography
+    sx={{
+      color: "primary.main",
+      fontSize: 13,
+      fontWeight: 700,
+      whiteSpace: "nowrap",
+      "&:hover": {
+        opacity: 0.7,
+      },
+    }}
+  >
           View all departments →
+          </Typography>
         </Link>
       </Box>
 
