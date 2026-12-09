@@ -17,7 +17,8 @@ const lightPalette = {
         text:{
             primary:'#070235',
             secondary:'#47464F',
-            tertiary:"#070235"
+            tertiary:"#070235",
+            accent:"#FFFFFF"
         }
      }
      const darkPallete = {
@@ -36,7 +37,8 @@ const lightPalette = {
         text:{
             primary:'#FFFFFF',
             secondary:"#FFFFFF",
-            tertiary:"#C0C1FF"
+            tertiary:"#C0C1FF",
+            accent:"#131E8C",
         }
      }
 
