@@ -13,7 +13,6 @@ export default function Home() {
     return (
         <Box>
             <HeroSection />
-            {token ? <Alert severity="success">Welcome Back</Alert> : ''}
             <Categories />
             <Products />
             <ManifestoSection />
