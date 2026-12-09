@@ -11,7 +11,7 @@ export default function () {
     return (
 
         <Box sx={{
-            backgroundColor: "#F2F3FF", width: "100%", minHeight: 750,
+            backgroundColor: "background.paper", width: "100%", minHeight: 750,
         }}>
             <Container maxWidth="xl">
                 <Box
@@ -58,8 +58,8 @@ export default function () {
                                 mb: 5
                             }}
                         />
-                        <Typography className="font-Primary" sx={{
-                            fontSize: { xs: 36, md: 56 }, lineHeight: "64px",
+                        <Typography className="font-Primary" sx={{color:"text.primary",
+                            fontWeight:600,fontSize: { xs: 36, md: 56 }, lineHeight: "64px",
                             letterSpacing: "-1.7px",
                         }}>
                             {t("home.hero.title")}
