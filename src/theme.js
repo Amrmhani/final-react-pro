@@ -17,7 +17,7 @@ const lightPalette = {
             secondary:"#F2F3FF",
             finaly:"#EAEDFF",
             white:"#FFFFFF",
-            authentication:"FFFFFF"
+            authentication:"#FFFFFF"
         },
         text:{
             primary:'#070235',

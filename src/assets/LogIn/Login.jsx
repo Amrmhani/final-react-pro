@@ -1,5 +1,5 @@
 
-import { Box, Container, TextField, Typography, Button, Alert,Tooltip,IconButton } from "@mui/material";
+import { Box, Container, TextField, Typography, Button, Alert, Tooltip, IconButton } from "@mui/material";
 import Icon from "./Icon.png";
 import { useState } from "react";
 import { Link as RouterLink, useNavigate } from "react-router";
@@ -16,7 +16,7 @@ import { useTranslation } from "react-i18next";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import { useThemeStore } from "../../store/themeStore";
-import { useTheme} from "@mui/material";
+import { useTheme } from "@mui/material";
 
 export default function Register() {
     const theme = useTheme();
@@ -77,7 +77,7 @@ export default function Register() {
                     borderRadius: { xs: 0, md: 1.5 },
                     overflow: "hidden",
                     boxShadow: { xs: "none", md: "0 8px 25px rgba(0,0,0,0.12)" },
-                    backgroundColor: "#FFFFFF",
+                    backgroundColor: "background.secondary",
 
                 }}
             >
@@ -155,7 +155,7 @@ export default function Register() {
                                     },
                                 }}
                             >
-                                {language === "en" ? "العربية" : "English"}
+                                {language === "en" ? "AR" : "EN"}
                             </Button>
                         </Box>
                         <Box sx={{ mb: 5 }}>
@@ -164,6 +164,7 @@ export default function Register() {
                                 sx={{
                                     fontSize: { xs: 20, sm: 30, md: 40 },
                                     lineHeight: 1.2,
+                                    color: "text.main"
                                 }}
                             >
                                 {t("login.welcomeBack")}
@@ -203,11 +204,13 @@ export default function Register() {
                                 <RouterLink
                                     to="/send-code"
                                     style={{
-                                        color: "#4E45D5",
                                         textDecoration: "none",
                                     }}
                                 >
-                                    {t("login.forgotPassword")}
+                                    <Typography sx={{color:"text.links"}}>
+                                        {t("login.forgotPassword")}
+                                    </Typography>
+
                                 </RouterLink>
                             </Box>
 
@@ -245,13 +248,17 @@ export default function Register() {
                                 variant="Login-1"
                                 sx={{
                                     mt: { xs: 3, sm: 4, md: 5 },
-                                    display: "block",
-                                    textAlign: "center",
+                                    display: "flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    gap: 0.5,
                                 }}
                             >
                                 {t("login.noAccount")}{" "}
-                                <RouterLink to="/register" style={{ color: "#4E45D5" }}>
-                                    {t("login.createAccount")}
+                                <RouterLink to="/register" >
+                                    <Typography sx={{ color: "text.links" }}>
+                                        {t("login.createAccount")}
+                                    </Typography>
                                 </RouterLink>
                             </Typography>
                         </Box>
