@@ -57,7 +57,6 @@ export default function SendCode() {
                 alignItems: "center",
                 p: { xs: 3, sm: 2 },
                 boxSizing: "border-box",
-                backgroundColor: "#F8F7FF",
             }}
 
         >
@@ -74,7 +73,7 @@ export default function SendCode() {
                         xs: "none",
                         md: "0 8px 25px rgba(0,0,0,0.12)",
                     },
-                    backgroundColor: "#FFFFFF",
+                    backgroundColor: "background.secondary",
 
                 }}
             >
@@ -165,7 +164,7 @@ export default function SendCode() {
                                     color: "#4E45D5",
                                     width: "fit-content",
                                     "&:hover": {
-                                        color: "#1E1B4B",
+                                        color: "text.links",
                                     },
                                 }}
                             >
