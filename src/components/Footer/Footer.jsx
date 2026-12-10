@@ -56,7 +56,7 @@ export default function Footer() {
         <Box
             component="footer"
             sx={{
-                backgroundColor: "background.paper",
+                backgroundColor: "background.accent",
                 width: "100%",
                 py: { xs: 5, md: 8 },
             }}
@@ -100,7 +100,7 @@ export default function Footer() {
                                 sx={{
                                     fontSize: 20,
                                     fontWeight: 700,
-                                    color: "text.primary",
+                                    color: "text.tertiary",
                                 }}
                             >
                                 IndigoStore
@@ -226,7 +226,7 @@ export default function Footer() {
 
                         <Box
                             sx={{
-                                backgroundColor: "#FFFFFF",
+                                backgroundColor: "background.accent",
                                 borderRadius: 1,
                                 px: 1.5,
                                 py: 0.5,
@@ -237,7 +237,7 @@ export default function Footer() {
                                     fontSize: 19,
                                     fontWeight: 900,
                                     fontStyle: "italic",
-                                    color: "#172B85",
+                                    color: "text.tertiary",
                                 }}
                             >
                                 VISA
