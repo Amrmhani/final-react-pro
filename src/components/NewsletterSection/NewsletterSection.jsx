@@ -95,7 +95,7 @@ export default function NewsletterSection() {
                             required
                             fullWidth
                             sx={{
-                                backgroundColor: "#FFFFFF",
+                                backgroundColor: "background.white",
                                 borderRadius: 2,
                                 "& .MuiOutlinedInput-root": {
                                     height: 48,
@@ -130,6 +130,8 @@ export default function NewsletterSection() {
                                 borderRadius: 2,
                                 whiteSpace: "nowrap",
                                 flexShrink: 0,
+                                color:"text.accent",
+                                backgroundColor:"background.surface"
                             }}
                         >
                             Subscribe
