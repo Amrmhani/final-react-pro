@@ -113,7 +113,7 @@ export default function ResetPassword() {
           borderRadius: { xs: 0, md: 1.5 },
           overflow: "hidden",
           boxShadow: { xs: "none", md: "0 8px 25px rgba(0,0,0,0.12)" },
-          backgroundColor: "background.secodery",
+          backgroundColor: "background.secondary",
 
         }}
       >
