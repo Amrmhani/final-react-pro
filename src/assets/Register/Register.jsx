@@ -1,5 +1,5 @@
 
-import { Box, Container, TextField, Typography, Button, Alert } from "@mui/material";
+import { Box, Container, TextField, Typography, Button, Alert,Tooltip, IconButton } from "@mui/material";
 import { FormControlLabel, Checkbox, Link as MuiLink } from "@mui/material";
 import Icon from "./Icon.png";
 import { useState } from "react";
@@ -14,7 +14,16 @@ import RegisterSidePanel from "../../components/RegisterSidePanel/RegisterSidePa
 import { useTranslation } from "react-i18next";
 import { useLanguageStore } from "../../store/languageStore";
 
+import DarkModeIcon from "@mui/icons-material/DarkMode";
+import LightModeIcon from "@mui/icons-material/LightMode";
+import { useThemeStore } from "../../store/themeStore";
+import { useTheme } from "@mui/material";
+
 export default function Register() {
+const theme = useTheme();
+    const toggleMode = useThemeStore((state) => state.toggleMode);
+    const mode = useThemeStore((state) => state.mode);
+
 
     const navigate = useNavigate();
     const [serverError, setServerError] = useState(null);
@@ -99,6 +108,19 @@ export default function Register() {
                                 width: "100%",
                             }}
                         >
+                             <Tooltip title={mode === "light" ? "Dark mode" : "Light mode"}>
+                                <IconButton
+                                    onClick={toggleMode}
+                                    color="inherit"
+                                    size="small"
+                                >
+                                    {mode === "light" ? (
+                                        <DarkModeIcon />
+                                    ) : (
+                                        <LightModeIcon />
+                                    )}
+                                </IconButton>
+                            </Tooltip>
                             <Button
                                 onClick={toggleLanguage}
                                 sx={{
@@ -121,7 +143,7 @@ export default function Register() {
                                     },
                                 }}
                             >
-                                {language === "en" ? "العربية" : "English"}
+                                {language === "en" ? "AR" : "EN"}
                             </Button>
                         </Box>
                         <Box>
