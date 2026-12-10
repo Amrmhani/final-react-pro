@@ -12,7 +12,10 @@ const lightPalette = {
         background:{
             default:'#FFFFFF',
             paper:'#F2F3FF',
-            surface:"#4E45D5"
+            surface:"#4E45D5",
+            accent:"#F2F3FF",
+            secondary:"#F2F3FF",
+            finaly:"#EAEDFF"
         },
         text:{
             primary:'#070235',
@@ -32,7 +35,9 @@ const lightPalette = {
         background:{
             default:'#11131D',
             paper:"#191B26",
-            surface:"#BDC2FF"
+            surface:"#BDC2FF",
+            accent:"#0B0E18",
+            secondary:"#1E2547",
         },
         text:{
             primary:'#FFFFFF',
