@@ -62,7 +62,7 @@ export default function Register() {
                 justifyContent: "center",
                 alignItems: "center",
                 boxSizing: "border-box",
-                backgroundColor: "#FAF8FF",
+                
                 p: { xs: 0, md: 2 }
             }}
         >
