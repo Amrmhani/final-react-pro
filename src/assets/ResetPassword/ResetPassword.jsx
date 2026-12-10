@@ -10,9 +10,16 @@ import ResetPasswordSidePanel from "../../components/ResetPasswordSidePanel/Rese
 import { useTranslation } from "react-i18next";
 import { useLanguageStore } from "../../store/languageStore";
 
-
+import DarkModeIcon from "@mui/icons-material/DarkMode";
+import LightModeIcon from "@mui/icons-material/LightMode";
+import { useThemeStore } from "../../store/themeStore";
+import { useTheme } from "@mui/material";
 
 export default function ResetPassword() {
+  const theme = useTheme();
+  const toggleMode = useThemeStore((state) => state.toggleMode);
+  const mode = useThemeStore((state) => state.mode);
+
   const navigate = useNavigate();
   const [serverError, setServerError] = useState(null);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
@@ -152,6 +159,19 @@ export default function ResetPassword() {
                 width: "100%",
               }}
             >
+              <Tooltip title={mode === "light" ? "Dark mode" : "Light mode"}>
+                <IconButton
+                  onClick={toggleMode}
+                  color="inherit"
+                  size="small"
+                >
+                  {mode === "light" ? (
+                    <DarkModeIcon />
+                  ) : (
+                    <LightModeIcon />
+                  )}
+                </IconButton>
+              </Tooltip>
               <Button
                 onClick={toggleLanguage}
                 sx={{
@@ -174,7 +194,7 @@ export default function ResetPassword() {
                   },
                 }}
               >
-                {language === "en" ? "العربية" : "English"}
+                {language === "en" ? "AR" : "EN"}
               </Button>
             </Box>
             <Box>
