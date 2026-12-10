@@ -1,5 +1,5 @@
 
-import { Box, Container, TextField, Typography, Button, Alert,Tooltip, IconButton } from "@mui/material";
+import { Box, Container, TextField, Typography, Button, Alert, Tooltip, IconButton } from "@mui/material";
 import { FormControlLabel, Checkbox, Link as MuiLink } from "@mui/material";
 import Icon from "./Icon.png";
 import { useState } from "react";
@@ -20,7 +20,7 @@ import { useThemeStore } from "../../store/themeStore";
 import { useTheme } from "@mui/material";
 
 export default function Register() {
-const theme = useTheme();
+    const theme = useTheme();
     const toggleMode = useThemeStore((state) => state.toggleMode);
     const mode = useThemeStore((state) => state.mode);
 
@@ -30,7 +30,7 @@ const theme = useTheme();
     const [succes, setucces] = useState(false);
     const { t } = useTranslation();
     const language = useLanguageStore((state) => state.language);
-        const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
+    const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
 
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
         resolver: yupResolver(registerSchema), mode: "onBlur"
@@ -43,7 +43,7 @@ const theme = useTheme();
             navigate('/login');
         } catch (err) {
             console.log(err.response);
-           setServerError(t("register.errors.registrationFailed"));
+            setServerError(t("register.errors.registrationFailed"));
         }
     }
 
@@ -69,7 +69,7 @@ const theme = useTheme();
                     borderRadius: { xs: 0, md: 1.5 },
                     overflow: "hidden",
                     boxShadow: { xs: "none", md: "0 8px 25px rgba(0,0,0,0.12)" },
-                    backgroundColor: "#FFFFFF",
+                    backgroundColor: "background.secondary",
 
                 }}
             >
@@ -100,7 +100,7 @@ const theme = useTheme();
                             mb: { xs: 4, md: 0 },
                             px: { xs: 2, sm: 3, md: 0 },
                         }}>
-                            <Box
+                        <Box
                             sx={{
                                 display: "flex",
                                 justifyContent: "flex-end",
@@ -108,7 +108,7 @@ const theme = useTheme();
                                 width: "100%",
                             }}
                         >
-                             <Tooltip title={mode === "light" ? "Dark mode" : "Light mode"}>
+                            <Tooltip title={mode === "light" ? "Dark mode" : "Light mode"}>
                                 <IconButton
                                     onClick={toggleMode}
                                     color="inherit"
@@ -276,13 +276,17 @@ const theme = useTheme();
 
                             <Typography variant="register-1" sx={{
                                 mt: { xs: 2.5, sm: 3, md: 4 },
-                                display: "block",
-                                textAlign: "center",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                gap: 0.5,
                                 fontSize: { xs: 12, sm: 13, md: 14 },
                                 lineHeight: 1.6,
                             }}>{t("register.haveAccount")}{" "}
-                                <RouterLink to="/login" style={{ color: "#4E45D5" }}>
-                                     {t("register.signIn")}
+                                <RouterLink to="/login" >
+                                    <Typography sx={{color:"text.links"}}>
+                                        {t("register.signIn")}
+                                    </Typography>
                                 </RouterLink>
                             </Typography>
 
