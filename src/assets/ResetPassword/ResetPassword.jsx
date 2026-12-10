@@ -1,4 +1,4 @@
-import { Box, Container, TextField, Typography, Button, Alert } from "@mui/material";
+import { Box, Container, TextField, Typography, Button, Alert, Tooltip, IconButton } from "@mui/material";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
@@ -99,7 +99,6 @@ export default function ResetPassword() {
         justifyContent: "center",
         alignItems: "center",
         flexDirection: { xs: "column", md: "row" },
-        backgroundColor: "#F8F7FF",
         boxSizing: "border-box",
       }}
     >
@@ -114,7 +113,7 @@ export default function ResetPassword() {
           borderRadius: { xs: 0, md: 1.5 },
           overflow: "hidden",
           boxShadow: { xs: "none", md: "0 8px 25px rgba(0,0,0,0.12)" },
-          backgroundColor: "#FFFFFF",
+          backgroundColor: "background.secodery",
 
         }}
       >
@@ -247,6 +246,7 @@ export default function ResetPassword() {
                     whiteSpace: "nowrap",
                     height: 56,
                     textTransform: "none",
+                    color:"text.links"
                   }}
                 >
                   {resendLoading
