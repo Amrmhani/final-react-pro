@@ -24,7 +24,8 @@ const lightPalette = {
             secondary:'#47464F',
             tertiary:"#070235",
             accent:"#FFFFFF",
-            links:"#4E45D5"
+            links:"#4E45D5",
+            main:"#131E8C"
         }
      }
      const darkPallete = {
@@ -49,7 +50,8 @@ const lightPalette = {
             secondary:"#FFFFFF",
             tertiary:"#C0C1FF",
             accent:"#131E8C",
-            links:"#C0C1FF"
+            links:"#C0C1FF",
+            main:"#FFFFFF"
         }
      }
 
