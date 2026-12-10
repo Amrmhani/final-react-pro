@@ -1,4 +1,4 @@
-import { Alert, Box, Button, Container, TextField, Typography } from '@mui/material'
+import { Alert, Box, Button, Container, IconButton, TextField, Tooltip, Typography } from '@mui/material'
 import { useState } from 'react'
 import { useNavigate } from "react-router";
 import { sendCodeSchema } from '../../validations/authSchemas';
@@ -10,11 +10,18 @@ import SendCodeSidePanel from '../../components/SendCodeSidePanel/SendCodeSidePa
 import { useTranslation } from 'react-i18next';
 import { useLanguageStore } from '../../store/languageStore';
 
-
+import DarkModeIcon from "@mui/icons-material/DarkMode";
+import LightModeIcon from "@mui/icons-material/LightMode";
+import { useThemeStore } from "../../store/themeStore";
+import { useTheme } from "@mui/material";
 
 
 
 export default function SendCode() {
+    const theme = useTheme();
+    const toggleMode = useThemeStore((state) => state.toggleMode);
+    const mode = useThemeStore((state) => state.mode);
+
     const navigate = useNavigate();
     const [serverError, setServerError] = useState(null);
     const [succes, setsucces] = useState(false);
@@ -107,6 +114,19 @@ export default function SendCode() {
                                 width: "100%",
                             }}
                         >
+                             <Tooltip title={mode === "light" ? "Dark mode" : "Light mode"}>
+                                <IconButton
+                                    onClick={toggleMode}
+                                    color="inherit"
+                                    size="small"
+                                >
+                                    {mode === "light" ? (
+                                        <DarkModeIcon />
+                                    ) : (
+                                        <LightModeIcon />
+                                    )}
+                                </IconButton>
+                            </Tooltip>
                             <Button
                                 onClick={toggleLanguage}
                                 sx={{
