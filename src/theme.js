@@ -16,13 +16,15 @@ const lightPalette = {
             accent:"#F2F3FF",
             secondary:"#F2F3FF",
             finaly:"#EAEDFF",
-            white:"#FFFFFF"
+            white:"#FFFFFF",
+            authentication:"FFFFFF"
         },
         text:{
             primary:'#070235',
             secondary:'#47464F',
             tertiary:"#070235",
-            accent:"#FFFFFF"
+            accent:"#FFFFFF",
+            links:"#4E45D5"
         }
      }
      const darkPallete = {
@@ -39,13 +41,15 @@ const lightPalette = {
             surface:"#BDC2FF",
             accent:"#0B0E18",
             secondary:"#1E2547",
-            white:"#0B0E18"
+            white:"#0B0E18",
+            authentication:"#0F1326"
         },
         text:{
             primary:'#FFFFFF',
             secondary:"#FFFFFF",
             tertiary:"#C0C1FF",
             accent:"#131E8C",
+            links:"#C0C1FF"
         }
      }
 
