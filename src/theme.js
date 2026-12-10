@@ -15,7 +15,8 @@ const lightPalette = {
             surface:"#4E45D5",
             accent:"#F2F3FF",
             secondary:"#F2F3FF",
-            finaly:"#EAEDFF"
+            finaly:"#EAEDFF",
+            white:"#FFFFFF"
         },
         text:{
             primary:'#070235',
@@ -38,6 +39,7 @@ const lightPalette = {
             surface:"#BDC2FF",
             accent:"#0B0E18",
             secondary:"#1E2547",
+            white:"#0B0E18"
         },
         text:{
             primary:'#FFFFFF',
