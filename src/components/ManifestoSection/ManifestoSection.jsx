@@ -96,7 +96,8 @@ export default function ManifestoSection() {
             sx={{
               width: 195,
               height: 48,
-              color: "#070235",
+              backgroundColor:"background.surface",
+              color: "text.accent",
               borderRadius: 2,
               flexShrink: 0,
               fontWeight: 400,
