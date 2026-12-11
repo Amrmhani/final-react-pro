@@ -22,11 +22,18 @@ import ViewListIcon from "@mui/icons-material/ViewList";
 import BoltIcon from "@mui/icons-material/Bolt";
 
 import ShopProductCard from "../components/Products/ShopProductCard";
-
+import Filters from "../components/Products/Filters";
+import { useCategories } from "../hooks/UseCategories";
 export default function Shop() {
     const [sort, setSort] = useState("featured");
     const [viewMode, setViewMode] = useState("grid");
     const [page, setPage] = useState(1);
+
+    const [categoryId, setCategoryId] = useState("");
+    const [priceRange, setPriceRange] = useState([0, 10000]);
+    const [rate, setRate] = useState("");
+
+    const { data: categories = [] } = useCategories();
     const limit = 12;
     const sortOptions = {
         featured: { sortBy: undefined, ascending: true },
@@ -39,8 +46,8 @@ export default function Shop() {
         page,
         limit,
         ...sortOptions[sort],
-        minPrice: minPrice || undefined,
-        maxPrice: maxPrice || undefined,
+        minPrice: priceRange[0] > 0 ? priceRange[0] : undefined,
+        maxPrice: priceRange[1] < 10000 ? priceRange[1] : undefined,
         rate: rate || undefined,
         categoryId: categoryId || undefined,
     });
@@ -209,19 +216,65 @@ export default function Shop() {
                     </Box>
                 </Box>
 
-                <Grid
-                    container
-                    spacing={3}
-                    justifyContent="flex-end"
-                    sx={{ mt: 1 }}
+
+                <Box
+                    sx={{
+                        display: "grid",
+                        gridTemplateColumns: {
+                            xs: "1fr",
+                            md: "280px minmax(0, 1fr)",
+                        },
+                        gap: 3,
+                        mt: 3,
+                        alignItems: "start",
+                    }}
                 >
-                    {data?.data?.map((product) => (
-                        <ShopProductCard
-                            key={product.id}
-                            product={product}
+                    <Box sx={{ width: "100%" }}>
+                        <Filters
+                            categories={categories}
+                            categoryId={categoryId}
+                            setCategoryId={(value) => {
+                                setCategoryId(value);
+                                setPage(1);
+                            }}
+                            priceRange={priceRange}
+                            setPriceRange={(value) => {
+                                setPriceRange(value);
+                                setPage(1);
+                            }}
+                            rate={rate}
+                            setRate={(value) => {
+                                setRate(value);
+                                setPage(1);
+                            }}
+                            onReset={() => {
+                                setCategoryId("");
+                                setPriceRange([0, 10000]);
+                                setRate("");
+                                setPage(1);
+                            }}
                         />
-                    ))}
-                </Grid>
+                    </Box>
+
+                    {/* Products */}
+                    <Box
+                        sx={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            justifyContent: "flex-start",
+                            gap: 3,
+                            minWidth: 0,
+                        }}
+                    >
+                        {data?.data?.map((product) => (
+                            <ShopProductCard
+                                key={product.id}
+                                product={product}
+                            />
+                        ))}
+                    </Box>
+                </Box>
+
                 <Box
                     sx={{
                         display: "flex",
