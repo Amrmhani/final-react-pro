@@ -28,11 +28,21 @@ export default function Shop() {
     const [viewMode, setViewMode] = useState("grid");
     const [page, setPage] = useState(1);
     const limit = 12;
+    const sortOptions = {
+        featured: { sortBy: undefined, ascending: true },
+        "price-low": { sortBy: "price", ascending: true },
+        "price-high": { sortBy: "price", ascending: false },
+        name: { sortBy: "name", ascending: true },
+        rate: { sortBy: "rate", ascending: false },
+    };
     const { data, isLoading, isError } = useProducts({
         page,
         limit,
-        sortBy: sort === "featured" ? undefined : "price",
-        ascending: sort !== "price-high",
+        ...sortOptions[sort],
+        minPrice: minPrice || undefined,
+        maxPrice: maxPrice || undefined,
+        rate: rate || undefined,
+        categoryId: categoryId || undefined,
     });
 
     if (isLoading) {
