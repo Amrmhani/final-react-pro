@@ -1,120 +1,127 @@
 
 import {
-  Box,
-  Typography,
-  Divider,
-  FormControl,
-  FormControlLabel,
-  RadioGroup,
-  Radio,
-  Slider,
-  Button,
+    Box,
+    Typography,
+    Divider,
+    FormControlLabel,
+    RadioGroup,
+    Radio,
+    Slider,
+    Button,
 } from "@mui/material";
 
+import { useState, useEffect } from "react";
+
 export default function Filters({
-  categories = [],
-  categoryId,
-  setCategoryId,
-  priceRange,
-  setPriceRange,
-  rate,
-  setRate,
-  onReset,
+    categories = [],
+    categoryId,
+    setCategoryId,
+    priceRange,
+    setPriceRange,
+    rate,
+    setRate,
+    onReset,
 }) {
-  return (
-    <Box
-      sx={{
-        width: "100%",
-        p: 2.5,
-        border: "1px solid",
-        borderColor: "divider",
-        borderRadius: 2,
-        bgcolor: "background.paper",
-      }}
-    >
-      <Box display="flex" justifyContent="space-between" mb={2}>
-        <Typography fontSize={18} fontWeight={700}>
-          Filters
-        </Typography>
+    const [localPriceRange, setLocalPriceRange] = useState(priceRange);
 
-        <Button size="small" onClick={onReset}>
-          Clear All
-        </Button>
-      </Box>
+    useEffect(() => {
+        setLocalPriceRange(priceRange);
+    }, [priceRange]);
+    return (
+        <Box
+            sx={{
+                width: "100%",
+                p: 2.5,
+                border: "1px solid",
+                borderColor: "divider",
+                borderRadius: 2,
+                bgcolor: "background.paper",
+            }}
+        >
+            <Box display="flex" justifyContent="space-between" mb={2}>
+                <Typography fontSize={18} fontWeight={700}>
+                    Filters
+                </Typography>
 
-      <Divider sx={{ mb: 2 }} />
+                <Button size="small" onClick={onReset}>
+                    Clear All
+                </Button>
+            </Box>
 
-      <Typography fontWeight={700} fontSize={14} mb={1}>
-        Category
-      </Typography>
+            <Divider sx={{ mb: 2 }} />
 
-      <RadioGroup
-        value={categoryId === "" ? "" : String(categoryId)}
-        onChange={(e) =>
-          setCategoryId(e.target.value ? Number(e.target.value) : "")
-        }
-      >
-        {categories.map((category) => (
-          <FormControlLabel
-            key={category.id}
-            value={String(category.id)}
-            control={<Radio size="small" />}
-            label={
-              <Typography fontSize={13}>
-                {category.name}
-              </Typography>
-            }
-          />
-        ))}
-      </RadioGroup>
+            <Typography fontWeight={700} fontSize={14} mb={1}>
+                Category
+            </Typography>
 
-      <Divider sx={{ my: 2 }} />
+            <RadioGroup
+                value={categoryId === "" ? "" : String(categoryId)}
+                onChange={(e) =>
+                    setCategoryId(e.target.value ? Number(e.target.value) : "")
+                }
+            >
+                {categories.map((category) => (
+                    <FormControlLabel
+                        key={category.id}
+                        value={String(category.id)}
+                        control={<Radio size="small" />}
+                        label={
+                            <Typography fontSize={13}>
+                                {category.name}
+                            </Typography>
+                        }
+                    />
+                ))}
+            </RadioGroup>
 
-      <Typography fontWeight={700} fontSize={14} mb={1}>
-        Price Range
-      </Typography>
+            <Divider sx={{ my: 2 }} />
 
-      <Slider
-        value={priceRange}
-        onChange={(e, newValue) => setPriceRange(newValue)}
-        min={0}
-        max={10000}
-        valueLabelDisplay="auto"
-      />
+            <Typography fontWeight={700} fontSize={14} mb={1}>
+                Price Range
+            </Typography>
 
-      <Box display="flex" justifyContent="space-between">
-        <Typography fontSize={12} color="text.secondary">
-          ${priceRange[0]}
-        </Typography>
+            <Slider
+                value={localPriceRange}
+                onChange={(e, newValue) => setLocalPriceRange(newValue)}
+                onChangeCommitted={(e, newValue) => setPriceRange(newValue)}
+                min={0}
+                max={10000}
+                valueLabelDisplay="auto"
+            />
 
-        <Typography fontSize={12} color="text.secondary">
-          ${priceRange[1]}
-        </Typography>
-      </Box>
+            <Box display="flex" justifyContent="space-between">
+                <Typography fontSize={12} color="text.secondary">
+                    ${localPriceRange[0]}
+                </Typography>
 
-      <Divider sx={{ my: 2 }} />
+                <Typography fontSize={12} color="text.secondary">
+                    ${localPriceRange[1]}
+                </Typography>
+            </Box>
 
-      <Typography fontWeight={700} fontSize={14} mb={1}>
-        Customer Rating
-      </Typography>
+            <Divider sx={{ my: 2 }} />
 
-      <RadioGroup
-        value={rate === "" ? "" : String(rate)}
-        onChange={(e) => setRate(Number(e.target.value))}
-      >
-        {[4, 3, 2, 1].map((rating) => (
-          <FormControlLabel
-            key={rating}
-            value={String(rating)}
-            control={<Radio size="small" />}
-            label={
-              <Typography fontSize={13}>
-                {rating} Stars & Up
-              </Typography>
-            }
-          />
-        ))}
-      </RadioGroup>
-    </Box>
-  );
+            <Typography fontWeight={700} fontSize={14} mb={1}>
+                Customer Rating
+            </Typography>
+
+            <RadioGroup
+                value={rate === "" ? "" : String(rate)}
+                onChange={(e) => setRate(Number(e.target.value))}
+            >
+                {[4, 3, 2, 1].map((rating) => (
+                    <FormControlLabel
+                        key={rating}
+                        value={String(rating)}
+                        control={<Radio size="small" />}
+                        label={
+                            <Typography fontSize={13}>
+                                {rating} Stars & Up
+                            </Typography>
+                        }
+                    />
+                ))}
+            </RadioGroup>
+        </Box>
+    );
 }
