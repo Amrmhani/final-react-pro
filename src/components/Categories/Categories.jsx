@@ -7,13 +7,11 @@ import {
   Container,
 } from "@mui/material";
 
-import { useCategories } from "../../hooks/UseCategories";
 import Categoryitem from "./Categoryitem";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
-export default function Categories() {
-  const { data, isPending, isError } = useCategories();
+export default function Categories({ categories = [] }) {
   const { t } = useTranslation();
 
   if (isPending) {
@@ -114,10 +112,12 @@ export default function Categories() {
           md: "repeat(4,1fr)",
         }
       }}>
-        {data?.map((category) => (
-
-          <Categoryitem category={category} key={category.id} />
-        ))}
+       {categories.map((category) => (
+  <Categoryitem
+    category={category}
+    key={category.id}
+  />
+))}
       </Box>
       </Container>
     </Box>
