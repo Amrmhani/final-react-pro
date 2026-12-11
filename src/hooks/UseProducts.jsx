@@ -37,5 +37,6 @@ export const useProducts = ({
       minPrice, maxPrice, rate, categoryId,],
     queryFn: getProducts,
     staleTime: 5 * 60 * 1000,
+    placeholderData: (previousData) => previousData,
   });
 };
