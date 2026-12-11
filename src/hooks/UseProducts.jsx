@@ -8,6 +8,10 @@ export const useProducts = ({
   limit = 12,
   sortBy,
   ascending = true,
+  minPrice,
+  maxPrice,
+  rate,
+  categoryId,
 } = {}) => {
   const language = useLanguageStore((state) => state.language);
 
@@ -18,6 +22,10 @@ export const useProducts = ({
         limit,
         sortBy,
         ascending,
+        minPrice,
+        maxPrice,
+        rate,
+        categoryId,
       },
     });
 
@@ -25,7 +33,8 @@ export const useProducts = ({
   };
 
   return useQuery({
-    queryKey: ["Products", language, page, limit, sortBy, ascending],
+    queryKey: ["Products", language, page, limit, sortBy, ascending,
+      minPrice, maxPrice, rate, categoryId,],
     queryFn: getProducts,
     staleTime: 5 * 60 * 1000,
   });
