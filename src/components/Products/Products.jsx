@@ -9,13 +9,11 @@ import {
   CircularProgress,
   Typography,
 } from "@mui/material";
-import { useProducts } from "../../hooks/UseProducts";
 import ProductCard from "./ProductCard";
 
 
-export default function Products(){
-      const { data, isPending, isError } = useProducts();
-      if (isPending) {
+export default function Products({ products = [] }) {
+  if (isPending) {
     return <CircularProgress />;
   }
 
@@ -26,9 +24,9 @@ export default function Products(){
       </Alert>
     );
   }
-    
-    return(
-<Box>
+
+  return (
+    <Box>
       <Typography
         variant="h5"
         component="h2"
@@ -37,19 +35,23 @@ export default function Products(){
         Products
       </Typography>
 
-      <Box sx={{ display: "grid", gap: 2,
-        gridTemplateColumns:{
-            xs:"repeat(2,1fr)",
-            sm:"repeat(3,1fr)",
-            md:"repeat(4,1fr)",
-        
+      <Box sx={{
+        display: "grid", gap: 2,
+        gridTemplateColumns: {
+          xs: "repeat(2,1fr)",
+          sm: "repeat(3,1fr)",
+          md: "repeat(4,1fr)",
+
 
         }
-       }}>
-        {data?.map((product) => (
-            <ProductCard product={product} key={product.id}/>
+      }}>
+        {products.map((product) => (
+          <ProductCard
+            product={product}
+            key={product.id}
+          />
         ))}
       </Box>
-    </Box>   
-)
+    </Box>
+  )
 }
