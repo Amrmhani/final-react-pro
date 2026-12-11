@@ -256,13 +256,16 @@ export default function Shop() {
                         />
                     </Box>
 
-                    {/* Products */}
                     <Box
                         sx={{
-                            display: "flex",
-                            flexWrap: "wrap",
-                            justifyContent: "flex-start",
+                            display: "grid",
+                            gridTemplateColumns: {
+                                xs: "1fr",
+                                sm: "repeat(2, minmax(0, 1fr))",
+                                lg: "repeat(3, minmax(0, 1fr))",
+                            },
                             gap: 3,
+                            width: "100%",
                             minWidth: 0,
                         }}
                     >

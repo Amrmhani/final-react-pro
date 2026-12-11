@@ -21,7 +21,7 @@ export default function ShopProductCard({ product }) {
     return (
         <Card
             sx={{
-                width: "284px",
+                width: "100%",
                 borderRadius: 2,
                 overflow: "hidden",
                 boxShadow: "none",
@@ -45,7 +45,7 @@ export default function ShopProductCard({ product }) {
                         image={product.image}
                         alt={product.name || "Product"}
                         sx={{
-                            width: "284px",
+                            width: "100%",
                             height: { xs: 230, sm: 260, md: 350 },
                             objectFit: "cover",
                         }}
