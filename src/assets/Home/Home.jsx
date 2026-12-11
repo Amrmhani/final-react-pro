@@ -1,4 +1,4 @@
-import { Alert, Box, Button, Chip, Container, Typography } from "@mui/material";
+import { Alert, Box, Button, Chip, CircularProgress, Container, Typography } from "@mui/material";
 import Categories from "../../components/Categories/Categories";
 import Products from "../../components/Products/Products";
 import { useAuthstore } from "../../store/useAuthStore";
@@ -9,8 +9,10 @@ import NewsletterSection from "../../components/NewsletterSection/NewsletterSect
 import { useHome } from "../../hooks/useHome";
 
 export default function Home() {
-    const {data,isLoading,isError,} = useHome();
-
+    const {data:response,isLoading,isError,} = useHome();
+    
+const token = useAuthstore((state) => state.token)
+    const { t } = useTranslation();
     if (isLoading) {
     return <CircularProgress />;
   }
@@ -20,14 +22,14 @@ export default function Home() {
       <Alert severity="error">Failed to load homepage</Alert>
     );
   }
-
-    const token = useAuthstore((state) => state.token)
-    const { t } = useTranslation();
+const data = response?.response ?? response;
+  
+    
     return (
         <Box>
             <HeroSection />
-            <Categories />
-            <Products />
+            <Categories categories={data.categories} />
+            <Products products={data.newArrivals} />
             <ManifestoSection />
             <NewsletterSection />
         </Box>
