@@ -1,21 +1,7 @@
 
-import { Box,Card, CardActionArea, Typography } from "@mui/material";
-
-import clothes from '../../assets/Pictures/Clothes.jpg';
-import electronics from '../../assets/Pictures/Electronics.jpg';
-import ceramics from '../../assets/Pictures/Ceramics.jpg';
-import accessories from '../../assets/Pictures/Accessories.jpg';
-
-const categoryImages = {
-    3: accessories,
-    5: electronics,
-    6: clothes,
-    7: ceramics,
-};
+import { Box, Card, CardActionArea, Typography } from "@mui/material";
 
 export default function Categoryitem({ category }) {
-    
-     const image = categoryImages[category.id];
 
     return (
         <Card
@@ -30,7 +16,7 @@ export default function Categoryitem({ category }) {
             <CardActionArea sx={{ height: "100%" }}>
                 <Box
                     component="img"
-                    src={image}
+                    src={category.image}
                     alt={category.name}
                     sx={{
                         width: "100%",
