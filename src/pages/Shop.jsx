@@ -1,7 +1,7 @@
 import React from 'react'
 import { useProducts } from '../hooks/UseProducts';
 import { Alert, Box, CircularProgress, Container, Grid, Typography } from '@mui/material';
-import ProductCard from '../components/Products/ProductCard';
+import ShopProductCard from '../components/Products/ShopProductCard';
 
 export default function Shop() {
 
@@ -26,7 +26,10 @@ export default function Shop() {
 
                 <Grid container spacing={3}>
                     {data?.data?.map((product) => (
-                        <ProductCard key={product.id} product={product} />
+                        <ShopProductCard
+                            key={product.id}
+                            product={product}
+                        />
                     ))}
                 </Grid>
 
