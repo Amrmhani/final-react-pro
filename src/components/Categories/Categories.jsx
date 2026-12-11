@@ -14,18 +14,6 @@ import { Link } from "react-router-dom";
 export default function Categories({ categories = [] }) {
   const { t } = useTranslation();
 
-  if (isPending) {
-    return <CircularProgress />;
-  }
-
-  if (isError) {
-    return (
-      <Alert severity="error">
-        Failed to load categories.
-      </Alert>
-    );
-  }
-
   return (
     <Box sx={{ width: "100%"}}>
       <Container maxWidth={false} sx={{ px: { xs: 4, md: 6, lg: 7 },my:10 }}>

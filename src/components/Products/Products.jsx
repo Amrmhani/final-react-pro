@@ -13,18 +13,7 @@ import ProductCard from "./ProductCard";
 
 
 export default function Products({ products = [] }) {
-  if (isPending) {
-    return <CircularProgress />;
-  }
-
-  if (isError) {
-    return (
-      <Alert severity="error">
-        Failed to load Products.
-      </Alert>
-    );
-  }
-
+ 
   return (
     <Box>
       <Typography
