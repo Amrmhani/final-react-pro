@@ -3,17 +3,18 @@ import React, { useState } from "react";
 import { useProducts } from "../hooks/UseProducts";
 
 import {
-  Alert,
-  Box,
-  CircularProgress,
-  Container,
-  Grid,
-  Typography,
-  Chip,
-  Select,
-  MenuItem,
-  FormControl,
-  IconButton,
+    Alert,
+    Box,
+    CircularProgress,
+    Container,
+    Grid,
+    Typography,
+    Chip,
+    Select,
+    MenuItem,
+    FormControl,
+    IconButton,
+    Pagination,
 } from "@mui/material";
 
 import GridViewIcon from "@mui/icons-material/GridView";
@@ -23,195 +24,212 @@ import BoltIcon from "@mui/icons-material/Bolt";
 import ShopProductCard from "../components/Products/ShopProductCard";
 
 export default function Shop() {
-  const [sort, setSort] = useState("featured");
-  const [viewMode, setViewMode] = useState("grid");
+    const [sort, setSort] = useState("featured");
+    const [viewMode, setViewMode] = useState("grid");
+    const [page, setPage] = useState(1);
+    const limit = 12;
+    const { data, isLoading, isError } = useProducts({
+        page,
+        limit,
+        sortBy: sort === "featured" ? undefined : "price",
+        ascending: sort !== "price-high",
+    });
 
-  const { data, isLoading, isError } = useProducts({
-    page: 1,
-    limit: 12,
-    sortBy: sort === "featured" ? undefined : "price",
-    ascending: sort !== "price-high",
-  });
+    if (isLoading) {
+        return <CircularProgress />;
+    }
 
-  if (isLoading) {
-    return <CircularProgress />;
-  }
+    if (isError) {
+        return <Alert severity="error">Failed to load products</Alert>;
+    }
 
-  if (isError) {
-    return <Alert severity="error">Failed to load products</Alert>;
-  }
+    return (
+        <Box sx={{ width: "100%" }}>
+            <Container maxWidth="xl" sx={{ py: 5 }}>
 
-  return (
-    <Box sx={{ width: "100%" }}>
-      <Container maxWidth="xl" sx={{ py: 5 }}>
+                <Box sx={{ mb: 3 }}>
+                    <Box
+                        sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 1,
+                            flexWrap: "wrap",
+                            mb: 0.5,
+                        }}
+                    >
+                        <Typography
+                            component="h1"
+                            sx={{
+                                fontSize: { xs: 28, md: 34 },
+                                fontWeight: 700,
+                                color: "text.primary",
+                            }}
+                        >
+                            All Products
+                        </Typography>
 
-        <Box sx={{ mb: 3 }}>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 1,
-              flexWrap: "wrap",
-              mb: 0.5,
-            }}
-          >
-            <Typography
-              component="h1"
-              sx={{
-                fontSize: { xs: 28, md: 34 },
-                fontWeight: 700,
-                color: "text.primary",
-              }}
-            >
-              All Products
-            </Typography>
+                        <Chip
+                            label={`${data?.totalCount ?? 0} PRODUCTS AVAILABLE`}
+                            size="small"
+                            sx={{
+                                bgcolor: "secondary.main",
+                                color: "#FFFFFF",
+                                fontSize: 9,
+                                fontWeight: 700,
+                                letterSpacing: 0.5,
+                                height: 20,
+                            }}
+                        />
+                    </Box>
 
-            <Chip
-              label={`${data?.totalCount ?? 0} PRODUCTS AVAILABLE`}
-              size="small"
-              sx={{
-                bgcolor: "secondary.main",
-                color: "#FFFFFF",
-                fontSize: 9,
-                fontWeight: 700,
-                letterSpacing: 0.5,
-                height: 20,
-              }}
-            />
-          </Box>
+                    <Typography
+                        sx={{
+                            fontSize: 13,
+                            color: "text.secondary",
+                            maxWidth: 550,
+                            lineHeight: 1.6,
+                        }}
+                    >
+                        Thoughtfully engineered essentials, precision outerwear,
+                        and refined acoustic hardware designed for quiet distinction.
+                    </Typography>
+                </Box>
 
-          <Typography
-            sx={{
-              fontSize: 13,
-              color: "text.secondary",
-              maxWidth: 550,
-              lineHeight: 1.6,
-            }}
-          >
-            Thoughtfully engineered essentials, precision outerwear,
-            and refined acoustic hardware designed for quiet distinction.
-          </Typography>
+                <Box
+                    sx={{
+                        bgcolor: "background.paper",
+                        borderRadius: 2,
+                        p: 1.5,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: 2,
+                        flexWrap: "wrap",
+                        border: "1px solid",
+                        borderColor: "divider",
+                    }}
+                >
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+                        <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
+                            Showing
+                        </Typography>
+
+                        <Typography sx={{ fontSize: 12, fontWeight: 700 }}>
+                            {data?.totalCount ? 1 : 0}–
+                            {Math.min(data?.limit ?? 12, data?.totalCount ?? 0)}
+                        </Typography>
+
+                        <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
+                            of
+                        </Typography>
+
+                        <Typography sx={{ fontSize: 12, fontWeight: 700 }}>
+                            {data?.totalCount ?? 0}
+                        </Typography>
+
+                        <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
+                            products
+                        </Typography>
+
+                        <Box
+                            sx={{
+                                display: { xs: "none", sm: "flex" },
+                                alignItems: "center",
+                                gap: 0.5,
+                                ml: 1,
+                            }}
+                        >
+                            <BoltIcon sx={{ fontSize: 15, color: "primary.main" }} />
+
+                            <Typography sx={{ fontSize: 11, color: "primary.main" }}>
+                                Ready to dispatch
+                            </Typography>
+                        </Box>
+                    </Box>
+
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                        <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
+                            Sort by:
+                        </Typography>
+
+                        <FormControl size="small">
+                            <Select
+                                value={sort}
+                                onChange={(e) => setSort(e.target.value)}
+                                sx={{
+                                    minWidth: 125,
+                                    fontSize: 12,
+                                    bgcolor: "background.accent",
+                                    "& .MuiOutlinedInput-notchedOutline": {
+                                        border: "none",
+                                    },
+                                }}
+                            >
+                                <MenuItem value="featured">Featured</MenuItem>
+                                <MenuItem value="price-low">Price: Low to High</MenuItem>
+                                <MenuItem value="price-high">Price: High to Low</MenuItem>
+                            </Select>
+                        </FormControl>
+
+                        <IconButton
+                            onClick={() => setViewMode("grid")}
+                            sx={{
+                                borderRadius: 1,
+                                bgcolor:
+                                    viewMode === "grid" ? "action.selected" : "transparent",
+                                color:
+                                    viewMode === "grid" ? "primary.main" : "text.secondary",
+                            }}
+                        >
+                            <GridViewIcon fontSize="small" />
+                        </IconButton>
+
+                        <IconButton
+                            onClick={() => setViewMode("list")}
+                            sx={{
+                                borderRadius: 1,
+                                bgcolor:
+                                    viewMode === "list" ? "action.selected" : "transparent",
+                                color:
+                                    viewMode === "list" ? "primary.main" : "text.secondary",
+                            }}
+                        >
+                            <ViewListIcon fontSize="small" />
+                        </IconButton>
+                    </Box>
+                </Box>
+
+                <Grid
+                    container
+                    spacing={3}
+                    justifyContent="flex-end"
+                    sx={{ mt: 1 }}
+                >
+                    {data?.data?.map((product) => (
+                        <ShopProductCard
+                            key={product.id}
+                            product={product}
+                        />
+                    ))}
+                </Grid>
+                <Box
+                    sx={{
+                        display: "flex",
+                        justifyContent: "center",
+                        mt: 5,
+                        mb: 3,
+                    }}
+                >
+                    <Pagination
+                        count={Math.ceil((data?.totalCount ?? 0) / limit)}
+                        page={page}
+                        onChange={(event, value) => setPage(value)}
+                        color="primary"
+                        shape="rounded"
+                        size="large"
+                    />
+                </Box>
+            </Container>
         </Box>
-
-        <Box
-          sx={{
-            bgcolor: "background.paper",
-            borderRadius: 2,
-            p: 1.5,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 2,
-            flexWrap: "wrap",
-            border: "1px solid",
-            borderColor: "divider",
-          }}
-        >
-          <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-            <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
-              Showing
-            </Typography>
-
-            <Typography sx={{ fontSize: 12, fontWeight: 700 }}>
-              {data?.totalCount ? 1 : 0}–
-              {Math.min(data?.limit ?? 12, data?.totalCount ?? 0)}
-            </Typography>
-
-            <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
-              of
-            </Typography>
-
-            <Typography sx={{ fontSize: 12, fontWeight: 700 }}>
-              {data?.totalCount ?? 0}
-            </Typography>
-
-            <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
-              products
-            </Typography>
-
-            <Box
-              sx={{
-                display: { xs: "none", sm: "flex" },
-                alignItems: "center",
-                gap: 0.5,
-                ml: 1,
-              }}
-            >
-              <BoltIcon sx={{ fontSize: 15, color: "primary.main" }} />
-
-              <Typography sx={{ fontSize: 11, color: "primary.main" }}>
-                Ready to dispatch
-              </Typography>
-            </Box>
-          </Box>
-
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-            <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
-              Sort by:
-            </Typography>
-
-            <FormControl size="small">
-              <Select
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-                sx={{
-                  minWidth: 125,
-                  fontSize: 12,
-                  bgcolor: "background.accent",
-                  "& .MuiOutlinedInput-notchedOutline": {
-                    border: "none",
-                  },
-                }}
-              >
-                <MenuItem value="featured">Featured</MenuItem>
-                <MenuItem value="price-low">Price: Low to High</MenuItem>
-                <MenuItem value="price-high">Price: High to Low</MenuItem>
-              </Select>
-            </FormControl>
-
-            <IconButton
-              onClick={() => setViewMode("grid")}
-              sx={{
-                borderRadius: 1,
-                bgcolor:
-                  viewMode === "grid" ? "action.selected" : "transparent",
-                color:
-                  viewMode === "grid" ? "primary.main" : "text.secondary",
-              }}
-            >
-              <GridViewIcon fontSize="small" />
-            </IconButton>
-
-            <IconButton
-              onClick={() => setViewMode("list")}
-              sx={{
-                borderRadius: 1,
-                bgcolor:
-                  viewMode === "list" ? "action.selected" : "transparent",
-                color:
-                  viewMode === "list" ? "primary.main" : "text.secondary",
-              }}
-            >
-              <ViewListIcon fontSize="small" />
-            </IconButton>
-          </Box>
-        </Box>
-
-        <Grid
-          container
-          spacing={3}
-          justifyContent="flex-end"
-          sx={{ mt: 1 }}
-        >
-          {data?.data?.map((product) => (
-            <ShopProductCard
-              key={product.id}
-              product={product}
-            />
-          ))}
-        </Grid>
-
-      </Container>
-    </Box>
-  );
+    );
 }
