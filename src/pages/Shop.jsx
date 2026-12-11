@@ -4,8 +4,11 @@ import { Alert, Box, CircularProgress, Container, Grid, Typography } from '@mui/
 import ProductCard from '../components/Products/ProductCard';
 
 export default function Shop() {
-    
-    const { data: products, isLoading, isError } = useProducts();
+
+    const { data, isLoading, isError } = useProducts({
+        page: 1,
+        limit: 12,
+    });
 
     if (isLoading) {
         return <CircularProgress />
@@ -22,7 +25,7 @@ export default function Shop() {
                 </Typography>
 
                 <Grid container spacing={3}>
-                    {products?.map((product) => (
+                    {data?.data?.map((product) => (
                         <ProductCard key={product.id} product={product} />
                     ))}
                 </Grid>
