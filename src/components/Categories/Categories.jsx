@@ -100,7 +100,7 @@ export default function Categories({ categories = [] }) {
           md: "repeat(4,1fr)",
         }
       }}>
-       {categories.map((category) => (
+       {categories.slice(0, 4).map((category) => (
   <Categoryitem
     category={category}
     key={category.id}
