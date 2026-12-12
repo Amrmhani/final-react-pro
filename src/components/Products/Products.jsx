@@ -34,7 +34,7 @@ export default function Products({ products = [] }) {
 
         }
       }}>
-        {products.map((product) => (
+        {products.slice(0, 4).map((product) => (
           <ProductCard
             product={product}
             key={product.id}
