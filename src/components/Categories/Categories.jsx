@@ -15,98 +15,98 @@ export default function Categories({ categories = [] }) {
   const { t } = useTranslation();
 
   return (
-    <Box sx={{ width: "100%"}}>
-      <Container maxWidth={false} sx={{ px: { xs: 4, md: 6, lg: 7 },my:10 }}>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "flex-end",
-          justifyContent: "space-between",
-          gap: 2,
-          mt:5,
-          mb: 4,
-          flexWrap: "wrap",
-        }}
-      >
-        <Box sx={{mb:1}}>
-          <Typography className="font-secodery"
-            sx={{
-              fontSize: 11,
-              fontWeight: 700,
-              color: "primary.main",
-              letterSpacing: 0.55,
-              lineHeight:"14px",
-              mt:3,
-              mb:1,
-            }}
-          >
-            CURATED TAXONOMY
-          </Typography>
+    <Box sx={{ width: "100%" }}>
+      <Container maxWidth={false} sx={{ px: { xs: 4, md: 6, lg: 7 }, my: 10 }}>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
+            gap: 2,
+            mt: 5,
+            mb: 4,
+            flexWrap: "wrap",
+          }}
+        >
+          <Box sx={{ mb: 1 }}>
+            <Typography className="font-secodery"
+              sx={{
+                fontSize: 11,
+                fontWeight: 700,
+                color: "primary.main",
+                letterSpacing: 0.55,
+                lineHeight: "14px",
+                mt: 3,
+                mb: 1,
+              }}
+            >
+              CURATED TAXONOMY
+            </Typography>
 
-          <Typography
-          className="font-Primary"
-            component="h2"
-            sx={{
-              fontSize: { xs: 28, md: 36 },
-              fontWeight: 700,
-              color: "text.primary",
-              lineHeight: 1.2,
-              mb:1,
-            }}
-          >
-            Shop by Category
-          </Typography>
+            <Typography
+              className="font-Primary"
+              component="h2"
+              sx={{
+                fontSize: { xs: 28, md: 36 },
+                fontWeight: 700,
+                color: "text.primary",
+                lineHeight: 1.2,
+                mb: 1,
+              }}
+            >
+              Shop by Category
+            </Typography>
 
-          <Typography
-          className="font-Primary"
-            sx={{
-              fontSize: 14,
-              color: "text.primary",
+            <Typography
+              className="font-Primary"
+              sx={{
+                fontSize: 14,
+                color: "text.primary",
+              }}
+            >
+              Explore our focused collections designed for timeless utility.
+            </Typography>
+          </Box>
+
+          <Link
+            to="/categories"
+            style={{
+              textDecoration: "none",
+
             }}
           >
-            Explore our focused collections designed for timeless utility.
-          </Typography>
+            <Typography
+              sx={{
+                color: "primary.main",
+                fontSize: 13,
+                fontWeight: 700,
+                whiteSpace: "nowrap",
+                "&:hover": {
+                  opacity: 0.7,
+                },
+              }}
+            >
+              View all departments →
+            </Typography>
+          </Link>
         </Box>
 
-       <Link
-  to="/categories"
-  style={{
-    textDecoration: "none",
-    
-  }}
->
-  <Typography
-    sx={{
-      color: "primary.main",
-      fontSize: 13,
-      fontWeight: 700,
-      whiteSpace: "nowrap",
-      "&:hover": {
-        opacity: 0.7,
-      },
-    }}
-  >
-          View all departments →
-          </Typography>
-        </Link>
-      </Box>
 
-
-      <Box sx={{
-        display: "grid", gap: 2,
-        gridTemplateColumns: {
-          xs: "repeat(2,1fr)",
-          sm: "repeat(3,1fr)",
-          md: "repeat(4,1fr)",
-        }
-      }}>
-       {categories.slice(0, 4).map((category) => (
-  <Categoryitem
-    category={category}
-    key={category.id}
-  />
-))}
-      </Box>
+        <Box sx={{
+          display: "grid", gap: 2,
+          gridTemplateColumns: {
+            xs: "repeat(2,1fr)",
+            sm: "repeat(3,1fr)",
+            md: "repeat(4,1fr)",
+          }
+        }}>
+          {categories.slice(0, 4).map((category) => (
+            <Categoryitem
+              category={category}
+              key={category.id}
+            />
+          ))}
+        </Box>
       </Container>
     </Box>
   );
