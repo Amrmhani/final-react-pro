@@ -17,6 +17,7 @@ import UseProduct from "../hooks/UseProduct";
 import ReviewItem from "../components/Products/ReviewItem";
 import { useAuthstore } from "../store/useAuthStore";
 import useAddToCart from "../hooks/useAddToCart";
+import AddReview from "../components/Products/AddReview";
 
 
 export default function ProductDetails() {
@@ -91,9 +92,7 @@ export default function ProductDetails() {
 
       <Divider sx={{ mt: 3, mb: 3, borderBottomWidth: 3 }} />
 
-      {data.reviews.map((review) => (
-        <ReviewItem key={review.id} review={review} />
-      ))}
+     <AddReview productId={data.id} />
     </>
   );
 }
