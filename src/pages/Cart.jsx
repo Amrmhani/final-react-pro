@@ -1,15 +1,21 @@
 import React from 'react'
 import useCart from '../hooks/useCart'
 import { useAuthstore } from '../store/useAuthStore'
-import { Alert, Box, Button, CircularProgress, Container, Typography } from '@mui/material';
+import { Alert, Box, Button, CircularProgress, Container, IconButton, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 import CartItem from '../components/Cart/CartItem';
 import CartSummary from '../components/Cart/CartSummary';
-
+import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
+import useCleareItems from '../hooks/useCleareItems';
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 export default function Cart() {
   const token = useAuthstore((state) => state.token);
   const { data, isPending, isError } = useCart();
+  const { mutate: cleareCartItem, isPending: isClearPending } = useCleareItems();
 
+  const handeleCleare = () => {
+    cleareCartItem();
+  };
   if (!token) {
     return (
       <Box>
@@ -100,6 +106,7 @@ export default function Cart() {
             <Typography fontSize={12} fontWeight={700} textAlign="center">
               TOTAL
             </Typography>
+
           </Box>
 
           {data?.items?.map((item) => (
@@ -108,12 +115,45 @@ export default function Cart() {
               item={item}
             />
           ))}
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              mt: 2,
+              gridColumn: "1 / -1",
+            }}
+          >
+            <Box
+              component={Link}
+              to="/shop"
+              sx={{
+                textDecoration: "none",
+                color: "primary.main",
+                fontWeight: 600,
+                "&:hover": {
+                  color: "secondary.main",
+                },
+              }}
+            >
+              <ArrowBackIcon fontSize="small" />
+              Continue Shopping
+            </Box>
+
+            <Button
+              onClick={handeleCleare}
+              disabled={isClearPending || !data?.items?.length}
+              color="error"
+              startIcon={<DeleteSweepIcon />}
+            >
+              {isClearPending ? "Clearing..." : "Clear Cart"}
+            </Button>
+          </Box>
         </Box>
 
         <Box>
           <CartSummary total={data.cartTotal} />
         </Box>
-
       </Box>
     </Container>
   )
