@@ -32,30 +32,105 @@ export default function CartItem({item}) {
     }
     
 
-  return (
-    <Paper sx={{p:2 , mb:3 , display:'flex' , justifyContent:'space-between' , alignItems:'center' , }}>
-        
+  
+return (
+    <Paper
+        sx={{
+            p: 2,
+            mb: 2,
+            display: "grid",
+            gridTemplateColumns: "2fr 0.7fr 0.8fr 0.6fr",
+            alignItems: "center",
+            gap: 1,
+        }}
+    >
+        {/* Product Details */}
         <Box>
-            <Typography>{item.productName}</Typography>
-            <Typography>${item.price} each</Typography>
-                      
-        </Box>
-        <Box sx={{display:'flex' , alignItems:'center' , border:1, borderColor:'gray.400' , borderRadius:1 , p:1}}>
-            <IconButton onClick={handeleDecrease} disabled={isPending || item.count == 1}>
-            <RemoveIcon sx={{ fontsize:'small'}}/>
-        </IconButton>
-                <Typography>Quantity: {item.count}</Typography>
-                    <IconButton onClick={handeleIncrease} disabled={isPending}>
-                      <AddIcon sx={{fontsize:'small'}} />
-                    </IconButton>
+            <Typography fontWeight={600}>
+                {item.productName}
+            </Typography>
         </Box>
 
-        <Typography>Total: ${item.totalPrice}</Typography>
-        <IconButton onClick={handeleRemove} disabled={isRemovePending}>
-          <DeleteIcon />
-        </IconButton>
-       
+        {/* Unit Price */}
+        <Box sx={{ textAlign: "center" }}>
+            <Typography
+                sx={{ display: { xs: "block", md: "none" }, color: "text.secondary", fontSize: 12 }}
+            >
+                UNIT PRICE
+            </Typography>
+            <Typography>
+                ${item.price}
+            </Typography>
+        </Box>
 
+        {/* Quantity */}
+        <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <Typography
+                sx={{ display: { xs: "block", md: "none" }, color: "text.secondary", fontSize: 12 }}
+            >
+                QUANTITY
+            </Typography>
+
+            <Box sx={{
+                display: "flex",
+                alignItems: "center",
+                border: 1,
+                borderColor: "divider",
+                borderRadius: 1,
+            }}>
+                <IconButton
+                    onClick={handeleDecrease}
+                    disabled={isPending || item.count === 1}
+                    size="small"
+                >
+                    <RemoveIcon fontSize="small" />
+                </IconButton>
+
+                <Typography>{item.count}</Typography>
+
+                <IconButton
+                    onClick={handeleIncrease}
+                    disabled={isPending}
+                    size="small"
+                >
+                    <AddIcon fontSize="small" />
+                </IconButton>
+            </Box>
+        </Box>
+
+        {/* Total */}
+       <Box
+    sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+    }}
+>
+    <Typography
+        sx={{
+            display: { xs: "block", md: "none" },
+            color: "text.secondary",
+            fontSize: 12,
+        }}
+    >
+        TOTAL
+    </Typography>
+
+    <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+        <Typography fontWeight={600}>
+            ${item.totalPrice}
+        </Typography>
+
+        <IconButton
+            onClick={handeleRemove}
+            disabled={isRemovePending}
+            size="small"
+        >
+            <DeleteIcon fontSize="small" />
+        </IconButton>
+    </Box>
+</Box>
     </Paper>
-  )
+);
+
 }
