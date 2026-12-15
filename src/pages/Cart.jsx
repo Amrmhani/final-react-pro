@@ -43,7 +43,7 @@ export default function Cart() {
           fontSize={13}
           fontWeight={700}
           letterSpacing={1.5}
-          color="primary.main"
+          sx={{color:"text.links"}}
         >
           REVIEW & CHECKOUT
         </Typography>
@@ -52,16 +52,15 @@ export default function Cart() {
           sx={{
             fontSize: { xs: 32, md: 46 },
             fontWeight: 700,
-            color: "text.primary",
+            color: "text.tertiary",
           }}
         >
           Your Shopping Bag
           <Typography
             component="span"
-            color="text.secondary"
             fontSize={16}
             fontWeight={500}
-            sx={{ ml: 1 }}
+            sx={{ ml: 1,color:"text.secondary" }}
           >
             ({data?.items?.length || 0} items)
           </Typography>
@@ -129,7 +128,7 @@ export default function Cart() {
               to="/shop"
               sx={{
                 textDecoration: "none",
-                color: "primary.main",
+                color: "text.tertiary",
                 fontWeight: 600,
                 "&:hover": {
                   color: "secondary.main",
