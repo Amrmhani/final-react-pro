@@ -1,4 +1,4 @@
-import { Box, IconButton, Paper, Typography} from '@mui/material'
+import { Box, IconButton, Paper, Typography } from '@mui/material'
 import React from 'react'
 import useUpdateCartItem from '../../hooks/useUpdateCartItem';
 import RemoveIcon from "@mui/icons-material/Remove";
@@ -9,128 +9,187 @@ import { toast } from 'react-toastify';
 
 
 
-export default function CartItem({item}) {
-    const {mutate:updateCartItem , isPending} = useUpdateCartItem();
-    const {mutate:removeCartItem,isPending:isRemovePending} = useRemoveItemCart();
+export default function CartItem({ item }) {
+    const { mutate: updateCartItem, isPending } = useUpdateCartItem();
+    const { mutate: removeCartItem, isPending: isRemovePending } = useRemoveItemCart();
 
-    const handeleIncrease = ()=>{
-        updateCartItem({productId:item.productId , count: item.count + 1})
+    const handeleIncrease = () => {
+        updateCartItem({ productId: item.productId, count: item.count + 1 })
     }
-    const handeleDecrease = ()=>{
-        updateCartItem({productId:item.productId , count: item.count - 1})
+    const handeleDecrease = () => {
+        updateCartItem({ productId: item.productId, count: item.count - 1 })
     }
 
-    const handeleRemove = ()=>{
-        removeCartItem(item.productId),{
-            onSuccess:()=>{
-                toast.success('Item removed from cart');
-            },
-            onError:()=>{
-                toast.error('Failed to remove item from cart')
-            }
-        }
-    }
-    
+   const handeleRemove = () => {
+    removeCartItem(item.productId, {
+        onSuccess: () => toast.success('Item removed from cart'),
+        onError: () => toast.error('Failed to remove item from cart'),
+    });
+};
 
-  
-return (
+
+
+
+const DESKTOP = "@media (min-width:1001px)";
+
+   return (
     <Paper
         sx={{
             p: 2,
             mb: 2,
             display: "grid",
-            gridTemplateColumns: "2fr 0.7fr 0.8fr 0.6fr",
+            gridTemplateColumns: "minmax(0, 1fr) auto",
+            gridTemplateAreas: `
+                "product delete"
+                "price quantity"
+            `,
             alignItems: "center",
-            gap: 1,
+            gap: 2,
+            width: "100%",
+            boxSizing: "border-box",
+
+            [DESKTOP]: {
+                gridTemplateColumns:
+                    "minmax(0, 2.4fr) minmax(100px, 0.7fr) minmax(130px, 0.8fr) minmax(130px, 0.8fr)",
+                gridTemplateAreas: `"product price quantity total"`,
+            },
         }}
     >
-        {/* Product Details */}
-        <Box>
-            <Typography fontWeight={600}>
+        <Box
+            sx={{
+                gridArea: "product",
+                display: "flex",
+                alignItems: "center",
+                gap: 1.5,
+                minWidth: 0,
+            }}
+        >
+            {item.image && (
+                <Box
+                    component="img"
+                    src={item.image}
+                    alt={item.productName}
+                    sx={{
+                        width: 75,
+                        height: 75,
+                        objectFit: "contain",
+                        borderRadius: 1,
+                        flexShrink: 0,
+                    }}
+                />
+            )}
+
+            <Typography fontWeight={600} sx={{ color: "text.tertiary" }}>
                 {item.productName}
             </Typography>
         </Box>
 
-        {/* Unit Price */}
-        <Box sx={{ textAlign: "center" }}>
-            <Typography
-                sx={{ display: { xs: "block", md: "none" }, color: "text.secondary", fontSize: 12 }}
-            >
-                UNIT PRICE
-            </Typography>
-            <Typography>
+        <Box
+            sx={{
+                gridArea: "price",
+                textAlign: "left",
+                [DESKTOP]: { textAlign: "center" },
+            }}
+        >
+            <Typography fontWeight={600} sx={{ color: "text.tertiary" }}>
                 ${item.price}
             </Typography>
         </Box>
 
-        {/* Quantity */}
-        <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <Typography
-                sx={{ display: { xs: "block", md: "none" }, color: "text.secondary", fontSize: 12 }}
-            >
-                QUANTITY
-            </Typography>
-
-            <Box sx={{
+        <Box
+            sx={{
+                gridArea: "quantity",
                 display: "flex",
-                alignItems: "center",
-                border: 1,
-                borderColor: "divider",
-                borderRadius: 1,
-            }}>
+                justifyContent: "flex-end",
+                [DESKTOP]: { justifyContent: "center" },
+            }}
+        >
+            <Box
+                sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    border: 1,
+                    borderColor: "divider",
+                    borderRadius: 1,
+                }}
+            >
                 <IconButton
                     onClick={handeleDecrease}
                     disabled={isPending || item.count === 1}
                     size="small"
+                    sx={{ color: "text.tertiary" }}
                 >
                     <RemoveIcon fontSize="small" />
                 </IconButton>
 
-                <Typography>{item.count}</Typography>
+                <Typography
+                    sx={{
+                        color: "text.tertiary",
+                        minWidth: 20,
+                        textAlign: "center",
+                    }}
+                >
+                    {item.count}
+                </Typography>
 
                 <IconButton
                     onClick={handeleIncrease}
                     disabled={isPending}
                     size="small"
+                    sx={{ color: "text.tertiary" }}
                 >
                     <AddIcon fontSize="small" />
                 </IconButton>
             </Box>
         </Box>
 
-        {/* Total */}
-       <Box
-    sx={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-    }}
->
-    <Typography
-        sx={{
-            display: { xs: "block", md: "none" },
-            color: "text.secondary",
-            fontSize: 12,
-        }}
-    >
-        TOTAL
-    </Typography>
+        <Box
+            sx={{
+                gridArea: "total",
+                display: "none",
+                [DESKTOP]: {
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "flex-end",
+                    gap: 1,
+                },
+            }}
+        >
+            <Typography
+                fontWeight={600}
+                sx={{ color: "text.tertiary", whiteSpace: "nowrap" }}
+            >
+                ${item.totalPrice}
+            </Typography>
 
-    <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-        <Typography fontWeight={600}>
-            ${item.totalPrice}
-        </Typography>
+            <IconButton
+                onClick={handeleRemove}
+                disabled={isRemovePending}
+                size="small"
+                sx={{ color: "text.secondary" }}
+            >
+                <DeleteIcon fontSize="small" />
+            </IconButton>
+        </Box>
 
         <IconButton
             onClick={handeleRemove}
             disabled={isRemovePending}
             size="small"
+            sx={{
+                gridArea: "delete",
+                justifySelf: "end",
+                alignSelf: "start",
+                color: "text.secondary",
+                [DESKTOP]: { display: "none" },
+            }}
         >
             <DeleteIcon fontSize="small" />
         </IconButton>
-    </Box>
-</Box>
     </Paper>
-);
+  );
+
+
+
 
 }
