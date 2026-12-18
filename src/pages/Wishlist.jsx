@@ -3,15 +3,16 @@ import React from 'react'
 import useWishlist from '../hooks/useWishlist';
 import useRemoveWishlist from '../hooks/useRemoveWishlist';
 import useClearWishlist from '../hooks/useClearWishlist';
+import WishlistItem from '../components/Wishlist/WishlistItem';
 
 export default function Wishlist() {
     const { data, isLoading, isError } = useWishlist();
 
-    const { mutate: removeWishlist, isPending: isRemoving } =useRemoveWishlist();
+    const { mutate: removeWishlist, isPending: isRemoving } = useRemoveWishlist();
 
-    const { mutate: clearWishlist, isPending: isClearing } =useClearWishlist();
+    const { mutate: clearWishlist, isPending: isClearing } = useClearWishlist();
 
-    const handeleRemove = (productId)=>{
+    const handeleRemove = (productId) => {
         removeWishlist(productId);
     }
     return (
@@ -35,6 +36,17 @@ export default function Wishlist() {
                         Curated wardrobe essentials and tactile objects saved for your personal
                         archives.
                     </Typography>
+                    <Box sx={{mt:10}}>
+                        {data?.items?.map((item) => (
+                            <WishlistItem
+                                key={item.productId}
+                                item={item}
+                                onRemove={handeleRemove}
+                                isRemoving={isRemoving}
+                            />
+                        ))}
+                    </Box>
+
                 </Box>
             </Container>
         </Box>

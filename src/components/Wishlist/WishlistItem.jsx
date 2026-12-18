@@ -9,7 +9,7 @@ import {
     Chip,
 } from "@mui/material";
 
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteIcon from '@mui/icons-material/Delete';
 
 export default function WishlistItem({ item, onRemove, isRemoving }) {
     return (
@@ -110,7 +110,7 @@ export default function WishlistItem({ item, onRemove, isRemoving }) {
                 disabled={isRemoving}
                 aria-label="Remove from wishlist"
             >
-                <DeleteOutlineIcon />
+                <DeleteIcon />
             </IconButton>
         </Card>
     );
