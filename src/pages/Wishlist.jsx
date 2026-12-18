@@ -5,6 +5,8 @@ import useRemoveWishlist from '../hooks/useRemoveWishlist';
 import useClearWishlist from '../hooks/useClearWishlist';
 import WishlistItem from '../components/Wishlist/WishlistItem';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
+import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
+import useAddToCart from '../hooks/UseAddToCart';
 
 export default function Wishlist() {
     const { data, isLoading, isError } = useWishlist();
@@ -12,6 +14,14 @@ export default function Wishlist() {
     const { mutate: removeWishlist, isPending: isRemoving } = useRemoveWishlist();
 
     const { mutate: clearWishlist, isPending: isClearing } = useClearWishlist();
+
+    const { mutateAsync: addToCart, isPending: isAddingAll } = useAddToCart();
+
+    const handleMoveAllToCart = async () => {
+        for (const item of data?.items || []) {
+            await addToCart(item.productId);
+        }
+    };
 
     const handeleRemove = (productId) => {
         removeWishlist(productId);
@@ -46,25 +56,43 @@ export default function Wishlist() {
                             </Typography>
                         </Box>
                         {data?.count > 0 && (
-                            <Tooltip title="Clear Wishlist">
-                                <IconButton
-                                    onClick={() => clearWishlist()}
-                                    disabled={isClearing}
-                                    sx={{
-                                        p: 1.2,
-                                        color: "text.primary",
-                                        "&:hover": {
-                                            backgroundColor: "transparent",
-                                        },
-                                    }}
-                                >
-                                    <DeleteOutlinedIcon />
-                                    <Typography>
-                                        Clear list
-                                    </Typography>
-                                </IconButton>
-                            </Tooltip>
+                            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                                <Tooltip title="Move all products to cart">
+                                    <IconButton
+                                        onClick={handleMoveAllToCart}
+                                        disabled={isAddingAll}
+                                        sx={{
+                                            color: "text.links",
+                                            "&:hover": {
+                                                backgroundColor: "transparent",
+                                            },
+                                        }}
+                                    >
+                                        <ShoppingBagOutlinedIcon />
+                                        <Typography>Move all to cart</Typography>
+                                    </IconButton>
+                                </Tooltip>
+                                <Tooltip title="Clear Wishlist">
+                                    <IconButton
+                                        onClick={() => clearWishlist()}
+                                        disabled={isClearing}
+                                        sx={{
+                                            p: 1.2,
+                                            color: "text.primary",
+                                            "&:hover": {
+                                                backgroundColor: "transparent",
+                                            },
+                                        }}
+                                    >
+                                        <DeleteOutlinedIcon />
+                                        <Typography>
+                                            Clear list
+                                        </Typography>
+                                    </IconButton>
+                                </Tooltip>
+                            </Box>
                         )}
+
                     </Box>
                     <Box sx={{
                         mt: 10, display: "grid",
