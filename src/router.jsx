@@ -9,6 +9,7 @@ import Cart from "./pages/Cart";
 import SendCode from "./assets/SendCode/SendCode";
 import ResetPassword from "./assets/ResetPassword/ResetPassword";
 import Shop from "./pages/Shop";
+import Wishlist from "./pages/Wishlist";
 
 const router = createBrowserRouter([
     {
@@ -26,7 +27,10 @@ const router = createBrowserRouter([
             },
             {
                 path:'shop',element:<Shop />
-            }
+            },
+            {
+                path:'wishlist',element:<Wishlist />
+            },
             
         ]
     },
