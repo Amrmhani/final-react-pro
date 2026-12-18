@@ -1,9 +1,9 @@
 import React from 'react'
 import authAxiosInstance from '../api/authAxiosInstance'
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export default function useCheckout() {
-    const queryClient = useQuery();
+    const queryClient = useQueryClient();
     const checkout = async (paymentMethod) => {
         const response = await authAxiosInstance.post('/Checkouts', {
             PaymentMethod: paymentMethod
