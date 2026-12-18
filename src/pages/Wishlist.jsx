@@ -1,9 +1,42 @@
+import { Box, Container, Typography } from '@mui/material'
 import React from 'react'
+import useWishlist from '../hooks/useWishlist';
+import useRemoveWishlist from '../hooks/useRemoveWishlist';
+import useClearWishlist from '../hooks/useClearWishlist';
 
 export default function Wishlist() {
-  return (
-    <div>
-      
-    </div>
-  )
+    const { data, isLoading, isError } = useWishlist();
+
+    const { mutate: removeWishlist, isPending: isRemoving } =useRemoveWishlist();
+
+    const { mutate: clearWishlist, isPending: isClearing } =useClearWishlist();
+
+    const handeleRemove = (productId)=>{
+        removeWishlist(productId);
+    }
+    return (
+        <Box sx={{ width: "100%" }}>
+            <Container maxWidth="xl" sx={{ py: 5 }}>
+                <Box>
+                    <Typography component="h1"
+                        className="font-Primary"
+                        sx={{
+                            fontSize: { xs: 28, md: 34 },
+                            fontWeight: 700,
+                            color: "text.primary",
+                        }}>
+                        My Wishlist
+                    </Typography>
+                    <Typography className="font-secondery"
+                        sx={{
+                            fontSize: 14,
+                            color: "text.primary",
+                        }}>
+                        Curated wardrobe essentials and tactile objects saved for your personal
+                        archives.
+                    </Typography>
+                </Box>
+            </Container>
+        </Box>
+    )
 }
