@@ -1,8 +1,8 @@
 import React from 'react'
 import { useAuthstore } from '../store/useAuthStore'
-import { Navigate } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router-dom';
 
-export default function ProtectedRouter({children}) {
+export default function ProtectedRouter() {
   
     const token = useAuthstore((state)=>state.token);
 
@@ -11,5 +11,5 @@ export default function ProtectedRouter({children}) {
     }
     
     
-    return children;
+    return <Outlet />;
 }
