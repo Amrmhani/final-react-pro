@@ -3,7 +3,7 @@ import authAxiosInstance from '../api/authAxiosInstance'
 import { useQuery } from '@tanstack/react-query';
 
 export default function useProfile() {
-    const getProducts = async () => {
+    const getProfile = async () => {
     const response = await authAxiosInstance.get(`Profile`);
 
     return response.data.response.data;
