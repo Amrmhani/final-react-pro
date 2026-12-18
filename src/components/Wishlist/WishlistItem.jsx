@@ -82,7 +82,7 @@ export default function WishlistItem({ item, onRemove, isRemoving }) {
                     variant="subtitle1"
                     fontWeight={700}
                     noWrap
-                    sx={{ mb: 1 }}
+                    sx={{ mb: 1,color:"text.tertiary" }}
                 >
                     {item.name}
                 </Typography>
