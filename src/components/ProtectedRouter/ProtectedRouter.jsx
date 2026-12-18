@@ -1,5 +1,5 @@
 import React from 'react'
-import { useAuthstore } from '../store/useAuthStore'
+import { useAuthstore } from '../../store/useAuthStore'
 import { Navigate, Outlet } from 'react-router-dom';
 
 export default function ProtectedRouter() {
