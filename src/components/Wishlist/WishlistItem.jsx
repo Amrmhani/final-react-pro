@@ -12,8 +12,12 @@ import {
 } from "@mui/material";
 
 import FavoriteIcon from "@mui/icons-material/Favorite";
+import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
+import CustomButton from "../../components/UI/Button/Button";
+import useAddToCart from "../../hooks/UseAddToCart";
 
 export default function WishlistItem({ item, onRemove, isRemoving }) {
+    const { mutate: addToCart, isPending } = useAddToCart();
     return (
         <Card
             sx={{
@@ -82,7 +86,7 @@ export default function WishlistItem({ item, onRemove, isRemoving }) {
                     variant="subtitle1"
                     fontWeight={700}
                     noWrap
-                    sx={{ mb: 1,color:"text.tertiary" }}
+                    sx={{ mb: 1, color: "text.tertiary" }}
                 >
                     {item.name}
                 </Typography>
@@ -97,8 +101,8 @@ export default function WishlistItem({ item, onRemove, isRemoving }) {
                 >
                     <Typography
                         variant="h6"
-                        sx={{color:"text.tertiary",fontWeight:"700px"}}
-                        
+                        sx={{ color: "text.tertiary", fontWeight: "700px" }}
+
                     >
                         {item.finalPrice}
                     </Typography>
@@ -106,7 +110,7 @@ export default function WishlistItem({ item, onRemove, isRemoving }) {
                     {item.discount > 0 && (
                         <Typography
                             variant="body2"
-                            sx={{ textDecoration: "line-through",color:"#908FA0" }}
+                            sx={{ textDecoration: "line-through", color: "#908FA0" }}
                         >
                             {item.price}
                         </Typography>
@@ -136,6 +140,21 @@ export default function WishlistItem({ item, onRemove, isRemoving }) {
                     />
                 </Box>
             </CardContent>
+            <CustomButton
+                fullWidth
+                onClick={() => addToCart(item.productId)}
+                endIcon={<ShoppingBagOutlinedIcon />}
+                sx={{
+                    borderRadius: 0,
+                    py: 1.5,
+                    fontWeight: 600,
+                    textTransform: "none",
+                    boxShadow: "none",
+                    color:"text.accent"
+                }}
+            >
+                {isPending ? "Adding..." : "Move to Cart"}
+            </CustomButton>
         </Card>
     );
 }
