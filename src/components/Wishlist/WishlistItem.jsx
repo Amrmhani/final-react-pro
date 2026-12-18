@@ -4,48 +4,84 @@ import {
     Box,
     Card,
     CardMedia,
+    CardContent,
     Typography,
     IconButton,
     Chip,
+    Rating,
 } from "@mui/material";
 
-import DeleteIcon from '@mui/icons-material/Delete';
+import FavoriteIcon from "@mui/icons-material/Favorite";
 
 export default function WishlistItem({ item, onRemove, isRemoving }) {
     return (
         <Card
             sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 2,
-                p: 2,
+                height: "100%",
                 borderRadius: 3,
-                boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
+                overflow: "hidden",
                 border: "1px solid",
                 borderColor: "divider",
-                transition: "0.2s",
+                boxShadow: "0 3px 12px rgba(0,0,0,0.05)",
+                transition: "0.3s",
                 "&:hover": {
-                    boxShadow: "0 5px 18px rgba(0,0,0,0.1)",
+                    transform: "translateY(-5px)",
+                    boxShadow: "0 8px 22px rgba(0,0,0,0.10)",
                 },
             }}
         >
-            <CardMedia
-                component="img"
-                image={item.image}
-                alt={item.name}
-                sx={{
-                    width: 120,
-                    height: 120,
-                    objectFit: "contain",
-                    borderRadius: 2,
-                    bgcolor: "#f8f8f8",
-                }}
-            />
+            <Box sx={{ position: "relative", bgcolor: "#f8f8f8" }}>
+                <CardMedia
+                    component="img"
+                    image={item.image}
+                    alt={item.name}
+                    sx={{
+                        height: 210,
+                        width: "100%",
+                        objectFit: "contain",
+                        p: 2,
+                    }}
+                />
 
-            <Box sx={{ flex: 1, minWidth: 0 }}>
+                <IconButton
+                    onClick={() => onRemove(item.productId)}
+                    disabled={isRemoving}
+                    aria-label="Remove from wishlist"
+                    sx={{
+                        position: "absolute",
+                        top: 12,
+                        right: 12,
+                        bgcolor: "white",
+                        color: "error.main",
+                        boxShadow: 1,
+                        "&:hover": {
+                            bgcolor: "#fff0f0",
+                        },
+                    }}
+                >
+                    <FavoriteIcon />
+                </IconButton>
+
+                {item.discount > 0 && (
+                    <Chip
+                        label={`${item.discount}% OFF`}
+                        color="error"
+                        size="small"
+                        sx={{
+                            position: "absolute",
+                            top: 14,
+                            left: 12,
+                            fontWeight: 700,
+                        }}
+                    />
+                )}
+            </Box>
+
+            <CardContent sx={{ p: 2 }}>
                 <Typography
-                    variant="h6"
-                    fontWeight={600}
+                    variant="subtitle1"
+                    fontWeight={700}
+                    noWrap
                     sx={{ mb: 1 }}
                 >
                     {item.name}
@@ -56,62 +92,50 @@ export default function WishlistItem({ item, onRemove, isRemoving }) {
                         display: "flex",
                         alignItems: "center",
                         gap: 1,
-                        flexWrap: "wrap",
-                        mb: 1,
+                        mb: 1.5,
                     }}
                 >
                     <Typography
                         variant="h6"
-                        fontWeight={700}
-                        color="primary.main"
+                        sx={{color:"text.tertiary",fontWeight:"700px"}}
+                        
                     >
-                        ${item.finalPrice}
+                        {item.finalPrice}
                     </Typography>
 
                     {item.discount > 0 && (
-                        <>
-                            <Typography
-                                variant="body2"
-                                sx={{
-                                    textDecoration: "line-through",
-                                    color: "text.secondary",
-                                }}
-                            >
-                                ${item.price}
-                            </Typography>
-
-                            <Chip
-                                label={`${item.discount}% OFF`}
-                                color="error"
-                                size="small"
-                            />
-                        </>
+                        <Typography
+                            variant="body2"
+                            sx={{ textDecoration: "line-through",color:"#908FA0" }}
+                        >
+                            {item.price}
+                        </Typography>
                     )}
                 </Box>
 
-                <Typography
-                    variant="body2"
-                    color="text.secondary"
+                <Box
+                    sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: 1,
+                    }}
                 >
-                    Rating: {item.rate}
-                </Typography>
+                    <Rating
+                        value={item.rate}
+                        precision={0.5}
+                        readOnly
+                        size="small"
+                    />
 
-                <Chip
-                    label={item.inStock ? "In Stock" : "Out of Stock"}
-                    color={item.inStock ? "success" : "default"}
-                    size="small"
-                    sx={{ mt: 1 }}
-                />
-            </Box>
-
-            <IconButton
-                color="error"
-                onClick={() => onRemove(item.productId)}
-                disabled={isRemoving}
-                aria-label="Remove from wishlist"
-            >
-                <DeleteIcon />
-            </IconButton>
+                    <Chip
+                        label={item.inStock ? "In Stock" : "Out of Stock"}
+                        color={item.inStock ? "success" : "default"}
+                        size="small"
+                        variant="outlined"
+                    />
+                </Box>
+            </CardContent>
         </Card>
     );
 }

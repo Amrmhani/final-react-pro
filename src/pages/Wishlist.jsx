@@ -36,7 +36,16 @@ export default function Wishlist() {
                         Curated wardrobe essentials and tactile objects saved for your personal
                         archives.
                     </Typography>
-                    <Box sx={{mt:10}}>
+                    <Box sx={{
+                        mt: 10, display: "grid",
+                        gridTemplateColumns: {
+                            xs: "1fr",
+                            sm: "repeat(2, 1fr)",
+                            md: "repeat(3, 1fr)",
+                            lg: "repeat(4, 1fr)",
+                        },
+                        gap: 3,
+                    }}>
                         {data?.items?.map((item) => (
                             <WishlistItem
                                 key={item.productId}
