@@ -32,13 +32,13 @@ const router = createBrowserRouter([
                 children: [
                     {
                         path: 'cart',element: <Cart />
-                    ,
-                    
+                    },
+                    {
                         path: 'wishlist',element: <Wishlist />
-                    ,
-                   
+                    },
+                   {
                         path:'checkout',element:<Checkout />
-                    }
+                    },
                 ]
             }
             
