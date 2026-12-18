@@ -262,6 +262,8 @@ export default function Navbar() {
               <>
                 <Tooltip title="Wishlist">
                   <IconButton
+                    component={Link}
+                    to="/wishlist"
                     color="inherit"
                     size="small"
                     sx={{ display: { xs: "none", sm: "flex" } }}
