@@ -23,14 +23,21 @@ const router = createBrowserRouter([
                 path:'products/:id',element:<ProductsDetails />
             },
             {
-                path:'cart',element:<Cart />
-            },
-            {
                 path:'shop',element:<Shop />
             },
-            {
-                path:'wishlist',element:<Wishlist />
-            },
+             {
+                element: <ProtectedRouter />,
+                children: [
+                    {
+                        path: "cart",
+                        element: <Cart />
+                    },
+                    {
+                        path: "wishlist",
+                        element: <Wishlist />
+                    }
+                ]
+            }
             
         ]
     },
