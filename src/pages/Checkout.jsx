@@ -1,9 +1,728 @@
-import React from 'react'
+
+import React, { useState } from "react";
+import {
+    Alert,
+    Box,
+    Button,
+    Checkbox,
+    CircularProgress,
+    Container,
+    Divider,
+    FormControl,
+    FormControlLabel,
+    Paper,
+    Radio,
+    RadioGroup,
+    Typography,
+} from "@mui/material";
+
+import { Link } from "react-router-dom";
+
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
+import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
+import AutorenewIcon from "@mui/icons-material/Autorenew";
+import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
+
+import useCart from "../hooks/useCart";
+import useCheckout from "../hooks/useCheckout";
+import { useAuthstore } from "../store/useAuthStore";
+import { toast } from "react-toastify";
 
 export default function Checkout() {
-  return (
-    <div>
-      
-    </div>
-  )
+    const token = useAuthstore((state) => state.token);
+
+    const { data, isPending, isError } = useCart();
+
+    const {mutate: checkout,isPending: isPlacingOrder } = useCheckout();
+
+    const [paymentMethod, setPaymentMethod] = useState("Visa");
+    const [sameAsShipping, setSameAsShipping] = useState(true);
+
+    const items = data?.items || [];
+    const total = Number(data?.cartTotal || 0);
+
+    const handlePlaceOrder = () => {
+        checkout(paymentMethod, {
+            onSuccess: (data) => {
+                if (paymentMethod === "Visa") {
+                    window.location.href = data.url;
+                    return;
+                }
+
+                toast.success("Order placed successfully!");
+            },
+            onError: (error) => {
+                toast.error(
+                    error?.response?.data?.message ||
+                    "Failed to place order"
+                );
+            }
+        });
+    };
+
+    if (!token) {
+        return (
+            <Container maxWidth="md" sx={{ py: 8 }}>
+                <Alert severity="warning">
+                    Please login to continue with checkout.
+                </Alert>
+
+                <Button
+                    component={Link}
+                    to="/login"
+                    variant="contained"
+                    sx={{ mt: 2 }}
+                >
+                    Login
+                </Button>
+            </Container>
+        );
+    }
+
+    if (isPending) {
+        return (
+            <Box
+                sx={{
+                    minHeight: "60vh",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center"
+                }}
+            >
+                <CircularProgress />
+            </Box>
+        );
+    }
+
+    if (isError) {
+        return (
+            <Container sx={{ py: 5 }}>
+                <Alert severity="error">
+                    Failed to load checkout information.
+                </Alert>
+            </Container>
+        );
+    }
+
+    if (!items.length) {
+        return (
+            <Container sx={{ py: 6 }}>
+                <Alert severity="info">
+                    Your cart is empty.
+                </Alert>
+
+                <Button
+                    component={Link}
+                    to="/shop"
+                    variant="contained"
+                    sx={{ mt: 2 }}
+                >
+                    Continue Shopping
+                </Button>
+            </Container>
+        );
+    }
+
+    return (
+        <Container maxWidth="xl" sx={{ py: { xs: 3, md: 5 } }}>
+            
+
+            <Box
+                sx={{
+                    display: "grid",
+                    gridTemplateColumns: {
+                        xs: "1fr",
+                        md: "1.35fr 0.95fr"
+                    },
+                    gap: 3,
+                    alignItems: "start"
+                }}
+            >
+                <Box>
+                    <Paper
+                        elevation={0}
+                        sx={{
+                            p: 2,
+                            mb: 4,
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 2,
+                            bgcolor: "action.hover",
+                            borderRadius: 2
+                        }}
+                    >
+                        <LocalShippingOutlinedIcon
+                            color="primary"
+                            fontSize="large"
+                        />
+
+                        <Box>
+                            <Typography
+                                fontSize={11}
+                                fontWeight={700}
+                                color="text.secondary"
+                            >
+                                DELIVERING TO
+                            </Typography>
+
+                            <Typography fontWeight={600}>
+                                Your saved shipping address
+                            </Typography>
+                        </Box>
+                    </Paper>
+
+                    <Box sx={{ mb: 4 }}>
+                        <Box
+                            sx={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                                alignItems: "center",
+                                mb: 1
+                            }}
+                        >
+                            <Typography
+                                variant="h5"
+                                fontWeight={700}
+                                color="text.primary"
+                            >
+                                Payment Method
+                            </Typography>
+
+                            <Typography
+                                fontSize={11}
+                                color="primary.main"
+                                fontWeight={700}
+                            >
+                                <LockOutlinedIcon
+                                    sx={{
+                                        fontSize: 13,
+                                        verticalAlign: "middle",
+                                        mr: 0.5
+                                    }}
+                                />
+                                SECURE PAYMENT
+                            </Typography>
+                        </Box>
+
+                        <Typography
+                            fontSize={13}
+                            color="text.secondary"
+                            sx={{ mb: 2 }}
+                        >
+                            Choose your preferred payment method.
+                        </Typography>
+
+                        <FormControl fullWidth>
+                            <RadioGroup
+                                value={paymentMethod}
+                                onChange={(e) =>
+                                    setPaymentMethod(e.target.value)
+                                }
+                                sx={{ gap: 2 }}
+                            >
+                                <Paper
+                                    elevation={0}
+                                    sx={{
+                                        border: 2,
+                                        borderColor:
+                                            paymentMethod === "Visa"
+                                                ? "primary.main"
+                                                : "divider",
+                                        borderRadius: 2,
+                                        overflow: "hidden"
+                                    }}
+                                >
+                                    <FormControlLabel
+                                        value="Visa"
+                                        control={<Radio />}
+                                        sx={{
+                                            m: 0,
+                                            p: 1.5,
+                                            width: "100%",
+                                            minHeight: 64,
+                                            "& .MuiFormControlLabel-label": {
+                                                flex: 1
+                                            }
+                                        }}
+                                        label={
+                                            <Box
+                                                sx={{
+                                                    display: "flex",
+                                                    justifyContent: "space-between",
+                                                    alignItems: "center",
+                                                    width: "100%",
+                                                    gap: 1
+                                                }}
+                                            >
+                                                <Box>
+                                                    <Typography
+                                                        fontWeight={700}
+                                                        fontSize={14}
+                                                    >
+                                                        Pay with Visa
+                                                    </Typography>
+
+                                                    <Typography
+                                                        fontSize={12}
+                                                        color="text.secondary"
+                                                    >
+                                                        Pay securely by card.
+                                                    </Typography>
+                                                </Box>
+
+                                                <CreditCardOutlinedIcon
+                                                    sx={{
+                                                        color: "primary.main",
+                                                        fontSize: 30,
+                                                        mr: 1
+                                                    }}
+                                                />
+                                            </Box>
+                                        }
+                                    />
+                                </Paper>
+
+                                <Paper
+                                    elevation={0}
+                                    sx={{
+                                        border: 2,
+                                        borderColor:
+                                            paymentMethod === "Cash"
+                                                ? "primary.main"
+                                                : "transparent",
+                                        bgcolor: "action.hover",
+                                        borderRadius: 2,
+                                        overflow: "hidden"
+                                    }}
+                                >
+                                    <FormControlLabel
+                                        value="Cash"
+                                        control={<Radio />}
+                                        sx={{
+                                            m: 0,
+                                            p: 1.5,
+                                            width: "100%",
+                                            minHeight: 64,
+                                            "& .MuiFormControlLabel-label": {
+                                                flex: 1
+                                            }
+                                        }}
+                                        label={
+                                            <Box
+                                                sx={{
+                                                    display: "flex",
+                                                    justifyContent: "space-between",
+                                                    alignItems: "center",
+                                                    width: "100%",
+                                                    gap: 1
+                                                }}
+                                            >
+                                                <Box>
+                                                    <Typography
+                                                        fontWeight={700}
+                                                        fontSize={14}
+                                                    >
+                                                        Cash on delivery
+                                                    </Typography>
+
+                                                    <Typography
+                                                        fontSize={12}
+                                                        color="text.secondary"
+                                                    >
+                                                        Pay when you receive your order.
+                                                    </Typography>
+                                                </Box>
+
+                                                <PaymentsOutlinedIcon
+                                                    sx={{
+                                                        fontSize: 28,
+                                                        mr: 1,
+                                                        color: "text.secondary"
+                                                    }}
+                                                />
+                                            </Box>
+                                        }
+                                    />
+                                </Paper>
+                            </RadioGroup>
+                        </FormControl>
+                    </Box>
+
+                    <Paper
+                        elevation={0}
+                        sx={{
+                            p: 2.5,
+                            borderRadius: 2,
+                            mb: 3
+                        }}
+                    >
+                        <Typography
+                            variant="h6"
+                            fontWeight={700}
+                            sx={{ mb: 1 }}
+                        >
+                            Billing Address
+                        </Typography>
+
+                        <FormControlLabel
+                            control={
+                                <Checkbox
+                                    checked={sameAsShipping}
+                                    onChange={(e) =>
+                                        setSameAsShipping(e.target.checked)
+                                    }
+                                />
+                            }
+                            label={
+                                <Typography
+                                    fontWeight={600}
+                                    fontSize={14}
+                                >
+                                    Same as shipping address
+                                </Typography>
+                            }
+                        />
+
+                        <Typography
+                            fontSize={12}
+                            color="text.secondary"
+                            sx={{ ml: 4 }}
+                        >
+                            {sameAsShipping
+                                ? "Your shipping address will be used for billing."
+                                : "A different billing address is selected."}
+                        </Typography>
+                    </Paper>
+
+                    <Button
+                        fullWidth
+                        variant="contained"
+                        size="large"
+                        disabled={isPlacingOrder}
+                        onClick={handlePlaceOrder}
+                        startIcon={
+                            isPlacingOrder
+                                ? <CircularProgress size={18} color="inherit" />
+                                : <LockOutlinedIcon />
+                        }
+                        sx={{
+                            py: 1.5,
+                            borderRadius: 2,
+                            fontSize: 16,
+                            fontWeight: 700,
+                            textTransform: "none",
+                            boxShadow: 2
+                        }}
+                    >
+                        {isPlacingOrder
+                            ? "Processing..."
+                            : `Place Order • $${total.toFixed(2)}`}
+                    </Button>
+
+                    <Typography
+                        textAlign="center"
+                        fontSize={11}
+                        color="text.secondary"
+                        sx={{ mt: 1.5 }}
+                    >
+                        By clicking "Place Order", you agree to our
+                        Terms of Service and Privacy Policy.
+                    </Typography>
+                </Box>
+
+                <Box>
+                    <Paper
+                        elevation={1}
+                        sx={{
+                            p: 2.5,
+                            borderRadius: 2
+                        }}
+                    >
+                        <Box
+                            sx={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                                alignItems: "center",
+                                mb: 2
+                            }}
+                        >
+                            <Typography
+                                variant="h6"
+                                fontWeight={700}
+                            >
+                                Order Summary
+                            </Typography>
+
+                            <Typography
+                                component={Link}
+                                to="/cart"
+                                sx={{
+                                    textDecoration: "none",
+                                    color: "primary.main",
+                                    fontSize: 13,
+                                    fontWeight: 600
+                                }}
+                            >
+                                Edit Cart
+                            </Typography>
+                        </Box>
+
+                        <Box
+                            sx={{
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: 2
+                            }}
+                        >
+                            {items.map((item) => (
+                                <Box
+                                    key={item.productId}
+                                    sx={{
+                                        display: "flex",
+                                        alignItems: "center",
+                                        gap: 1.5
+                                    }}
+                                >
+                                    <Box
+                                        sx={{
+                                            width: 65,
+                                            height: 65,
+                                            flexShrink: 0,
+                                            position: "relative",
+                                            borderRadius: 1,
+                                            bgcolor: "action.hover",
+                                            overflow: "hidden"
+                                        }}
+                                    >
+                                        {item.image && (
+                                            <Box
+                                                component="img"
+                                                src={item.image}
+                                                alt={item.productName}
+                                                sx={{
+                                                    width: "100%",
+                                                    height: "100%",
+                                                    objectFit: "contain"
+                                                }}
+                                            />
+                                        )}
+
+                                        <Box
+                                            sx={{
+                                                position: "absolute",
+                                                top: 0,
+                                                right: 0,
+                                                bgcolor: "primary.main",
+                                                color: "#fff",
+                                                width: 19,
+                                                height: 19,
+                                                borderRadius: "50%",
+                                                display: "flex",
+                                                alignItems: "center",
+                                                justifyContent: "center",
+                                                fontSize: 10,
+                                                fontWeight: 700
+                                            }}
+                                        >
+                                            {item.count}
+                                        </Box>
+                                    </Box>
+
+                                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                                        <Typography
+                                            fontSize={13}
+                                            fontWeight={600}
+                                            sx={{
+                                                overflow: "hidden",
+                                                textOverflow: "ellipsis",
+                                                display: "-webkit-box",
+                                                WebkitLineClamp: 2,
+                                                WebkitBoxOrient: "vertical"
+                                            }}
+                                        >
+                                            {item.productName}
+                                        </Typography>
+
+                                        <Typography
+                                            fontSize={11}
+                                            color="text.secondary"
+                                        >
+                                            Quantity: {item.count}
+                                        </Typography>
+                                    </Box>
+
+                                    <Typography
+                                        fontSize={13}
+                                        fontWeight={700}
+                                        sx={{ whiteSpace: "nowrap" }}
+                                    >
+                                        ${Number(
+                                            item.totalPrice ??
+                                            item.price * item.count
+                                        ).toFixed(2)}
+                                    </Typography>
+                                </Box>
+                            ))}
+                        </Box>
+
+                        <Divider sx={{ my: 2.5 }} />
+
+                        <Box
+                            sx={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                                mb: 1
+                            }}
+                        >
+                            <Typography fontSize={13} color="text.secondary">
+                                Subtotal
+                            </Typography>
+
+                            <Typography fontSize={13} fontWeight={600}>
+                                ${total.toFixed(2)}
+                            </Typography>
+                        </Box>
+
+                        <Box
+                            sx={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                                mb: 1
+                            }}
+                        >
+                            <Typography fontSize={13} color="text.secondary">
+                                Shipping
+                            </Typography>
+
+                            <Typography fontSize={13} fontWeight={600}>
+                                Calculated by store
+                            </Typography>
+                        </Box>
+
+                        <Divider sx={{ my: 2 }} />
+
+                        <Box
+                            sx={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                                alignItems: "center"
+                            }}
+                        >
+                            <Typography fontWeight={700} fontSize={17}>
+                                Total
+                            </Typography>
+
+                            <Box sx={{ textAlign: "right" }}>
+                                <Typography
+                                    fontSize={{ xs: 25, md: 30 }}
+                                    fontWeight={800}
+                                    color="primary.main"
+                                >
+                                    ${total.toFixed(2)}
+                                </Typography>
+
+                                <Typography
+                                    fontSize={10}
+                                    color="text.secondary"
+                                >
+                                    USD
+                                </Typography>
+                            </Box>
+                        </Box>
+                    </Paper>
+
+                    <Paper
+                        elevation={0}
+                        sx={{
+                            mt: 2,
+                            p: 2.5,
+                            borderRadius: 2
+                        }}
+                    >
+                        <Box
+                            sx={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 1.5,
+                                mb: 2
+                            }}
+                        >
+                            <VerifiedUserOutlinedIcon
+                                color="primary"
+                                sx={{ fontSize: 30 }}
+                            />
+
+                            <Box>
+                                <Typography fontWeight={700} fontSize={14}>
+                                    Visa Secure & Protected
+                                </Typography>
+
+                                <Typography
+                                    fontSize={11}
+                                    color="text.secondary"
+                                >
+                                    Your payment information is protected.
+                                </Typography>
+                            </Box>
+                        </Box>
+
+                        <Box
+                            sx={{
+                                display: "grid",
+                                gridTemplateColumns: "1fr 1fr",
+                                gap: 1.5
+                            }}
+                        >
+                            <Typography fontSize={11} color="text.secondary">
+                                <VerifiedUserOutlinedIcon
+                                    sx={{
+                                        fontSize: 14,
+                                        verticalAlign: "middle",
+                                        mr: 0.5
+                                    }}
+                                />
+                                Buyer Protection
+                            </Typography>
+
+                            <Typography fontSize={11} color="text.secondary">
+                                <AutorenewIcon
+                                    sx={{
+                                        fontSize: 14,
+                                        verticalAlign: "middle",
+                                        mr: 0.5
+                                    }}
+                                />
+                                Easy Returns
+                            </Typography>
+
+                            <Typography fontSize={11} color="text.secondary">
+                                <LockOutlinedIcon
+                                    sx={{
+                                        fontSize: 14,
+                                        verticalAlign: "middle",
+                                        mr: 0.5
+                                    }}
+                                />
+                                Encrypted Storage
+                            </Typography>
+
+                            <Typography fontSize={11} color="text.secondary">
+                                <SupportAgentOutlinedIcon
+                                    sx={{
+                                        fontSize: 14,
+                                        verticalAlign: "middle",
+                                        mr: 0.5
+                                    }}
+                                />
+                                Support
+                            </Typography>
+                        </Box>
+                    </Paper>
+                </Box>
+            </Box>
+        </Container>
+    );
 }
