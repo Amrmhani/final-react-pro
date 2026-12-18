@@ -43,7 +43,7 @@ export default function Cart() {
           fontSize={13}
           fontWeight={700}
           letterSpacing={1.5}
-          sx={{color:"text.links"}}
+          sx={{ color: "text.links" }}
         >
           REVIEW & CHECKOUT
         </Typography>
@@ -60,7 +60,7 @@ export default function Cart() {
             component="span"
             fontSize={16}
             fontWeight={500}
-            sx={{ ml: 1,color:"text.secondary" }}
+            sx={{ ml: 1, color: "text.secondary" }}
           >
             ({data?.items?.length || 0} items)
           </Typography>
@@ -82,8 +82,13 @@ export default function Cart() {
 
           <Box
             sx={{
-              display: { xs: "none", md: "grid" },
-              gridTemplateColumns: "2fr 0.7fr 0.8fr 0.6fr",
+              display: {
+                xs: "none", "@media (min-width:1001px)": {
+                  display: "grid",
+                },
+              },
+              gridTemplateColumns: 
+               "minmax(0, 2.4fr) minmax(100px, 0.7fr) minmax(130px, 0.8fr) minmax(130px, 0.8fr)",
               alignItems: "center",
               bgcolor: "action.hover",
               p: 2,
@@ -93,16 +98,15 @@ export default function Cart() {
             <Typography fontSize={12} fontWeight={700}>
               PRODUCT DETAILS
             </Typography>
-
-            <Typography fontSize={12} fontWeight={700} textAlign="center">
+            <Typography fontSize={12} fontWeight={700} sx={{ transform: "translateX(clamp(0px, 2vw, 40px))"}}>
               UNIT PRICE
             </Typography>
 
-            <Typography fontSize={12} fontWeight={700} textAlign="center">
+            <Typography fontSize={12} fontWeight={700} sx={{ transform: "translateX(clamp(0px, 2vw, 40px))"}}>
               QUANTITY
             </Typography>
 
-            <Typography fontSize={12} fontWeight={700} textAlign="center">
+            <Typography fontSize={12} fontWeight={700} sx={{ transform: "translateX(clamp(0px, 2vw, 40px))"}}>
               TOTAL
             </Typography>
 
