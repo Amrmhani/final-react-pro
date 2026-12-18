@@ -11,6 +11,7 @@ import ResetPassword from "./assets/ResetPassword/ResetPassword";
 import Shop from "./pages/Shop";
 import Wishlist from "./pages/Wishlist";
 import ProtectedRouter from "./components/ProtectedRouter/ProtectedRouter";
+import Checkout from "./pages/Checkout";
 
 const router = createBrowserRouter([
     {
@@ -30,12 +31,13 @@ const router = createBrowserRouter([
                 element: <ProtectedRouter />,
                 children: [
                     {
-                        path: "cart",
-                        element: <Cart />
-                    },
-                    {
-                        path: "wishlist",
-                        element: <Wishlist />
+                        path: 'cart',element: <Cart />
+                    ,
+                    
+                        path: 'wishlist',element: <Wishlist />
+                    ,
+                   
+                        path:'checkout',element:<Checkout />
                     }
                 ]
             }
