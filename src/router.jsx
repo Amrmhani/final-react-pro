@@ -10,7 +10,7 @@ import SendCode from "./assets/SendCode/SendCode";
 import ResetPassword from "./assets/ResetPassword/ResetPassword";
 import Shop from "./pages/Shop";
 import Wishlist from "./pages/Wishlist";
-import ProtectedRouter from "./components/ProtectedRouter";
+import ProtectedRouter from "./components/ProtectedRouter/ProtectedRouter";
 
 const router = createBrowserRouter([
     {
