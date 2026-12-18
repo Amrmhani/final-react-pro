@@ -13,7 +13,7 @@ import ProductCard from "./ProductCard";
 export default function Products({ products = [] }) {
 
   return (
-    <Box sx={{ width: "100%" }}>
+    <Box sx={{ width: "100%",backgroundColor: "background.paper" }}>
       <Container maxWidth={false} sx={{ px: { xs: 4, md: 6, lg: 7 }, my: 10 }}>
         <Box
           sx={{
