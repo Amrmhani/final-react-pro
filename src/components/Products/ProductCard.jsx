@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React from "react";
 import {
     Box,
     Card,
@@ -16,17 +16,14 @@ import {
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 import { Link } from "react-router-dom";
 import useAddToCart from "../../hooks/UseAddToCart";
-
-import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import FavoriteIcon from "@mui/icons-material/Favorite";
+import WishlistButton from "../../components/UI/Button/WishlistButton";
 
 export default function ProductCard({ product }) {
     const { mutate: addToCart, isPending } = useAddToCart();
-    const [isFavorite, setIsFavorite] = useState(false);
 
     return (
         <Container
-            
+
             sx={{ width: "100%", height: "100%" }}>
             <Card
                 sx={{
@@ -53,8 +50,7 @@ export default function ProductCard({ product }) {
                             }}
                         />
                     </CardActionArea>
-                    <IconButton
-                        onClick={() => setIsFavorite((prev) => !prev)}
+                    <Box
                         sx={{
                             position: "absolute",
                             top: 9,
@@ -63,20 +59,17 @@ export default function ProductCard({ product }) {
                             height: 36,
                             borderRadius: 2,
                             bgcolor: "background.accent",
-                            color: isFavorite ? "#E53935" : "#454545",
                             boxShadow: "0 2px 8px rgba(0,0,0,0.12)",
-                            "&:hover": {
-                                bgcolor: "background.accent",
-                                color: "#E53935",
-                            },
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
                         }}
                     >
-                        {isFavorite ? (
-                            <FavoriteIcon fontSize="small" />
-                        ) : (
-                            <FavoriteBorderIcon fontSize="small" />
-                        )}
-                    </IconButton>
+                        <WishlistButton
+                            productId={product.id}
+                            isInWishlist={product.isInWishlist}
+                        />
+                    </Box>
                 </Box>
                 <CardContent>
                     <Typography fontWeight={600}>
