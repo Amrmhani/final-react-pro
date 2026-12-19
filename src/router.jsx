@@ -16,6 +16,7 @@ import ProfileInfo from "./pages/Profile/ProfileInfo";
 import ProfileLayout from "./pages/Profile/ProfileLayout";
 import ProfileOrders from "./pages/Profile/ProfileOrders";
 import Collections from "./pages/Collections";
+import Brands from "./pages/Brands";
 
 const router = createBrowserRouter([
     {
@@ -33,6 +34,9 @@ const router = createBrowserRouter([
             },
             {
                 path:'collections/:categoryId',element:<Collections /> 
+            },
+            {
+                path:'brands',element:<Brands />
             },
              {
                 element: <ProtectedRouter />,
