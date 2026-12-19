@@ -32,7 +32,7 @@ const router = createBrowserRouter([
                 path:'shop',element:<Shop />
             },
             {
-                path:'collections',element:<Collections /> 
+                path:'collections/:categoryId',element:<Collections /> 
             },
              {
                 element: <ProtectedRouter />,
