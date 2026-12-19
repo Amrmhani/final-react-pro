@@ -1,13 +1,13 @@
 
 import { useQuery } from "@tanstack/react-query";
-import axiosInstance from "../api/axiosInstance";
+import authAxiosInstance from '../api/authAxiosInstance';
 import { useLanguageStore } from "../store/languageStore";
 
 export const useCategories = () => {
   const language = useLanguageStore((state) => state.language);
 
   const getCategories = async () => {
-    const response = await axiosInstance.get("Categories", {
+    const response = await authAxiosInstance.get("Categories", {
       params: {
         page: 1,
         limit: 14,
