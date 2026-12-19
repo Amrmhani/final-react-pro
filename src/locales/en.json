@@ -30,15 +30,17 @@
         "title": "The Midnight Sculpted Series",
         "crafted": "Crafted in Italy & Japan",
         "subtitle": "Limited batch releases"
-      },
+      }
+      
+    },
+    
       "categories": {
         "eyebrow": "CURATED TAXONOMY",
         "title": "Shop by Category",
         "description": "Explore our focused collections designed for timeless utility.",
         "viewAll": "View all departments"
-      }
-    },
-    "categories": "Categories",
+      },
+    
     "products": "Products",
     "localStoragiesError": "Failed to load categories",
     "footer": "Footer"
