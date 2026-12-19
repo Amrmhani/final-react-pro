@@ -40,7 +40,7 @@ export default function Categories({ categories = [] }) {
                 mb: 1,
               }}
             >
-              CURATED TAXONOMY
+              {t("home.categories.eyebrow")}
             </Typography>
 
             <Typography
@@ -54,7 +54,8 @@ export default function Categories({ categories = [] }) {
                 mb: 1,
               }}
             >
-              Shop by Category
+              {t("home.categories.title")}
+
             </Typography>
 
             <Typography
@@ -64,7 +65,8 @@ export default function Categories({ categories = [] }) {
                 color: "text.primary",
               }}
             >
-              Explore our focused collections designed for timeless utility.
+              {t("home.categories.description")}
+
             </Typography>
           </Box>
 
@@ -86,7 +88,7 @@ export default function Categories({ categories = [] }) {
                 },
               }}
             >
-              View all departments →
+             {t("home.categories.viewAll")} →
             </Typography>
           </Link>
         </Box>
