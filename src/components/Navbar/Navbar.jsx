@@ -25,6 +25,7 @@ import { useTheme, useMediaQuery } from "@mui/material";
 import { useAuthstore } from "../../store/useAuthStore";
 import { useThemeStore } from "../../store/themeStore";
 import { useLanguageStore } from "../../store/languageStore";
+import { useTranslation } from "react-i18next";
 
 
 
@@ -59,13 +60,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
   },
 }));
 
-const navLinks = [
-  { label: "Home", path: "/" },
-  { label: "Shop", path: "/shop" },
-  { label: "Brands", path: "/brands" },
-  { label: "About", path: "/about" },
-  { label: "Contact", path: "/contact" },
-];
+
 
 export default function Navbar() {
 
@@ -75,7 +70,7 @@ export default function Navbar() {
     theme.breakpoints.up("lg"),
     { noSsr: true }
   );
-
+  const { t } = useTranslation();
   useEffect(() => {
     if (isDesktop && openMenu) {
       setOpenMenu(false);
@@ -96,6 +91,13 @@ export default function Navbar() {
     logout();
     closeMenu();
   };
+  const navLinks = [
+  { label: t("nav.home"), path: "/" },
+  { label:  t("nav.shop"), path: "/shop" },
+  { label: t("nav.collections"), path: "/brands" },
+  { label: t("nav.about"), path: "/about" },
+  { label: t("nav.contact"), path: "/contact" },
+];
 
   return (
     <>
@@ -217,7 +219,7 @@ export default function Navbar() {
               </SearchIconWrapper>
 
               <StyledInputBase
-                placeholder="Search products..."
+                placeholder={t("nav.search")}
                 inputProps={{
                   "aria-label": "search",
                 }}
@@ -260,7 +262,7 @@ export default function Navbar() {
 
             {token && (
               <>
-                <Tooltip title="Wishlist">
+                <Tooltip title={t("nav.wishlist")}>
                   <IconButton
                     component={Link}
                     to="/wishlist"
@@ -272,7 +274,7 @@ export default function Navbar() {
                   </IconButton>
                 </Tooltip>
 
-                <Tooltip title="Account">
+                <Tooltip title={t("nav.account")}>
                   <IconButton
                     component={Link}
                     to="/profile"
@@ -284,7 +286,7 @@ export default function Navbar() {
                   </IconButton>
                 </Tooltip>
 
-                <Tooltip title="Cart">
+                <Tooltip title={t("nav.cart")}>
                   <IconButton
                     component={Link}
                     to="/cart"
@@ -375,7 +377,7 @@ export default function Navbar() {
               </SearchIconWrapper>
 
               <StyledInputBase
-                placeholder="Search products..."
+                placeholder={t("nav.search")}
                 inputProps={{ "aria-label": "search" }}
               />
             </Search>
@@ -413,7 +415,7 @@ export default function Navbar() {
                     onClick={closeMenu}
                   >
                     <FavoriteBorderIcon sx={{ mr: 2 }} />
-                    <ListItemText primary="Wishlist" />
+                    <ListItemText primary={t("nav.wishlist")} />
                   </ListItemButton>
                 </ListItem>
 
@@ -424,7 +426,7 @@ export default function Navbar() {
                     onClick={closeMenu}
                   >
                     <PersonIcon sx={{ mr: 2 }} />
-                    <ListItemText primary="Account" />
+                    <ListItemText primary={t("nav.account")} />
                   </ListItemButton>
                 </ListItem>
 
@@ -435,7 +437,7 @@ export default function Navbar() {
                     onClick={closeMenu}
                   >
                     <ShoppingBagIcon sx={{ mr: 2 }} />
-                    <ListItemText primary="Cart" />
+                    <ListItemText primary={t("nav.cart")}/>
                   </ListItemButton>
                 </ListItem>
               </List>
@@ -447,7 +449,7 @@ export default function Navbar() {
                 onClick={handleLogout}
                 sx={{ mt: 1 }}
               >
-                Logout
+                {t("nav.logout")}
               </Button>
             </>
           ) : (
@@ -459,9 +461,16 @@ export default function Navbar() {
               onClick={closeMenu}
               sx={{ mt: 1 }}
             >
-              Login
+              {t("nav.login")}
             </Button>
           )}
+           <Button
+            fullWidth
+            onClick={toggleLanguage}
+            sx={{ mt: 2 }}
+          >
+            {t("nav.switchLanguage")}
+          </Button>
 
         </Box>
       </Drawer>
