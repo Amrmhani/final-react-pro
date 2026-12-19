@@ -1,13 +1,12 @@
 
 import React, { useState } from "react";
-import { useProducts } from "../hooks/UseProducts";
+import { useProducts } from "../hooks/useProducts";
 
 import {
     Alert,
     Box,
     CircularProgress,
     Container,
-    Grid,
     Typography,
     Chip,
     Select,

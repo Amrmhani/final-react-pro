@@ -1,6 +1,6 @@
 
 import { useQuery } from "@tanstack/react-query";
-import authAxiosInstance from "../api/axiosInstance";
+import authAxiosInstance from "../api/authAxiosInstance";
 import { useLanguageStore } from "../store/languageStore";
 
 export const useProducts = ({
