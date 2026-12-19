@@ -1,7 +1,10 @@
 
 import { Box, Card, CardActionArea, Typography } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 
 export default function Categoryitem({ category }) {
+
+    const navigate = useNavigate();
 
     return (
         <Card
@@ -13,7 +16,9 @@ export default function Categoryitem({ category }) {
                 boxShadow: "none",
             }}
         >
-            <CardActionArea sx={{ height: "100%" }}>
+            <CardActionArea sx={{ height: "100%" }}
+                onClick={() => navigate(`/collections/${category.id}`)}
+            >
                 <Box
                     component="img"
                     src={category.image}
