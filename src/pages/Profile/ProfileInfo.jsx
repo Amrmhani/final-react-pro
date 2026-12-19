@@ -28,6 +28,7 @@ import useProfile from '../../hooks/useProfile';
 import useUpdateProfile from '../../hooks/useUpdateProfile';
 
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 const getInitials = (name = '') =>
     name
@@ -93,6 +94,7 @@ function ProfileSkeleton() {
 }
 
 export default function ProfileInfo() {
+    const {t} = useTranslation();
     const { data, isLoading, isError } = useProfile();
     const { mutate: updateProfile, isPending } = useUpdateProfile();
 
@@ -124,11 +126,11 @@ export default function ProfileInfo() {
 
         updateProfile(formData, {
             onSuccess: () => {
-                toast.success('Profile updated successfully');
+                toast.success(t("profile.profileUpdated"));
                 setIsEditing(false);
             },
             onError: () => {
-                toast.error('Failed to update profile');
+                toast.error(t("profile.profileUpdateFailed"));
             },
         });
     };
@@ -138,7 +140,7 @@ export default function ProfileInfo() {
     if (isError) {
         return (
             <Alert severity="error" sx={{ borderRadius: 2 }}>
-                Failed to load profile information.
+                {t("profile.loadProfileFailed")}
             </Alert>
         );
     }
@@ -187,7 +189,7 @@ export default function ProfileInfo() {
 
                         <Box pb={0.5}>
                             <Typography variant="h5" fontWeight={700} lineHeight={1.2}>
-                                {data?.fullName || 'Your Name'}
+                                {data?.fullName ||  t("profile.yourName")}
                             </Typography>
                             <Typography variant="body2" color="text.secondary">
                                 {data?.email}
@@ -211,7 +213,7 @@ export default function ProfileInfo() {
                                 fontSize: 13,
                             }}
                         >
-                            Edit Profile
+                            {t("profile.editProfile")}
                         </Button>
                     )}
                 </Stack>
@@ -219,7 +221,7 @@ export default function ProfileInfo() {
                 <Divider sx={{ my: 3 }}>
                     <Chip
                         size="small"
-                        label={isEditing ? 'Editing' : 'Personal Information'}
+                        label={isEditing ? t("profile.editing") : t("profile.personalInformation")}
                         color={isEditing ? 'primary' : 'default'}
                         variant={isEditing ? 'filled' : 'outlined'}
                     />
@@ -235,22 +237,22 @@ export default function ProfileInfo() {
                     >
                         <InfoRow
                             icon={<PersonOutlinedIcon fontSize="small" />}
-                            label="Full Name"
+                            label={t("profile.fullName")}
                             value={data?.fullName}
                         />
                         <InfoRow
                             icon={<MailOutlinedIcon fontSize="small" />}
-                            label="Email Address"
+                            label={t("profile.emailAddress")}
                             value={data?.email}
                         />
                         <InfoRow
                             icon={<PhoneOutlinedIcon fontSize="small" />}
-                            label="Phone Number"
+                            label={t("profile.phoneNumber")}
                             value={data?.phoneNumber}
                         />
                         <InfoRow
                             icon={<LocationOnOutlinedIcon fontSize="small" />}
-                            label="City"
+                            label={t("profile.city")}
                             value={data?.city}
                         />
                     </Box>
@@ -267,7 +269,7 @@ export default function ProfileInfo() {
                         }}
                     >
                         <TextField
-                            label="Full Name"
+                            label={t("profile.fullName")}
                             name="fullName"
                             value={formData.fullName}
                             onChange={handleChange}
@@ -286,11 +288,11 @@ export default function ProfileInfo() {
                         />
 
                         <TextField
-                            label="Email Address"
+                            label={t("profile.emailAddress")}
                             value={data?.email || ''}
                             disabled
                             fullWidth
-                            helperText="Email cannot be changed"
+                            helperText={t("profile.emailCannotBeChanged")}
                             slotProps={{
                                 input: {
                                     startAdornment: (
@@ -303,7 +305,7 @@ export default function ProfileInfo() {
                         />
 
                         <TextField
-                            label="Phone Number"
+                            label={t("profile.phoneNumber")}
                             name="phoneNumber"
                             value={formData.phoneNumber}
                             onChange={handleChange}
@@ -321,12 +323,12 @@ export default function ProfileInfo() {
                         />
 
                         <TextField
-                            label="City"
+                            label={t("profile.city")}
                             name="city"
                             value={formData.city}
                             onChange={handleChange}
                             disabled={isPending}
-                            placeholder="Enter your city"
+                            placeholder={t("profile.enterYourCity")}
                             fullWidth
                             slotProps={{
                                 input: {
@@ -353,7 +355,7 @@ export default function ProfileInfo() {
                                 disabled={isPending}
                                 sx={{ borderRadius: 2, textTransform: 'none' }}
                             >
-                                Cancel
+                                {t("profile.cancel")}
                             </Button>
 
                             <Button
@@ -370,7 +372,7 @@ export default function ProfileInfo() {
                                 }
                                 sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 600 }}
                             >
-                                {isPending ? 'Saving...' : 'Save Changes'}
+                                {isPending ? t("profile.saving") : t("profile.saveChanges")}
                             </Button>
                         </Stack>
                     </Box>
