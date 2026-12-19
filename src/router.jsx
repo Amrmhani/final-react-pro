@@ -17,68 +17,72 @@ import ProfileLayout from "./pages/Profile/ProfileLayout";
 import ProfileOrders from "./pages/Profile/ProfileOrders";
 import Collections from "./pages/Collections";
 import Brands from "./pages/Brands";
+import BrandDetails from "./pages/BrandDetails";
 
 const router = createBrowserRouter([
     {
-        path:'/',
-        element:<MainLayout />,
-        children:[
+        path: '/',
+        element: <MainLayout />,
+        children: [
             {
-                index:true,element:<Home />
+                index: true, element: <Home />
             },
             {
-                path:'products/:id',element:<ProductsDetails />
+                path: 'products/:id', element: <ProductsDetails />
             },
             {
-                path:'shop',element:<Shop />
+                path: 'shop', element: <Shop />
             },
             {
-                path:'collections/:categoryId',element:<Collections /> 
+                path: 'collections/:categoryId', element: <Collections />
             },
             {
-                path:'brands',element:<Brands />
+                path: 'brands', element: <Brands />
             },
-             {
+            {
+                path: "brands/:brandId",element: <BrandDetails />
+            },
+            {
                 element: <ProtectedRouter />,
                 children: [
                     {
-                        path: 'cart',element: <Cart />
+                        path: 'cart', element: <Cart />
                     },
                     {
-                        path: 'wishlist',element: <Wishlist />
-                    },
-                   {
-                        path:'checkout',element:<Checkout />
+                        path: 'wishlist', element: <Wishlist />
                     },
                     {
-                        path:'profile', element:<ProfileLayout />,
-                        children:[
-                            {index:true,element:<ProfileInfo />},
-                            {path:"orders",element:<ProfileOrders />},
+                        path: 'checkout', element: <Checkout />
+                    },
+                    {
+                        path: 'profile', element: <ProfileLayout />,
+                        children: [
+                            { index: true, element: <ProfileInfo /> },
+                            { path: "orders", element: <ProfileOrders /> },
                         ]
                     },
                 ]
             }
-            
+
         ]
     },
-{
-    element:<AuthLayout/>,
-    children:[
     {
-    path:'/login',element:<Login />
-    },
-        {
-     path:'/register',element: <Register />
-    },
-    {
-        path:'/send-code',element:<SendCode />
-    },
-    {
-        path:'/reset-password',element:<ResetPassword />
+        element: <AuthLayout />,
+        children: [
+            {
+                path: '/login', element: <Login />
+            },
+            {
+                path: '/register', element: <Register />
+            },
+            {
+                path: '/send-code', element: <SendCode />
+            },
+            {
+                path: '/reset-password', element: <ResetPassword />
+            }
+        ]
     }
-]
-}
 ])
 
 
