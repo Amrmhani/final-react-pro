@@ -15,6 +15,7 @@ import Checkout from "./pages/Checkout";
 import ProfileInfo from "./pages/Profile/ProfileInfo";
 import ProfileLayout from "./pages/Profile/ProfileLayout";
 import ProfileOrders from "./pages/Profile/ProfileOrders";
+import Collections from "./pages/Collections";
 
 const router = createBrowserRouter([
     {
@@ -29,6 +30,9 @@ const router = createBrowserRouter([
             },
             {
                 path:'shop',element:<Shop />
+            },
+            {
+                path:'collections',element:<Collections /> 
             },
              {
                 element: <ProtectedRouter />,
