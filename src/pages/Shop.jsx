@@ -24,14 +24,21 @@ import BoltIcon from "@mui/icons-material/Bolt";
 import ShopProductCard from "../components/Products/ShopProductCard";
 import Filters from "../components/Products/Filters";
 import { useCategories } from "../hooks/UseCategories";
+import useFilters from "../hooks/useFilters";
 export default function Shop() {
     const [sort, setSort] = useState("featured");
     const [viewMode, setViewMode] = useState("grid");
     const [page, setPage] = useState(1);
 
-    const [categoryId, setCategoryId] = useState("");
-    const [priceRange, setPriceRange] = useState([0, 10000]);
-    const [rate, setRate] = useState("");
+    const {
+        categoryId,
+        setCategoryId,
+        priceRange,
+        setPriceRange,
+        rate,
+        setRate,
+        resetFilters,
+    } = useFilters();
 
     const { data: categories = [] } = useCategories();
     const limit = 12;
@@ -172,7 +179,10 @@ export default function Shop() {
                         <FormControl size="small">
                             <Select
                                 value={sort}
-                                onChange={(e) => setSort(e.target.value)}
+                                onChange={(e) => {
+                                    setSort(e.target.value);
+                                    setPage(1);
+                                }}
                                 sx={{
                                     minWidth: 125,
                                     fontSize: 12,
@@ -248,9 +258,7 @@ export default function Shop() {
                                 setPage(1);
                             }}
                             onReset={() => {
-                                setCategoryId("");
-                                setPriceRange([0, 10000]);
-                                setRate("");
+                                resetFilters();
                                 setPage(1);
                             }}
                         />
