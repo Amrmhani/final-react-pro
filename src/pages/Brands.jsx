@@ -8,6 +8,7 @@ import {
 } from "@mui/material";
 
 import useBrands from "../hooks/useBrands";
+import BrandCard from "../components/Brands/BrandCard";
 
 export default function Brands() {
 
@@ -87,41 +88,7 @@ export default function Brands() {
                     }}
                 >
                     {brands?.map((brand) => (
-                        <Box
-                            key={brand.id}
-                            sx={{
-                                border: "1px solid",
-                                borderColor: "divider",
-                                borderRadius: 2,
-                                overflow: "hidden",
-                                p: 2,
-                                textAlign: "center",
-                            }}
-                        >
-                            <Box
-                                component="img"
-                                src={brand.image}
-                                alt={brand.name}
-                                sx={{
-                                    width: "100%",
-                                    height: 150,
-                                    objectFit: "contain",
-                                    mb: 2,
-                                }}
-                            />
-
-                            <Typography fontWeight={700}>
-                                {brand.name}
-                            </Typography>
-
-                            <Typography
-                                fontSize={13}
-                                color="text.secondary"
-                                mt={0.5}
-                            >
-                                {brand.productsCount} Products
-                            </Typography>
-                        </Box>
+                        <BrandCard key={brand.id} brand={brand} />
                     ))}
                 </Box>
             )}
