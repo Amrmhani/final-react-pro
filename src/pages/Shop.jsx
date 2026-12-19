@@ -22,7 +22,7 @@ import BoltIcon from "@mui/icons-material/Bolt";
 
 import ShopProductCard from "../components/Products/ShopProductCard";
 import Filters from "../components/Products/Filters";
-import { useCategories } from "../hooks/UseCategories";
+import { useCategories } from "../hooks/useCategories";
 import useFilters from "../hooks/useFilters";
 export default function Shop() {
     const [sort, setSort] = useState("featured");
