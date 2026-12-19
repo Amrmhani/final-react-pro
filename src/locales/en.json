@@ -34,16 +34,13 @@
         "crafted": "Crafted in Italy & Japan",
         "subtitle": "Limited batch releases"
       }
-      
     },
-    
-      "categories": {
-        "eyebrow": "CURATED TAXONOMY",
-        "title": "Shop by Category",
-        "description": "Explore our focused collections designed for timeless utility.",
-        "viewAll": "View all departments"
-      },
-    
+    "categories": {
+      "eyebrow": "CURATED TAXONOMY",
+      "title": "Shop by Category",
+      "description": "Explore our focused collections designed for timeless utility.",
+      "viewAll": "View all departments"
+    },
     "products": "Products",
     "localStoragiesError": "Failed to load categories",
     "footer": "Footer"
@@ -174,5 +171,24 @@
       "privacyPolicy": "Privacy Policy",
       "securityProtocol": "Security Protocol"
     }
+  },
+  "profile": {
+    "yourName": "Your Name",
+    "notProvided": "Not provided",
+    "editProfile": "Edit Profile",
+    "editing": "Editing",
+    "personalInformation": "Personal Information",
+    "fullName": "Full Name",
+    "emailAddress": "Email Address",
+    "phoneNumber": "Phone Number",
+    "city": "City",
+    "emailCannotBeChanged": "Email cannot be changed",
+    "enterYourCity": "Enter your city",
+    "cancel": "Cancel",
+    "saveChanges": "Save Changes",
+    "saving": "Saving...",
+    "profileUpdated": "Profile updated successfully",
+    "profileUpdateFailed": "Failed to update profile",
+    "loadProfileFailed": "Failed to load profile information."
   }
 }
