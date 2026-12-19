@@ -62,7 +62,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 const navLinks = [
   { label: "Home", path: "/" },
   { label: "Shop", path: "/shop" },
-  { label: "Collections", path: "/collections" },
+  { label: "Brands", path: "/brands" },
   { label: "About", path: "/about" },
   { label: "Contact", path: "/contact" },
 ];
