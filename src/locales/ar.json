@@ -32,10 +32,15 @@
         "subtitle": "إصدارات محدودة الكمية"
       }
     },
-    "categories": "الفئات",
+    "categories": {
+      "eyebrow": "تصفح تصنيفاتنا",
+      "title": "تسوق حسب الفئة",
+      "description": "اكتشف مجموعاتنا المختارة بعناية لتلبية احتياجاتك اليومية.",
+      "viewAll": "عرض جميع الأقسام"
+    },
     "products": "المنتجات",
     "localStoragiesError": "فشل تحميل الفئات",
-    "footer":"التذييل"
+    "footer": "التذييل"
   },
   "products": {
     "addToCart": "أضف إلى السلة",
@@ -133,35 +138,35 @@
     }
   },
   "resetPassword": {
-  "title": "إعادة تعيين كلمة المرور",
-  "description": "أنشئ كلمة مرور جديدة وقوية لحسابك في IndigoStore.",
-  "code": "أدخل رمز التحقق المكوّن من 4 أرقام",
-  "resendCode": "إعادة إرسال الرمز",
-  "sending": "جارٍ الإرسال...",
-  "newPassword": "كلمة المرور الجديدة",
-  "confirmPassword": "تأكيد كلمة المرور الجديدة",
-  "resetting": "جارٍ إعادة التعيين...",
-  "submit": "إعادة تعيين كلمة المرور",
-  "errors": {
-    "resetFailed": "فشل إعادة تعيين كلمة المرور",
-    "resendFailed": "فشل إعادة إرسال رمز التحقق."
-  },
-  "success": {
-    "codeSent": "تم إرسال رمز تحقق جديد إلى بريدك الإلكتروني."
-  },
-  "sidePanel": {
-  "verifiedSecurity": "أمان موثّق",
-  "accountRecovery": "خدمة استعادة الحساب",
-  "curatedReserve": "تشكيلة مختارة بعناية",
-  "catalog": "الكتالوج المختار v4.2",
-  "heading": "كل ما تحتاجه،",
-  "headingHighlight": "في مكان واحد.",
-  "description": "انضم إلى IndigoStore اليوم. تحافظ المصادقة الآمنة على حماية طلباتك ومجموعاتك المختارة وطرق الدفع الخاصة بك باستخدام التشفير من طرف إلى طرف.",
-  "architecturalEssentials": "عناصر معمارية أساسية",
-  "allocation": "تشكيلة الربيع الجديدة جاهزة للإرسال",
-  "copyright": "© 2025 IndigoStore Inc.",
-  "privacyPolicy": "سياسة الخصوصية",
-  "securityProtocol": "بروتوكول الأمان"
-}
-}
+    "title": "إعادة تعيين كلمة المرور",
+    "description": "أنشئ كلمة مرور جديدة وقوية لحسابك في IndigoStore.",
+    "code": "أدخل رمز التحقق المكوّن من 4 أرقام",
+    "resendCode": "إعادة إرسال الرمز",
+    "sending": "جارٍ الإرسال...",
+    "newPassword": "كلمة المرور الجديدة",
+    "confirmPassword": "تأكيد كلمة المرور الجديدة",
+    "resetting": "جارٍ إعادة التعيين...",
+    "submit": "إعادة تعيين كلمة المرور",
+    "errors": {
+      "resetFailed": "فشل إعادة تعيين كلمة المرور",
+      "resendFailed": "فشل إعادة إرسال رمز التحقق."
+    },
+    "success": {
+      "codeSent": "تم إرسال رمز تحقق جديد إلى بريدك الإلكتروني."
+    },
+    "sidePanel": {
+      "verifiedSecurity": "أمان موثّق",
+      "accountRecovery": "خدمة استعادة الحساب",
+      "curatedReserve": "تشكيلة مختارة بعناية",
+      "catalog": "الكتالوج المختار v4.2",
+      "heading": "كل ما تحتاجه،",
+      "headingHighlight": "في مكان واحد.",
+      "description": "انضم إلى IndigoStore اليوم. تحافظ المصادقة الآمنة على حماية طلباتك ومجموعاتك المختارة وطرق الدفع الخاصة بك باستخدام التشفير من طرف إلى طرف.",
+      "architecturalEssentials": "عناصر معمارية أساسية",
+      "allocation": "تشكيلة الربيع الجديدة جاهزة للإرسال",
+      "copyright": "© 2025 IndigoStore Inc.",
+      "privacyPolicy": "سياسة الخصوصية",
+      "securityProtocol": "بروتوكول الأمان"
+    }
+  }
 }
