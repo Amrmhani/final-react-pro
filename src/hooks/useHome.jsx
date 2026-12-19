@@ -1,6 +1,6 @@
 
 import { useQuery } from "@tanstack/react-query";
-import axiosInstance from "../api/axiosInstance";
+import authAxiosInstance from "../api/authAxiosInstance";
 import { useLanguageStore } from "../store/languageStore";
 
 export const useHome = () => {
@@ -9,7 +9,7 @@ export const useHome = () => {
   );
 
   const getHome = async () => {
-    const response = await axiosInstance.get("Home", {
+    const response = await authAxiosInstance.get("Home", {
       params: {
         limit: 10,
         sectionLimit: 8,
