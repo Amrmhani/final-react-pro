@@ -20,7 +20,7 @@ import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 
-import UseProduct from "../hooks/UseProduct";
+import useProduct from "../hooks/useProduct";
 import { useAuthstore } from "../store/useAuthStore";
 import useAddToCart from "../hooks/useAddToCart";
 import AddReview from "../components/Products/AddReview";
@@ -39,7 +39,7 @@ export default function ProductDetails() {
     data,
     isPending,
     isError,
-  } = UseProduct(id);
+  } = useProduct(id);
 
   if (isPending) {
     return (
