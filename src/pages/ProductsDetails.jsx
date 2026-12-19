@@ -22,8 +22,8 @@ import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 
 import useProduct from "../hooks/useProduct";
 import { useAuthstore } from "../store/useAuthStore";
-import useAddToCart from "../hooks/useAddToCart";
 import AddReview from "../components/Products/AddReview";
+import useAddToCart from "../hooks/useAddToCart";
 
 export default function ProductDetails() {
   const token = useAuthstore((state) => state.token);

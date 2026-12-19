@@ -6,7 +6,7 @@ import useClearWishlist from '../hooks/useClearWishlist';
 import WishlistItem from '../components/Wishlist/WishlistItem';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
-import useAddToCart from '../hooks/UseAddToCart';
+import useAddToCart from "../hooks/useAddToCart";
 
 export default function Wishlist() {
     const { data, isLoading, isError } = useWishlist();

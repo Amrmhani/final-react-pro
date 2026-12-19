@@ -14,8 +14,7 @@ import {
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import CustomButton from "../../components/UI/Button/Button";
-import useAddToCart from "../../hooks/UseAddToCart";
-
+import useAddToCart from "../../hooks/useAddToCart";
 export default function WishlistItem({ item, onRemove, isRemoving }) {
     const { mutate: addToCart, isPending } = useAddToCart();
     return (

@@ -15,7 +15,7 @@ import {
 
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 import { Link } from "react-router-dom";
-import useAddToCart from "../../hooks/UseAddToCart";
+import useAddToCart from "../../hooks/useAddToCart";
 import WishlistButton from "../../components/UI/Button/WishlistButton";
 
 export default function ProductCard({ product }) {

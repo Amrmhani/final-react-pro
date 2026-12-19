@@ -18,7 +18,7 @@ import PersonIcon from "@mui/icons-material/Person";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import ShoppingBagIcon from "@mui/icons-material/ShoppingBag";
 
-import SearchIcon from "../../assets/icons/search.png";
+import SearchIcon from "../../assets/Icons/Search.png";
 import Logo from "../../assets/Icons/IndigoStoreLogo.png";
 import { useEffect } from "react";
 import { useTheme, useMediaQuery } from "@mui/material";
