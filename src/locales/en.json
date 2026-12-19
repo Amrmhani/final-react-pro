@@ -7,8 +7,11 @@
     "contact": "Contact",
     "login": "Login",
     "logout": "Logout",
-    "search": "Search...",
-    "switchLanguage": "العربية"
+    "search": "Search products...",
+    "switchLanguage": "العربية",
+    "wishlist": "Wishlist",
+    "account": "Account",
+    "cart": "Cart"
   },
   "home": {
     "hero": {
