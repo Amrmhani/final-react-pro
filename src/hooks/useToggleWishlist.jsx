@@ -14,10 +14,12 @@ export default function useToggleWishlist() {
         mutationFn: toggleWishlist,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['Wishlist'] });
-            
-            queryClient.invalidateQueries({queryKey: ['Products']});
 
-            queryClient.invalidateQueries({queryKey: ['Home']});
+            queryClient.invalidateQueries({ queryKey: ['Products'] });
+
+            queryClient.invalidateQueries({ queryKey: ['home'] });
+            
+            queryClient.invalidateQueries({ queryKey: ["Collection"] });
         }
     })
 }
