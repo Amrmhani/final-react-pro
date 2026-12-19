@@ -1,14 +1,17 @@
 {
   "nav": {
-    "home": "الرئيسية",
+   "home": "الرئيسية",
     "shop": "المتجر",
     "collections": "المجموعات",
     "about": "من نحن",
     "contact": "اتصل بنا",
     "login": "تسجيل الدخول",
     "logout": "تسجيل الخروج",
-    "search": "ابحث...",
-    "switchLanguage": "English"
+    "search": "ابحث عن المنتجات...",
+    "switchLanguage": "English",
+    "wishlist": "المفضلة",
+    "account": "حسابي",
+    "cart": "السلة"
   },
   "home": {
     "hero": {
