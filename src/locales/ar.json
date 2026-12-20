@@ -65,7 +65,49 @@
       "privacyNote": "نحترم خصوصية بريدك الإلكتروني. يمكنك إلغاء الاشتراك في أي وقت بنقرة واحدة."
     },
     "localStoragiesError": "فشل تحميل الفئات",
-    "footer": "التذييل"
+    "footer": {
+      "description": "كل ما تحتاجه، في مكان واحد.",
+      "sections": {
+        "shop": {
+          "title": "تسوق",
+          "links": {
+            "allProducts": "جميع المنتجات",
+            "clothing": "الملابس",
+            "wishlist": "قائمة الأمنيات",
+            "cart": "سلة التسوق"
+          }
+        },
+        "help": {
+          "title": "المساعدة",
+          "links": {
+            "helpCenter": "مركز المساعدة",
+            "orderTracking": "تتبع الطلبات",
+            "shipping": "الشحن والتوصيل",
+            "returns": "الإرجاع واسترداد الأموال",
+            "contact": "تواصل مع الدعم"
+          }
+        },
+        "company": {
+          "title": "الشركة",
+          "links": {
+            "about": "من نحن",
+            "careers": "الوظائف",
+            "sustainability": "الاستدامة",
+            "press": "الصحافة والإعلام"
+          }
+        },
+        "legal": {
+          "title": "الشؤون القانونية",
+          "links": {
+            "terms": "شروط الخدمة",
+            "privacy": "سياسة الخصوصية",
+            "cookies": "تفضيلات ملفات تعريف الارتباط"
+          }
+        }
+      },
+      "copyright": "© 2025 IndigoStore. جميع الحقوق محفوظة.",
+      "acceptedPayment": "طرق الدفع المقبولة:"
+    }
   },
   "products": {
     "addToCart": "أضف إلى السلة",
