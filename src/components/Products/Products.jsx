@@ -8,10 +8,11 @@ import { Link } from "react-router-dom";
 
 
 import ProductCard from "./ProductCard";
+import { useTranslation } from "react-i18next";
 
 
 export default function Products({ products = [] }) {
-
+const { t } = useTranslation();
   return (
     <Box sx={{ width: "100%",backgroundColor: "background.paper" }}>
       <Container maxWidth={false} sx={{ px: { xs: 4, md: 6, lg: 7 }, my: 10 }}>
@@ -38,7 +39,7 @@ export default function Products({ products = [] }) {
                 mb: 1,
               }}
             >
-              CURATOR'S CHOICE
+              {t("home.products.curatorsChoice")}
             </Typography>
 
             <Typography
@@ -52,7 +53,7 @@ export default function Products({ products = [] }) {
                 mb: 1,
               }}
             >
-              Featured This Season
+              {t("home.products.featuredTitle")}
             </Typography>
 
             <Typography
@@ -62,7 +63,7 @@ export default function Products({ products = [] }) {
                 color: "text.primary",
               }}
             >
-              Precision engineered garments and everyday functional art.
+              {t("home.products.featuredDescription")}
             </Typography>
           </Box>
 
@@ -84,7 +85,7 @@ export default function Products({ products = [] }) {
                 },
               }}
             >
-             View all products →
+             {t("home.products.viewAll")} →
             </Typography>
           </Link>
         </Box>
