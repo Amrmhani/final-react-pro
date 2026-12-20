@@ -66,49 +66,48 @@
     },
     "localStoragiesError": "فشل تحميل الفئات"
   },
-    "footer": {
-      "description": "كل ما تحتاجه، في مكان واحد.",
-      "sections": {
-        "shop": {
-          "title": "تسوق",
-          "links": {
-            "allProducts": "جميع المنتجات",
-            "clothing": "الملابس",
-            "wishlist": "قائمة الأمنيات",
-            "cart": "سلة التسوق"
-          }
-        },
-        "help": {
-          "title": "المساعدة",
-          "links": {
-            "helpCenter": "مركز المساعدة",
-            "orderTracking": "تتبع الطلبات",
-            "shipping": "الشحن والتوصيل",
-            "returns": "الإرجاع واسترداد الأموال",
-            "contact": "تواصل مع الدعم"
-          }
-        },
-        "company": {
-          "title": "الشركة",
-          "links": {
-            "about": "من نحن",
-            "careers": "الوظائف",
-            "sustainability": "الاستدامة",
-            "press": "الصحافة والإعلام"
-          }
-        },
-        "legal": {
-          "title": "الشؤون القانونية",
-          "links": {
-            "terms": "شروط الخدمة",
-            "privacy": "سياسة الخصوصية",
-            "cookies": "تفضيلات ملفات تعريف الارتباط"
-          }
+  "footer": {
+    "description": "كل ما تحتاجه، في مكان واحد.",
+    "sections": {
+      "shop": {
+        "title": "تسوق",
+        "links": {
+          "allProducts": "جميع المنتجات",
+          "clothing": "الملابس",
+          "wishlist": "قائمة الأمنيات",
+          "cart": "سلة التسوق"
         }
       },
-      "copyright": "© 2025 IndigoStore. جميع الحقوق محفوظة.",
-      "acceptedPayment": "طرق الدفع المقبولة:"
-    
+      "help": {
+        "title": "المساعدة",
+        "links": {
+          "helpCenter": "مركز المساعدة",
+          "orderTracking": "تتبع الطلبات",
+          "shipping": "الشحن والتوصيل",
+          "returns": "الإرجاع واسترداد الأموال",
+          "contact": "تواصل مع الدعم"
+        }
+      },
+      "company": {
+        "title": "الشركة",
+        "links": {
+          "about": "من نحن",
+          "careers": "الوظائف",
+          "sustainability": "الاستدامة",
+          "press": "الصحافة والإعلام"
+        }
+      },
+      "legal": {
+        "title": "الشؤون القانونية",
+        "links": {
+          "terms": "شروط الخدمة",
+          "privacy": "سياسة الخصوصية",
+          "cookies": "تفضيلات ملفات تعريف الارتباط"
+        }
+      }
+    },
+    "copyright": "© 2025 IndigoStore. جميع الحقوق محفوظة.",
+    "acceptedPayment": "طرق الدفع المقبولة:"
   },
   "products": {
     "addToCart": "أضف إلى السلة",
@@ -235,6 +234,24 @@
       "copyright": "© 2025 IndigoStore Inc.",
       "privacyPolicy": "سياسة الخصوصية",
       "securityProtocol": "بروتوكول الأمان"
+    }
+  },
+  "shop": {
+    "title": "جميع المنتجات",
+    "productsAvailable": "منتج متوفر",
+    "description": "أساسيات مصممة بعناية، وملابس خارجية دقيقة التصميم، ومنتجات مختارة تجمع بين الجودة والأناقة.",
+    "loadingError": "فشل تحميل المنتجات",
+    "showing": "عرض",
+    "of": "من",
+    "products": "منتجات",
+    "readyToDispatch": "جاهز للشحن",
+    "sortBy": "ترتيب حسب:",
+    "sortOptions": {
+      "featured": "المنتجات المميزة",
+      "priceLow": "السعر: من الأقل إلى الأعلى",
+      "priceHigh": "السعر: من الأعلى إلى الأقل",
+      "name": "الاسم",
+      "rate": "الأعلى تقييماً"
     }
   },
   "profile": {
