@@ -254,6 +254,14 @@
       "rate": "الأعلى تقييماً"
     }
   },
+  "filters": {
+    "title": "الفلاتر",
+    "clearAll": "مسح الكل",
+    "category": "التصنيف",
+    "priceRange": "نطاق السعر",
+    "customerRating": "تقييم العملاء",
+    "starsAndUp": "{{count}} نجوم فأكثر"
+  },
   "profile": {
     "yourName": "اسمك",
     "notProvided": "غير متوفر",
