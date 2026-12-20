@@ -24,7 +24,9 @@ import ShopProductCard from "../components/Products/ShopProductCard";
 import Filters from "../components/Products/Filters";
 import { useCategories } from "../hooks/useCategories";
 import useFilters from "../hooks/useFilters";
+import { useTranslation } from "react-i18next";
 export default function Shop() {
+    const { t } = useTranslation();
     const [sort, setSort] = useState("featured");
     const [viewMode, setViewMode] = useState("grid");
     const [page, setPage] = useState(1);
@@ -88,11 +90,11 @@ export default function Shop() {
                                 color: "text.primary",
                             }}
                         >
-                            All Products
+                            {t("shop.title")}
                         </Typography>
 
                         <Chip
-                            label={`${data?.totalCount ?? 0} PRODUCTS AVAILABLE`}
+                            label={`${data?.totalCount ?? 0} ${t("shop.productsAvailable")}`}
                             size="small"
                             sx={{
                                 bgcolor: "secondary.main",
@@ -113,8 +115,7 @@ export default function Shop() {
                             lineHeight: 1.6,
                         }}
                     >
-                        Thoughtfully engineered essentials, precision outerwear,
-                        and refined acoustic hardware designed for quiet distinction.
+                        {t("shop.description")}
                     </Typography>
                 </Box>
 
@@ -134,7 +135,7 @@ export default function Shop() {
                 >
                     <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
                         <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
-                            Showing
+                            {t("shop.showing")}
                         </Typography>
 
                         <Typography sx={{ fontSize: 12, fontWeight: 700 }}>
@@ -143,7 +144,7 @@ export default function Shop() {
                         </Typography>
 
                         <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
-                            of
+                            {t("shop.of")}
                         </Typography>
 
                         <Typography sx={{ fontSize: 12, fontWeight: 700 }}>
@@ -151,7 +152,7 @@ export default function Shop() {
                         </Typography>
 
                         <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
-                            products
+                            {t("shop.products")}
                         </Typography>
 
                         <Box
@@ -165,14 +166,14 @@ export default function Shop() {
                             <BoltIcon sx={{ fontSize: 15, color: "primary.main" }} />
 
                             <Typography sx={{ fontSize: 11, color: "primary.main" }}>
-                                Ready to dispatch
+                               {t("shop.readyToDispatch")}
                             </Typography>
                         </Box>
                     </Box>
 
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                         <Typography sx={{ fontSize: 12, color: "text.secondary" }}>
-                            Sort by:
+                            {t("shop.sortBy")}
                         </Typography>
 
                         <FormControl size="small">
@@ -191,9 +192,9 @@ export default function Shop() {
                                     },
                                 }}
                             >
-                                <MenuItem value="featured">Featured</MenuItem>
-                                <MenuItem value="price-low">Price: Low to High</MenuItem>
-                                <MenuItem value="price-high">Price: High to Low</MenuItem>
+                                <MenuItem value="featured">{t("shop.sortOptions.featured")}</MenuItem>
+                                <MenuItem value="price-low">{t("shop.sortOptions.priceLow")}</MenuItem>
+                                <MenuItem value="price-high">{t("shop.sortOptions.priceHigh")}</MenuItem>
                             </Select>
                         </FormControl>
 
