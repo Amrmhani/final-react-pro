@@ -14,57 +14,58 @@
     "cart": "Cart"
   },
   "home": {
-    "hero": {
-      "badge": "AUTUMN / WINTER 2025 ATELIER",
-      "title": "Curated Essentials, Refined for Everyday Living.",
-      "description": "Discover architectural silhouettes, sustainable wools, and artisanal homeware crafted with meticulous precision.",
-      "shopNow": "Shop Now",
-      "exploreCollection": "Explore Collection",
-      "statistics": {
-        "materialsValue": "100%",
-        "materialsLabel": "Traceable Materials",
-        "dispatchValue": "48h",
-        "dispatchLabel": "Express Dispatch",
-        "ratingValue": "4.9/5",
-        "ratingLabel": "Atelier Rating"
-      },
-      "imageCard": {
-        "release": "ATELIER RELEASE 04",
-        "title": "The Midnight Sculpted Series",
-        "crafted": "Crafted in Italy & Japan",
-        "subtitle": "Limited batch releases"
-      }
+  "hero": {
+    "badge": "AUTUMN / WINTER 2025 ATELIER",
+    "title": "Curated Essentials, Refined for Everyday Living.",
+    "description": "Discover architectural silhouettes, sustainable wools, and artisanal homeware crafted with meticulous precision.",
+    "shopNow": "Shop Now",
+    "exploreCollection": "Explore Collection",
+    "statistics": {
+      "materialsValue": "100%",
+      "materialsLabel": "Traceable Materials",
+      "dispatchValue": "48h",
+      "dispatchLabel": "Express Dispatch",
+      "ratingValue": "4.9/5",
+      "ratingLabel": "Atelier Rating"
     },
-    "categories": {
-      "eyebrow": "CURATED TAXONOMY",
-      "title": "Shop by Category",
-      "description": "Explore our focused collections designed for timeless utility.",
-      "viewAll": "View all departments"
+    "imageCard": {
+      "release": "ATELIER RELEASE 04",
+      "title": "The Midnight Sculpted Series",
+      "crafted": "Crafted in Italy & Japan",
+      "subtitle": "Limited batch releases"
+    }
+  },
+  "categories": {
+    "eyebrow": "CURATED TAXONOMY",
+    "title": "Shop by Category",
+    "description": "Explore our focused collections designed for timeless utility.",
+    "viewAll": "View all departments"
+  },
+  "products": {
+    "curatorsChoice": "CURATOR'S CHOICE",
+    "featuredTitle": "Featured This Season",
+    "featuredDescription": "Precision engineered garments and everyday functional art.",
+    "viewAll": "View all products"
+  },
+  "manifesto": {
+    "eyebrow": "PHILOSOPHY OF REDUCTION",
+    "title": "Form follows longevity, not seasonality.",
+    "description": "Every piece in the IndigoStore catalogue is selected through an uncompromising lens of tactile integrity, fair manufacturing, and silent aesthetic harmony.",
+    "features": {
+      "zeroWaste": "Zero-waste packaging",
+      "craftsmanship": "Lifetime craftsmanship pledge"
     },
-    "products": {
-      "curatorsChoice": "CURATOR'S CHOICE",
-      "featuredTitle": "Featured This Season",
-      "featuredDescription": "Precision engineered garments and everyday functional art.",
-      "viewAll": "View all products"
-    },
-    "manifesto": {
-      "eyebrow": "PHILOSOPHY OF REDUCTION",
-      "title": "Form follows longevity, not seasonality.",
-      "description": "Every piece in the IndigoStore catalogue is selected through an uncompromising lens of tactile integrity, fair manufacturing, and silent aesthetic harmony.",
-      "features": {
-        "zeroWaste": "Zero-waste packaging",
-        "craftsmanship": "Lifetime craftsmanship pledge"
-      },
-      "button": "Read The Manifesto"
-    },
-    "newsletter": {
-      "title": "Stay in the Atelier Circle",
-      "description": "Receive early access to seasonal capsule drops and bespoke editorial previews.",
-      "emailPlaceholder": "Enter your email address",
-      "subscribe": "Subscribe",
-      "privacyNote": "We respect your inbox. Unsubscribe at any time with one click."
-    },
-    "localStoragiesError": "Failed to load categories",
+    "button": "Read The Manifesto"
+  },
+  "newsletter": {
+    "title": "Stay in the Atelier Circle",
+    "description": "Receive early access to seasonal capsule drops and bespoke editorial previews.",
+    "emailPlaceholder": "Enter your email address",
+    "subscribe": "Subscribe",
+    "privacyNote": "We respect your inbox. Unsubscribe at any time with one click."
+  },
+  "localStoragiesError": "Failed to load categories"
+},
     "footer": {
       "description": "Everything you need, in one place.",
       "sections": {
@@ -107,7 +108,7 @@
       },
       "copyright": "© 2025 IndigoStore. All rights reserved.",
       "acceptedPayment": "Accepted Payment:"
-    }
+    
   },
   "products": {
     "addToCart": "Add To Cart",

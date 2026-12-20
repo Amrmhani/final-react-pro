@@ -64,7 +64,8 @@
       "subscribe": "اشترك الآن",
       "privacyNote": "نحترم خصوصية بريدك الإلكتروني. يمكنك إلغاء الاشتراك في أي وقت بنقرة واحدة."
     },
-    "localStoragiesError": "فشل تحميل الفئات",
+    "localStoragiesError": "فشل تحميل الفئات"
+  },
     "footer": {
       "description": "كل ما تحتاجه، في مكان واحد.",
       "sections": {
@@ -107,7 +108,7 @@
       },
       "copyright": "© 2025 IndigoStore. جميع الحقوق محفوظة.",
       "acceptedPayment": "طرق الدفع المقبولة:"
-    }
+    
   },
   "products": {
     "addToCart": "أضف إلى السلة",
