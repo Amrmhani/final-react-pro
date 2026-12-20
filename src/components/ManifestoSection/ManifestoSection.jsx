@@ -4,8 +4,10 @@ import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import SpaOutlinedIcon from '@mui/icons-material/SpaOutlined';
 import NorthEastIcon from "@mui/icons-material/NorthEast";
 import SecondaryButton from "../../components/UI/Button/SecondaryButton";
+import { useTranslation } from "react-i18next";
 
 export default function ManifestoSection() {
+  const { t } = useTranslation();
   return (
     <Box>
       <Container
@@ -59,15 +61,14 @@ export default function ManifestoSection() {
             px: { xs: 2, md: 5, lg: 8 },
           }}>
             <Typography className="font-secondery" sx={{ fontSize: 11, fontWeight: 700, letterSpacing: "1.1px" }}>
-              PHILOSOPHY OF REDUCTION
+              {t("home.manifesto.eyebrow")}
             </Typography>
             <Typography className="font-Primary" sx={{
               fontSize: { xs: 30, sm: 36, md: 40 },
               fontWeight: 700,
               lineHeight: 1.15,
             }}>
-              Form follows longevity, not
-              seasonality.
+              {t("home.manifesto.title")}
             </Typography>
             <Typography className="font-secondery" sx={{
               fontSize: { xs: 14, md: 18 },
@@ -75,18 +76,16 @@ export default function ManifestoSection() {
               color: "#E0DFF5",
               maxWidth: 680,
             }}>
-              Every piece in the IndigoStore catalogue is selected through an
-              uncompromising lens of tactile integrity, fair manufacturing, and
-              silent aesthetic harmony.
+              {t("home.manifesto.description")}
             </Typography>
             <Box sx={{ display: "flex", flexDirection: "row", flexWrap: "wrap", gap: 4 }}>
               <Typography sx={{ display: "flex", flexDirection: "row", gap: 1, whiteSpace: "nowrap", }}>
                 <SpaOutlinedIcon />
-                Zero-waste packaging
+                {t("home.manifesto.features.zeroWaste")}
               </Typography>
               <Typography sx={{ display: "flex", flexDirection: "row", gap: 1, whiteSpace: "nowrap", }}>
                 <WorkspacePremiumIcon />
-                Lifetime craftsmanship pledge
+                {t("home.manifesto.features.craftsmanship")}
               </Typography>
             </Box>
           </Box>
@@ -108,7 +107,7 @@ export default function ManifestoSection() {
               maxWidth: 195,
             }}
           >
-            Read The Manifesto
+            {t("home.manifesto.button")}
           </SecondaryButton>
         </Box>
       </Container>
