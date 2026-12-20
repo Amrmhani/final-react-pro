@@ -254,6 +254,14 @@
       "rate": "Top Rated"
     }
   },
+  "filters": {
+    "title": "Filters",
+    "clearAll": "Clear All",
+    "category": "Category",
+    "priceRange": "Price Range",
+    "customerRating": "Customer Rating",
+    "starsAndUp": "{{count}} Stars & Up"
+  },
   "profile": {
     "yourName": "Your Name",
     "notProvided": "Not provided",
