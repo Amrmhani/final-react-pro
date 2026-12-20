@@ -57,6 +57,13 @@
       },
       "button": "Read The Manifesto"
     },
+    "newsletter": {
+      "title": "Stay in the Atelier Circle",
+      "description": "Receive early access to seasonal capsule drops and bespoke editorial previews.",
+      "emailPlaceholder": "Enter your email address",
+      "subscribe": "Subscribe",
+      "privacyNote": "We respect your inbox. Unsubscribe at any time with one click."
+    },
     "localStoragiesError": "Failed to load categories",
     "footer": "Footer"
   },
