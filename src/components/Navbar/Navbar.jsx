@@ -188,7 +188,7 @@ export default function Navbar() {
                 onClick={handleLogout}
                 sx={{ color: "inherit" }}
               >
-                Logout
+                {t("nav.logout")}
               </Button>
             ) : (
               <Button
@@ -196,7 +196,7 @@ export default function Navbar() {
                 to="/login"
                 sx={{ color: "inherit" }}
               >
-                Login
+                {t("nav.login")}
               </Button>
             )}
           </Box>
