@@ -4,8 +4,10 @@ import React from "react";
 import MarkEmailReadIcon from "@mui/icons-material/MarkEmailRead";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CustomButton from "../../components/UI/Button/Button";
+import { useTranslation } from "react-i18next";
 
 export default function NewsletterSection() {
+    const { t } = useTranslation();
     return (
         <Box sx={{ backgroundColor: "background.paper" }}>
             <Container
@@ -57,7 +59,7 @@ export default function NewsletterSection() {
                             mb: 1,
                         }}
                     >
-                        Stay in the Atelier Circle
+                        {t("home.newsletter.title")}
                     </Typography>
 
                     <Typography
@@ -70,7 +72,7 @@ export default function NewsletterSection() {
                             mb: 3.5,
                         }}
                     >
-                        Receive early access to seasonal capsule drops and bespoke editorial previews.
+                        {t("home.newsletter.description")}
                     </Typography>
 
                     <Box
@@ -90,7 +92,7 @@ export default function NewsletterSection() {
                         }}
                     >
                         <TextField
-                            placeholder="Enter your email address"
+                            placeholder={t("home.newsletter.emailPlaceholder")}
                             type="email"
                             required
                             fullWidth
@@ -130,11 +132,11 @@ export default function NewsletterSection() {
                                 borderRadius: 2,
                                 whiteSpace: "nowrap",
                                 flexShrink: 0,
-                                color:"text.accent",
-                                backgroundColor:"background.surface"
+                                color: "text.accent",
+                                backgroundColor: "background.surface"
                             }}
                         >
-                            Subscribe
+                            {t("home.newsletter.subscribe")}
                         </CustomButton>
                     </Box>
 
@@ -146,7 +148,7 @@ export default function NewsletterSection() {
                             lineHeight: 1.5,
                         }}
                     >
-                        We respect your inbox. Unsubscribe at any time with one click.
+                        {t("home.newsletter.privacyNote")}
                     </Typography>
                 </Box>
             </Container>
