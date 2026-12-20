@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function Filters({
     categories = [],
@@ -22,6 +23,7 @@ export default function Filters({
     setRate,
     onReset,
 }) {
+    const { t } = useTranslation();
     const [localPriceRange, setLocalPriceRange] = useState(priceRange);
 
     useEffect(() => {
@@ -40,18 +42,18 @@ export default function Filters({
         >
             <Box display="flex" justifyContent="space-between" mb={2}>
                 <Typography fontSize={18} fontWeight={700}>
-                    Filters
+                    {t("filters.title")}
                 </Typography>
 
                 <Button size="small" onClick={onReset}>
-                    Clear All
+                    {t("filters.clearAll")}
                 </Button>
             </Box>
 
             <Divider sx={{ mb: 2 }} />
 
             <Typography fontWeight={700} fontSize={14} mb={1}>
-                Category
+                {t("filters.category")}
             </Typography>
 
             <RadioGroup
@@ -77,7 +79,7 @@ export default function Filters({
             <Divider sx={{ my: 2 }} />
 
             <Typography fontWeight={700} fontSize={14} mb={1}>
-                Price Range
+                {t("filters.priceRange")}
             </Typography>
 
             <Slider
@@ -102,7 +104,7 @@ export default function Filters({
             <Divider sx={{ my: 2 }} />
 
             <Typography fontWeight={700} fontSize={14} mb={1}>
-                Customer Rating
+                {t("filters.customerRating")}
             </Typography>
 
             <RadioGroup
@@ -116,7 +118,7 @@ export default function Filters({
                         control={<Radio size="small" />}
                         label={
                             <Typography fontSize={13}>
-                                {rating} Stars & Up
+                                 {t("filters.starsAndUp", { count: rating })}
                             </Typography>
                         }
                     />
