@@ -65,7 +65,49 @@
       "privacyNote": "We respect your inbox. Unsubscribe at any time with one click."
     },
     "localStoragiesError": "Failed to load categories",
-    "footer": "Footer"
+    "footer": {
+      "description": "Everything you need, in one place.",
+      "sections": {
+        "shop": {
+          "title": "Shop",
+          "links": {
+            "allProducts": "All Products",
+            "clothing": "Clothing",
+            "wishlist": "Wishlist",
+            "cart": "Cart"
+          }
+        },
+        "help": {
+          "title": "Help",
+          "links": {
+            "helpCenter": "Help Center",
+            "orderTracking": "Order Tracking",
+            "shipping": "Shipping & Delivery",
+            "returns": "Returns & Refunds",
+            "contact": "Contact Support"
+          }
+        },
+        "company": {
+          "title": "Company",
+          "links": {
+            "about": "About Us",
+            "careers": "Careers",
+            "sustainability": "Sustainability",
+            "press": "Press & Media"
+          }
+        },
+        "legal": {
+          "title": "Legal",
+          "links": {
+            "terms": "Terms of Service",
+            "privacy": "Privacy Policy",
+            "cookies": "Cookie Preferences"
+          }
+        }
+      },
+      "copyright": "© 2025 IndigoStore. All rights reserved.",
+      "acceptedPayment": "Accepted Payment:"
+    }
   },
   "products": {
     "addToCart": "Add To Cart",
