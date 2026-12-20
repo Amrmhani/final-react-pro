@@ -41,7 +41,12 @@
       "description": "Explore our focused collections designed for timeless utility.",
       "viewAll": "View all departments"
     },
-    "products": "Products",
+    "products": {
+      "curatorsChoice": "CURATOR'S CHOICE",
+      "featuredTitle": "Featured This Season",
+      "featuredDescription": "Precision engineered garments and everyday functional art.",
+      "viewAll": "View all products"
+    },
     "localStoragiesError": "Failed to load categories",
     "footer": "Footer"
   },
