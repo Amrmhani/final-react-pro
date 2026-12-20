@@ -47,6 +47,16 @@
       "featuredDescription": "Precision engineered garments and everyday functional art.",
       "viewAll": "View all products"
     },
+    "manifesto": {
+      "eyebrow": "PHILOSOPHY OF REDUCTION",
+      "title": "Form follows longevity, not seasonality.",
+      "description": "Every piece in the IndigoStore catalogue is selected through an uncompromising lens of tactile integrity, fair manufacturing, and silent aesthetic harmony.",
+      "features": {
+        "zeroWaste": "Zero-waste packaging",
+        "craftsmanship": "Lifetime craftsmanship pledge"
+      },
+      "button": "Read The Manifesto"
+    },
     "localStoragiesError": "Failed to load categories",
     "footer": "Footer"
   },
