@@ -446,17 +446,6 @@ export default function Navbar() {
                     <ListItemText primary={t("nav.account")} />
                   </ListItemButton>
                 </ListItem>
-
-                <ListItem disablePadding>
-                  <ListItemButton
-                    component={Link}
-                    to="/cart"
-                    onClick={closeMenu}
-                  >
-                    <ShoppingBagIcon sx={{ mr: 2 }} />
-                    <ListItemText primary={t("nav.cart")} />
-                  </ListItemButton>
-                </ListItem>
               </List>
 
               <Button
@@ -481,13 +470,7 @@ export default function Navbar() {
               {t("nav.login")}
             </Button>
           )}
-          <Button
-            fullWidth
-            onClick={toggleLanguage}
-            sx={{ mt: 2 }}
-          >
-            {t("nav.switchLanguage")}
-          </Button>
+          
 
         </Box>
       </Drawer>
