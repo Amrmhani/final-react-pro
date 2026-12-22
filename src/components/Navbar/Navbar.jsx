@@ -6,6 +6,7 @@ import {
   , IconButton, Tooltip, InputBase, Drawer
   , List, ListItem, ListItemButton,
   ListItemText, Divider,
+  Badge,
 } from "@mui/material";
 
 import { Link } from "react-router-dom";
@@ -26,7 +27,7 @@ import { useAuthstore } from "../../store/useAuthStore";
 import { useThemeStore } from "../../store/themeStore";
 import { useLanguageStore } from "../../store/languageStore";
 import { useTranslation } from "react-i18next";
-
+import useCart from "../../hooks/useCart";
 
 
 
@@ -63,6 +64,12 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 
 
 export default function Navbar() {
+  const { data } = useCart();
+
+  const cartCount = data?.items?.reduce(
+  (total, item) => total + item.count,
+  0
+) || 0;
 
   const [openMenu, setOpenMenu] = useState(false);
   const theme = useTheme();
@@ -92,12 +99,13 @@ export default function Navbar() {
     closeMenu();
   };
   const navLinks = [
-  { label: t("nav.home"), path: "/" },
-  { label:  t("nav.shop"), path: "/shop" },
-  { label: t("nav.brands"), path: "/brands" },
-  { label: t("nav.about"), path: "/about" },
-  { label: t("nav.contact"), path: "/contact" },
-];
+    { label: t("nav.home"), path: "/" },
+    { label: t("nav.shop"), path: "/shop" },
+    { label: t("nav.brands"), path: "/brands" },
+    { label: t("nav.about"), path: "/about" },
+    { label: t("nav.contact"), path: "/contact" },
+  ];
+
 
   return (
     <>
@@ -292,9 +300,16 @@ export default function Navbar() {
                     to="/cart"
                     color="inherit"
                     size="small"
-                    sx={{ display: { xs: "none", sm: "flex" } }}
+                    sx={{ display: "flex" }}
                   >
-                    <ShoppingBagIcon />
+                    <Badge
+                      badgeContent={cartCount}
+                      color="error"
+                      max={99}
+                      overlap="circular"
+                    >
+                      <ShoppingBagIcon />
+                    </Badge>
                   </IconButton>
                 </Tooltip>
               </>
@@ -437,7 +452,7 @@ export default function Navbar() {
                     onClick={closeMenu}
                   >
                     <ShoppingBagIcon sx={{ mr: 2 }} />
-                    <ListItemText primary={t("nav.cart")}/>
+                    <ListItemText primary={t("nav.cart")} />
                   </ListItemButton>
                 </ListItem>
               </List>
@@ -464,7 +479,7 @@ export default function Navbar() {
               {t("nav.login")}
             </Button>
           )}
-           <Button
+          <Button
             fullWidth
             onClick={toggleLanguage}
             sx={{ mt: 2 }}
