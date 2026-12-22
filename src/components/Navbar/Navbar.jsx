@@ -110,8 +110,10 @@ export default function Navbar() {
   return (
     <>
       <AppBar
-        position="static"
+        position="sticky"
         sx={{
+          top:0,
+          zIndex:(theme)=> theme.zIndex.appBar,
           backgroundColor: "background.default",
           color: "text.primary",
           boxShadow: "none",
