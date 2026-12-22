@@ -10,10 +10,15 @@ import {
 import { useParams } from "react-router-dom";
 import useCollection from "../hooks/useCollection";
 import ProductCard from "../components/Products/ProductCard";
+import { useCategories } from "../hooks/useCategories";
 export default function Collections() {
 
     const { categoryId } = useParams();
 
+    const { data: categories } = useCategories();
+    const currentCategory = categories?.find(
+        (category) => String(category.id) === String(categoryId)
+    );
     const {
         data: products,
         isLoading,
@@ -62,7 +67,9 @@ export default function Collections() {
                         color: "text.primary",
                     }}
                 >
-                    Collection
+                    {currentCategory
+                        ? `${currentCategory.name} Collections`
+                        : "Collection"}
                 </Typography>
 
                 <Typography sx={{ color: "text.secondary", mt: 1 }}>
