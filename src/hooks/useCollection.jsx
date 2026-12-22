@@ -1,11 +1,11 @@
 import React from 'react'
-import axiosInstance from '../api/axiosInstance'
+import authAxiosInstance  from '../api/authAxiosInstance'
 import { useQuery } from '@tanstack/react-query';
 
 export default function useCollection(categoryId) {
 
     const getCategoriesById = async () => {
-        const response = await axiosInstance.get(`Products/category/${categoryId}`);
+        const response = await authAxiosInstance .get(`Products/category/${categoryId}`);
         return response.data.response;
     }
     return useQuery({
