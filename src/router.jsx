@@ -18,6 +18,7 @@ import ProfileOrders from "./pages/Profile/ProfileOrders";
 import Collections from "./pages/Collections";
 import Brands from "./pages/Brands";
 import BrandDetails from "./pages/BrandDetails";
+import AllCategories from "./pages/AllCategories";
 
 const router = createBrowserRouter([
     {
@@ -41,6 +42,9 @@ const router = createBrowserRouter([
             },
             {
                 path: "brands/:brandId",element: <BrandDetails />
+            },
+            {
+                path:'allCategories',element:<AllCategories />
             },
             {
                 element: <ProtectedRouter />,
