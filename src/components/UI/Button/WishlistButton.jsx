@@ -2,7 +2,7 @@ import React from 'react'
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import useToggleWishlist from "../../../hooks/useToggleWishlist";
-import { CircularProgress, IconButton } from '@mui/material';
+import { IconButton } from '@mui/material';
 
 export default function WishlistButton({ productId, isInWishlist = false }) {
 
@@ -14,7 +14,6 @@ export default function WishlistButton({ productId, isInWishlist = false }) {
     return (
         <IconButton
             onClick={handleToggle}
-            disabled={isPending}
             aria-label={
                 isInWishlist
                     ? "Remove from wishlist"
@@ -28,13 +27,7 @@ export default function WishlistButton({ productId, isInWishlist = false }) {
                 },
             }}
         >
-            {isPending ? (
-                <CircularProgress size={20} />
-            ) : isInWishlist ? (
-                <FavoriteIcon />
-            ) : (
-                <FavoriteBorderIcon />
-            )}
+            {isInWishlist ? <FavoriteIcon /> : <FavoriteBorderIcon />}
         </IconButton>
     )
 }
