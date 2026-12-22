@@ -25,11 +25,18 @@ import Filters from "../components/Products/Filters";
 import { useCategories } from "../hooks/useCategories";
 import useFilters from "../hooks/useFilters";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router-dom";
+
 export default function Shop() {
     const { t } = useTranslation();
-    const [sort, setSort] = useState("featured");
+
+
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const sort = searchParams.get("sort") || "featured";
+    const page = Number(searchParams.get("page")) || 1;
+
     const [viewMode, setViewMode] = useState("grid");
-    const [page, setPage] = useState(1);
 
     const {
         categoryId,
@@ -42,7 +49,9 @@ export default function Shop() {
     } = useFilters();
 
     const { data: categories = [] } = useCategories();
+
     const limit = 12;
+
     const sortOptions = {
         featured: { sortBy: undefined, ascending: true },
         "price-low": { sortBy: "price", ascending: true },
@@ -50,6 +59,7 @@ export default function Shop() {
         name: { sortBy: "name", ascending: true },
         rate: { sortBy: "rate", ascending: false },
     };
+
     const { data, isLoading, isError } = useProducts({
         page,
         limit,
@@ -59,6 +69,8 @@ export default function Shop() {
         rate: rate || undefined,
         categoryId: categoryId || undefined,
     });
+
+
 
     if (isLoading) {
         return <CircularProgress />;
@@ -166,7 +178,7 @@ export default function Shop() {
                             <BoltIcon sx={{ fontSize: 15, color: "primary.main" }} />
 
                             <Typography sx={{ fontSize: 11, color: "primary.main" }}>
-                               {t("shop.readyToDispatch")}
+                                {t("shop.readyToDispatch")}
                             </Typography>
                         </Box>
                     </Box>
@@ -180,8 +192,12 @@ export default function Shop() {
                             <Select
                                 value={sort}
                                 onChange={(e) => {
-                                    setSort(e.target.value);
-                                    setPage(1);
+                                    const params = new URLSearchParams(searchParams);
+
+                                    params.set("sort", e.target.value);
+                                    params.set("page", "1");
+
+                                    setSearchParams(params);
                                 }}
                                 sx={{
                                     minWidth: 125,
@@ -192,9 +208,17 @@ export default function Shop() {
                                     },
                                 }}
                             >
-                                <MenuItem value="featured">{t("shop.sortOptions.featured")}</MenuItem>
-                                <MenuItem value="price-low">{t("shop.sortOptions.priceLow")}</MenuItem>
-                                <MenuItem value="price-high">{t("shop.sortOptions.priceHigh")}</MenuItem>
+                                <MenuItem value="featured">
+                                    {t("shop.sortOptions.featured")}
+                                </MenuItem>
+
+                                <MenuItem value="price-low">
+                                    {t("shop.sortOptions.priceLow")}
+                                </MenuItem>
+
+                                <MenuItem value="price-high">
+                                    {t("shop.sortOptions.priceHigh")}
+                                </MenuItem>
                             </Select>
                         </FormControl>
 
@@ -203,9 +227,13 @@ export default function Shop() {
                             sx={{
                                 borderRadius: 1,
                                 bgcolor:
-                                    viewMode === "grid" ? "action.selected" : "transparent",
+                                    viewMode === "grid"
+                                        ? "action.selected"
+                                        : "transparent",
                                 color:
-                                    viewMode === "grid" ? "primary.main" : "text.secondary",
+                                    viewMode === "grid"
+                                        ? "primary.main"
+                                        : "text.secondary",
                             }}
                         >
                             <GridViewIcon fontSize="small" />
@@ -216,16 +244,19 @@ export default function Shop() {
                             sx={{
                                 borderRadius: 1,
                                 bgcolor:
-                                    viewMode === "list" ? "action.selected" : "transparent",
+                                    viewMode === "list"
+                                        ? "action.selected"
+                                        : "transparent",
                                 color:
-                                    viewMode === "list" ? "primary.main" : "text.secondary",
+                                    viewMode === "list"
+                                        ? "primary.main"
+                                        : "text.secondary",
                             }}
                         >
                             <ViewListIcon fontSize="small" />
                         </IconButton>
                     </Box>
                 </Box>
-
 
                 <Box
                     sx={{
@@ -243,24 +274,12 @@ export default function Shop() {
                         <Filters
                             categories={categories}
                             categoryId={categoryId}
-                            setCategoryId={(value) => {
-                                setCategoryId(value);
-                                setPage(1);
-                            }}
+                            setCategoryId={setCategoryId}
                             priceRange={priceRange}
-                            setPriceRange={(value) => {
-                                setPriceRange(value);
-                                setPage(1);
-                            }}
+                            setPriceRange={setPriceRange}
                             rate={rate}
-                            setRate={(value) => {
-                                setRate(value);
-                                setPage(1);
-                            }}
-                            onReset={() => {
-                                resetFilters();
-                                setPage(1);
-                            }}
+                            setRate={setRate}
+                            onReset={resetFilters}
                         />
                     </Box>
 
@@ -295,14 +314,23 @@ export default function Shop() {
                     }}
                 >
                     <Pagination
-                        count={Math.ceil((data?.totalCount ?? 0) / limit)}
+                        count={Math.ceil(
+                            (data?.totalCount ?? 0) / limit
+                        )}
                         page={page}
-                        onChange={(event, value) => setPage(value)}
+                        onChange={(event, value) => {
+                            const params = new URLSearchParams(searchParams);
+
+                            params.set("page", String(value));
+
+                            setSearchParams(params);
+                        }}
                         color="primary"
                         shape="rounded"
                         size="large"
                     />
                 </Box>
+
             </Container>
         </Box>
     );
