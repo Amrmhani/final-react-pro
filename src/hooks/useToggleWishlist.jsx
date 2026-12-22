@@ -20,6 +20,8 @@ export default function useToggleWishlist() {
             queryClient.invalidateQueries({ queryKey: ['home'] });
             
             queryClient.invalidateQueries({ queryKey: ["Collection"] });
+
+            queryClient.invalidateQueries({queryKey: ["BrandProducts"]});
         }
     })
 }
