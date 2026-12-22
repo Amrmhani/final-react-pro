@@ -71,7 +71,7 @@ export default function Categories({ categories = [] }) {
           </Box>
 
           <Link
-            to="/categories"
+            to="/allCategories"
             style={{
               textDecoration: "none",
 
