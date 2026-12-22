@@ -1,10 +1,10 @@
 
 import { useQuery } from "@tanstack/react-query";
-import axiosInstance from "../api/axiosInstance";
+import authAxiosInstance from "../api/authAxiosInstance";
 
 export default function useBrandProducts(brandId) {
     const getBrandProducts = async () => {
-        const response = await axiosInstance.get("Products", {
+        const response = await authAxiosInstance.get("Products", {
             params: {
                 brandId,
             },
