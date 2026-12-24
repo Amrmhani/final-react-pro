@@ -386,5 +386,26 @@
     "moveAll": "Move all to cart",
     "clearTooltip": "Clear Wishlist",
     "clearList": "Clear list"
+  },
+  "profileOrders": {
+    "loadingError": "Failed to load orders.",
+    "title": "My Orders",
+    "description": "View and track your previous orders",
+    "empty": "You haven't placed any orders yet.",
+    "orderId": "Order ID",
+    "amountPaid": "Amount Paid",
+    "payment": "Payment",
+    "status": "Status",
+    "orderDate": "Order Date",
+    "unknown": "Unknown",
+    "paymentStatus": {
+      "paid": "Paid",
+      "unpaid": "Unpaid"
+    },
+    "orderStatus": {
+      "pending": "Pending",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    }
   }
 }
