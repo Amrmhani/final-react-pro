@@ -11,9 +11,12 @@ import { useParams } from "react-router-dom";
 import useCollection from "../hooks/useCollection";
 import ProductCard from "../components/Products/ProductCard";
 import { useCategories } from "../hooks/useCategories";
+import { useTranslation } from "react-i18next";
 export default function Collections() {
 
     const { categoryId } = useParams();
+
+    const { t } = useTranslation();
 
     const { data: categories } = useCategories();
     const currentCategory = categories?.find(
@@ -37,7 +40,7 @@ export default function Collections() {
         return (
             <Container sx={{ my: 8 }}>
                 <Alert severity="error">
-                    Something went wrong while loading products.
+                    {t("collections.loadingError")}
                 </Alert>
             </Container>
         );
@@ -56,7 +59,7 @@ export default function Collections() {
                         mb: 1,
                     }}
                 >
-                    OUR COLLECTION
+                    {t("collections.eyebrow")}
                 </Typography>
 
                 <Typography
@@ -68,12 +71,12 @@ export default function Collections() {
                     }}
                 >
                     {currentCategory
-                        ? `${currentCategory.name} Collections`
-                        : "Collection"}
+                        ? t("collections.title", { name: currentCategory.name })
+                        : t("collections.defaultTitle")}
                 </Typography>
 
                 <Typography sx={{ color: "text.secondary", mt: 1 }}>
-                    Explore products from this collection.
+                    {t("collections.description")}
                 </Typography>
             </Box>
 
@@ -83,7 +86,7 @@ export default function Collections() {
                     color="text.secondary"
                     sx={{ py: 8 }}
                 >
-                    No products found in this collection.
+                   {t("collections.empty")}
                 </Typography>
             ) : (
                 <Box
