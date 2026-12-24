@@ -1,9 +1,11 @@
 
 import { Box, Card, CardActionArea, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 export default function BrandCard({ brand }) {
 
+    const { t } = useTranslation();
     const navigate = useNavigate();
 
     return (
@@ -68,7 +70,9 @@ export default function BrandCard({ brand }) {
                         textAlign: "center",
                     }}
                 >
-                    {brand.productsCount} Products
+                    {t("brandsCard.productsCount", {
+                        count: brand.productsCount
+                    })}
                 </Typography>
 
             </CardActionArea>
