@@ -278,5 +278,8 @@
     "profileUpdated": "Profile updated successfully",
     "profileUpdateFailed": "Failed to update profile",
     "loadProfileFailed": "Failed to load profile information."
+  },
+  "brandsCard": {
+    "productsCount": "{{count}} Products"
   }
 }
