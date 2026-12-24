@@ -278,5 +278,8 @@
     "profileUpdated": "تم تحديث الملف الشخصي بنجاح",
     "profileUpdateFailed": "فشل تحديث الملف الشخصي",
     "loadProfileFailed": "فشل تحميل معلومات الملف الشخصي."
+  },
+  "brandsCard": {
+    "productsCount": "{{count}} منتج"
   }
 }
