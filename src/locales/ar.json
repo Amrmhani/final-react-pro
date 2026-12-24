@@ -314,5 +314,53 @@
     "continueShopping": "متابعة التسوق",
     "clearCart": "إفراغ السلة",
     "clearing": "جارٍ إفراغ السلة..."
+  },
+   "checkout": {
+    "loginRequired": "يرجى تسجيل الدخول للمتابعة وإتمام عملية الشراء.",
+    "login": "تسجيل الدخول",
+    "loadingError": "فشل تحميل معلومات إتمام الشراء.",
+    "emptyCart": "سلة التسوق فارغة.",
+    "continueShopping": "متابعة التسوق",
+
+    "deliveringTo": "التوصيل إلى",
+    "savedAddress": "عنوان الشحن المحفوظ لديك",
+
+    "paymentMethod": "طريقة الدفع",
+    "securePayment": "دفع آمن",
+    "paymentDescription": "اختر طريقة الدفع المفضلة لديك.",
+
+    "visa": "الدفع باستخدام Visa",
+    "visaDescription": "ادفع بأمان باستخدام البطاقة.",
+    "cash": "الدفع عند الاستلام",
+    "cashDescription": "ادفع عند استلام طلبك.",
+
+    "billingAddress": "عنوان الفوترة",
+    "sameAsShipping": "نفس عنوان الشحن",
+    "shippingAddressUsed": "سيتم استخدام عنوان الشحن الخاص بك للفوترة.",
+    "differentBillingAddress": "تم اختيار عنوان فوترة مختلف.",
+
+    "processing": "جارٍ معالجة الطلب...",
+    "placeOrder": "تأكيد الطلب",
+    "orderPlaced": "تم تأكيد الطلب بنجاح!",
+    "orderFailed": "فشل في تأكيد الطلب",
+    "termsAgreement": "بالضغط على \"تأكيد الطلب\"، فإنك توافق على",
+    "termsOfService": "شروط الخدمة",
+    "privacyPolicy": "سياسة الخصوصية",
+
+    "orderSummary": "ملخص الطلب",
+    "editCart": "تعديل السلة",
+    "quantity": "الكمية",
+    "subtotal": "المجموع الفرعي",
+    "shipping": "الشحن",
+    "shippingCalculated": "يتم تحديده من قبل المتجر",
+    "total": "الإجمالي",
+    "currency": "دولار أمريكي",
+
+    "visaProtected": "دفع Visa آمن ومحمي",
+    "paymentProtected": "معلومات الدفع الخاصة بك محمية.",
+    "buyerProtection": "حماية المشتري",
+    "easyReturns": "إرجاع سهل",
+    "encryptedStorage": "تخزين مشفر",
+    "support": "الدعم"
   }
 }
