@@ -379,7 +379,7 @@
     "customerReviews": "Customer Reviews",
     "reviewDescription": "Share your experience with this product."
   },
-   "wishlist": {
+  "wishlist": {
     "title": "My Wishlist",
     "description": "Curated wardrobe essentials and tactile objects saved for your personal archives.",
     "moveAllTooltip": "Move all products to cart",
@@ -408,8 +408,16 @@
       "cancelled": "Cancelled"
     }
   },
-   "profileLayout": {
+  "profileLayout": {
     "myProfile": "My Profile",
     "myOrders": "My Orders"
+  },
+  "cartSummary": {
+    "orderSummary": "Order Summary",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "shippingCalculated": "Calculated by store",
+    "total": "Total",
+    "proceedToCheckout": "Proceed to Checkout"
   }
 }
