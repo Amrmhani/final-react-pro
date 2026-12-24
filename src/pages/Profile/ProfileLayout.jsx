@@ -1,8 +1,11 @@
 import { Box, List, ListItemButton, ListItemText, Paper } from '@mui/material'
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, Outlet } from 'react-router-dom'
 
 export default function ProfileLayout() {
+
+  const { t } = useTranslation();
   return (
     <Box sx={{display:"grid",
         gridTemplateColumns:{xs:'1fr' , md:'250px 1fr'},
@@ -12,11 +15,11 @@ export default function ProfileLayout() {
       <Paper>
         <List>
             <ListItemButton component={Link} to='/profile'>
-                <ListItemText primary="my profile" />
+                <ListItemText primary={t("profileLayout.myProfile")} />
             </ListItemButton>
 
             <ListItemButton component={Link} to='/profile/orders'>
-                <ListItemText primary="my orders"/>
+                <ListItemText primary={t("profileLayout.myOrders")} />
             </ListItemButton>
         </List>
       </Paper>
