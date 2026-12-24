@@ -289,7 +289,7 @@
     "loadingError": "Failed to load brands.",
     "empty": "No brands available."
   },
-   "brandDetails": {
+  "brandDetails": {
     "loadingError": "Failed to load brand details.",
     "notFound": "Brand not found.",
     "eyebrow": "BRAND COLLECTION",
@@ -300,7 +300,7 @@
     "productsDescription": "Discover all available products from {{brand}}.",
     "empty": "No products available for this brand."
   },
-   "cart": {
+  "cart": {
     "loginMessage": "Please login to view your cart",
     "login": "Login",
     "loadingError": "Failed to load cart items",
@@ -314,5 +314,46 @@
     "continueShopping": "Continue Shopping",
     "clearCart": "Clear Cart",
     "clearing": "Clearing..."
+  },
+  "checkout": {
+    "loginRequired": "Please login to continue with checkout.",
+    "login": "Login",
+    "loadingError": "Failed to load checkout information.",
+    "emptyCart": "Your cart is empty.",
+    "continueShopping": "Continue Shopping",
+    "deliveringTo": "DELIVERING TO",
+    "savedAddress": "Your saved shipping address",
+    "paymentMethod": "Payment Method",
+    "securePayment": "SECURE PAYMENT",
+    "paymentDescription": "Choose your preferred payment method.",
+    "visa": "Pay with Visa",
+    "visaDescription": "Pay securely by card.",
+    "cash": "Cash on delivery",
+    "cashDescription": "Pay when you receive your order.",
+    "billingAddress": "Billing Address",
+    "sameAsShipping": "Same as shipping address",
+    "shippingAddressUsed": "Your shipping address will be used for billing.",
+    "differentBillingAddress": "A different billing address is selected.",
+    "processing": "Processing...",
+    "placeOrder": "Place Order",
+    "orderPlaced": "Order placed successfully!",
+    "orderFailed": "Failed to place order",
+    "termsAgreement": "By clicking \"Place Order\", you agree to our",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "orderSummary": "Order Summary",
+    "editCart": "Edit Cart",
+    "quantity": "Quantity",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "shippingCalculated": "Calculated by store",
+    "total": "Total",
+    "currency": "USD",
+    "visaProtected": "Visa Secure & Protected",
+    "paymentProtected": "Your payment information is protected.",
+    "buyerProtection": "Buyer Protection",
+    "easyReturns": "Easy Returns",
+    "encryptedStorage": "Encrypted Storage",
+    "support": "Support"
   }
 }
