@@ -9,9 +9,11 @@ import {
 
 import useBrands from "../hooks/useBrands";
 import BrandCard from "../components/Brands/BrandCard";
+import { useTranslation } from "react-i18next";
 
 export default function Brands() {
-
+    
+    const { t } = useTranslation();
     const { data: brands, isPending, isError } = useBrands();
 
     if (isPending) {
@@ -26,7 +28,7 @@ export default function Brands() {
         return (
             <Container sx={{ my: 8 }}>
                 <Alert severity="error">
-                    Failed to load brands.
+                    {t("brands.loadingError")}
                 </Alert>
             </Container>
         );
@@ -47,7 +49,7 @@ export default function Brands() {
                         mb: 1,
                     }}
                 >
-                    DISCOVER OUR BRANDS
+                    {t("brands.eyebrow")}
                 </Typography>
 
                 <Typography
@@ -59,11 +61,11 @@ export default function Brands() {
                         mb: 1,
                     }}
                 >
-                    Explore Our Brands
+                    {t("brands.title")}
                 </Typography>
 
                 <Typography color="text.secondary" fontSize={14}>
-                    Discover products from your favorite brands.
+                   {t("brands.description")}
                 </Typography>
             </Box>
 
@@ -73,7 +75,7 @@ export default function Brands() {
                     color="text.secondary"
                     sx={{ py: 8 }}
                 >
-                    No brands available.
+                    {t("brands.empty")}
                 </Typography>
             ) : (
                 <Box
