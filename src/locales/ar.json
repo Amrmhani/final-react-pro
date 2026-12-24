@@ -299,5 +299,20 @@
     "productsTitle": "منتجات {{brand}}",
     "productsDescription": "اكتشف جميع المنتجات المتاحة من {{brand}}.",
     "empty": "لا توجد منتجات متاحة لهذه العلامة التجارية."
+  },
+   "cart": {
+    "loginMessage": "يرجى تسجيل الدخول لعرض سلة التسوق",
+    "login": "تسجيل الدخول",
+    "loadingError": "فشل تحميل منتجات السلة",
+    "eyebrow": "مراجعة الطلب وإتمام الشراء",
+    "title": "سلة التسوق الخاصة بك",
+    "itemsCount": "{{count}} منتجات",
+    "productDetails": "تفاصيل المنتج",
+    "unitPrice": "سعر القطعة",
+    "quantity": "الكمية",
+    "total": "الإجمالي",
+    "continueShopping": "متابعة التسوق",
+    "clearCart": "إفراغ السلة",
+    "clearing": "جارٍ إفراغ السلة..."
   }
 }
