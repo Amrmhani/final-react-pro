@@ -363,5 +363,20 @@
     "defaultTitle": "Collection",
     "description": "Explore products from this collection.",
     "empty": "No products found in this collection."
+  },
+  "productDetails": {
+    "loadingError": "Failed to load product details.",
+    "eyebrow": "PRODUCT DETAILS",
+    "price": "Price",
+    "inStock": "In Stock ({{count}})",
+    "outOfStock": "Out of Stock",
+    "description": "Description",
+    "noDescription": "No description available.",
+    "addingToCart": "Adding to Cart...",
+    "addToCart": "Add To Cart",
+    "quality": "Quality Product",
+    "delivery": "Delivery Information",
+    "customerReviews": "Customer Reviews",
+    "reviewDescription": "Share your experience with this product."
   }
 }
