@@ -16,10 +16,12 @@ import {
 } from '@mui/material';
 
 import useProfile from '../../hooks/useProfile';
+import { useTranslation } from 'react-i18next';
 
 export default function ProfileOrders() {
     const { data, isLoading, isError } = useProfile();
 
+    const { t } = useTranslation();
     if (isLoading) {
         return (
             <Box display="flex" justifyContent="center" py={5}>
@@ -29,7 +31,9 @@ export default function ProfileOrders() {
     }
 
     if (isError) {
-        return <Alert severity="error">Failed to load orders.</Alert>;
+        return <Alert severity="error">
+            {t("profileOrders.loadingError")}
+        </Alert>;
     }
 
     const orders = data?.orders || [];
@@ -66,18 +70,18 @@ export default function ProfileOrders() {
         <Box>
             <Box mb={3}>
                 <Typography variant="h5" fontWeight={700}>
-                    My Orders
+                    {t("profileOrders.title")}
                 </Typography>
 
                 <Typography color="text.secondary" variant="body2">
-                    View and track your previous orders
+                    {t("profileOrders.description")}
                 </Typography>
             </Box>
 
             {orders.length === 0 ? (
                 <Paper sx={{ p: 4, textAlign: 'center' }}>
                     <Typography color="text.secondary">
-                        You haven't placed any orders yet.
+                        {t("profileOrders.empty")}
                     </Typography>
                 </Paper>
             ) : (
@@ -85,11 +89,11 @@ export default function ProfileOrders() {
                     <Table>
                         <TableHead>
                             <TableRow>
-                                <TableCell>Order ID</TableCell>
-                                <TableCell>Amount Paid</TableCell>
-                                <TableCell>Payment</TableCell>
-                                <TableCell>Status</TableCell>
-                                <TableCell>Order Date</TableCell>
+                                <TableCell>{t("profileOrders.orderId")}</TableCell>
+                                <TableCell>{t("profileOrders.amountPaid")}</TableCell>
+                                <TableCell>{t("profileOrders.payment")}</TableCell>
+                                <TableCell>{t("profileOrders.status")}</TableCell>
+                                <TableCell>{t("profileOrders.orderDate")}</TableCell>
                             </TableRow>
                         </TableHead>
 
@@ -106,7 +110,13 @@ export default function ProfileOrders() {
 
                                     <TableCell>
                                         <Chip
-                                            label={order.paymentStatus || 'Unknown'}
+                                            label={
+                                                order.paymentStatus
+                                                    ? t(`profileOrders.paymentStatus.${order.paymentStatus.toLowerCase()}`, {
+                                                        defaultValue: order.paymentStatus
+                                                    })
+                                                    : t("profileOrders.unknown")
+                                            }
                                             color={getPaymentColor(order.paymentStatus)}
                                             size="small"
                                         />
@@ -114,7 +124,13 @@ export default function ProfileOrders() {
 
                                     <TableCell>
                                         <Chip
-                                            label={order.status || 'Unknown'}
+                                            label={
+                                                order.status
+                                                    ? t(`profileOrders.orderStatus.${order.status.toLowerCase()}`, {
+                                                        defaultValue: order.status
+                                                    })
+                                                    : t("profileOrders.unknown")
+                                            }
                                             color={getStatusColor(order.status)}
                                             size="small"
                                         />
