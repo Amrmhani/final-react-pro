@@ -414,5 +414,9 @@
       "completed": "مكتمل",
       "cancelled": "ملغي"
     }
+  },
+  "profileLayout": {
+    "myProfile": "ملفي الشخصي",
+    "myOrders": "طلباتي"
   }
 }
