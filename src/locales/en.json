@@ -299,5 +299,20 @@
     "productsTitle": "{{brand}} Products",
     "productsDescription": "Discover all available products from {{brand}}.",
     "empty": "No products available for this brand."
+  },
+   "cart": {
+    "loginMessage": "Please login to view your cart",
+    "login": "Login",
+    "loadingError": "Failed to load cart items",
+    "eyebrow": "REVIEW & CHECKOUT",
+    "title": "Your Shopping Bag",
+    "itemsCount": "{{count}} items",
+    "productDetails": "PRODUCT DETAILS",
+    "unitPrice": "UNIT PRICE",
+    "quantity": "QUANTITY",
+    "total": "TOTAL",
+    "continueShopping": "Continue Shopping",
+    "clearCart": "Clear Cart",
+    "clearing": "Clearing..."
   }
 }
