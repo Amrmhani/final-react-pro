@@ -24,12 +24,14 @@ import useProduct from "../hooks/useProduct";
 import { useAuthstore } from "../store/useAuthStore";
 import AddReview from "../components/Products/AddReview";
 import useAddToCart from "../hooks/useAddToCart";
+import { useTranslation } from "react-i18next";
 
 export default function ProductDetails() {
   const token = useAuthstore((state) => state.token);
   const navigate = useNavigate();
   const { id } = useParams();
 
+  const { t } = useTranslation();
   const {
     mutate: addToCart,
     isPending: addToCartPending,
@@ -60,7 +62,7 @@ export default function ProductDetails() {
     return (
       <Container sx={{ py: 8 }}>
         <Alert severity="error">
-          Failed to load product details.
+          {t("productDetails.loadingError")}
         </Alert>
       </Container>
     );
@@ -137,7 +139,7 @@ export default function ProductDetails() {
 
             <Box>
               <Chip
-                label="PRODUCT DETAILS"
+                label={t("productDetails.eyebrow")}
                 size="small"
                 sx={{
                   bgcolor: "action.selected",
@@ -194,7 +196,7 @@ export default function ProductDetails() {
                 color="text.secondary"
                 mb={0.5}
               >
-                Price
+                {t("productDetails.price")}
               </Typography>
 
               <Typography
@@ -213,8 +215,8 @@ export default function ProductDetails() {
                 icon={<Inventory2OutlinedIcon />}
                 label={
                   inStock
-                    ? `In Stock (${data.quantity})`
-                    : "Out of Stock"
+                    ? t("productDetails.inStock", { count: data.quantity })
+                    : t("productDetails.outOfStock")
                 }
                 color={inStock ? "success" : "error"}
                 variant="outlined"
@@ -231,7 +233,7 @@ export default function ProductDetails() {
                 mb={1}
                 color="text.primary"
               >
-                Description
+                {t("productDetails.description")}
               </Typography>
 
               <Typography
@@ -242,7 +244,7 @@ export default function ProductDetails() {
                   whiteSpace: "pre-line",
                 }}
               >
-                {data.description || "No description available."}
+                {data.description || t("productDetails.noDescription")}
               </Typography>
             </Box>
 
@@ -268,10 +270,10 @@ export default function ProductDetails() {
               }}
             >
               {addToCartPending
-                ? "Adding to Cart..."
+                ? t("productDetails.addingToCart")
                 : inStock
-                  ? "Add To Cart"
-                  : "Out Of Stock"}
+                  ? t("productDetails.addToCart")
+                  : t("productDetails.outOfStock")}
             </Button>
 
             <Stack
@@ -296,7 +298,7 @@ export default function ProductDetails() {
                   variant="caption"
                   color="text.secondary"
                 >
-                  Quality Product
+                  {t("productDetails.quality")}
                 </Typography>
               </Stack>
 
@@ -312,7 +314,7 @@ export default function ProductDetails() {
                   variant="caption"
                   color="text.secondary"
                 >
-                  Delivery Information
+                  {t("productDetails.delivery")}
                 </Typography>
               </Stack>
             </Stack>
@@ -330,7 +332,7 @@ export default function ProductDetails() {
             mb: 1,
           }}
         >
-          Customer Reviews
+          {t("productDetails.customerReviews")}
         </Typography>
 
         <Typography
@@ -338,7 +340,7 @@ export default function ProductDetails() {
           variant="body2"
           sx={{ mb: 3 }}
         >
-          Share your experience with this product.
+          {t("productDetails.reviewDescription")}
         </Typography>
 
         <AddReview productId={data.id} />
