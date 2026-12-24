@@ -102,8 +102,6 @@ export default function Navbar() {
     { label: t("nav.home"), path: "/" },
     { label: t("nav.shop"), path: "/shop" },
     { label: t("nav.brands"), path: "/brands" },
-    { label: t("nav.about"), path: "/about" },
-    { label: t("nav.contact"), path: "/contact" },
   ];
 
 
