@@ -12,9 +12,11 @@ import { useParams } from "react-router-dom";
 import useBrands from "../hooks/useBrands";
 import useBrandProducts from "../hooks/useBrandProducts";
 import ProductCard from "../components/Products/ProductCard";
+import { useTranslation } from "react-i18next";
 
 export default function BrandDetails() {
 
+    const { t } = useTranslation();
     const { brandId } = useParams();
 
     const {
@@ -45,7 +47,7 @@ export default function BrandDetails() {
         return (
             <Container sx={{ my: 8 }}>
                 <Alert severity="error">
-                    Failed to load brand details.
+                    {t("brandDetails.loadingError")}
                 </Alert>
             </Container>
         );
@@ -55,7 +57,7 @@ export default function BrandDetails() {
         return (
             <Container sx={{ my: 8 }}>
                 <Alert severity="warning">
-                    Brand not found.
+                    {t("brandDetails.notFound")}
                 </Alert>
             </Container>
         );
@@ -117,7 +119,7 @@ export default function BrandDetails() {
                             mb: 1,
                         }}
                     >
-                        BRAND COLLECTION
+                        {t("brandDetails.eyebrow")}
                     </Typography>
 
                     <Typography
@@ -133,7 +135,7 @@ export default function BrandDetails() {
                     </Typography>
 
                     <Typography color="text.secondary" fontSize={14}>
-                        Explore our products from {brand.name}.
+                        {t("brandDetails.description", { brand: brand.name })}
                     </Typography>
 
                     <Typography
@@ -144,7 +146,9 @@ export default function BrandDetails() {
                             fontSize: 14,
                         }}
                     >
-                        {brand.productsCount} Products
+                        {t("brandDetails.productsCount", {
+                            count: brand.productsCount
+                        })}
                     </Typography>
                 </Box>
             </Box>
@@ -160,7 +164,7 @@ export default function BrandDetails() {
                         mb: 1,
                     }}
                 >
-                    DISCOVER
+                    {t("brandDetails.discover")}
                 </Typography>
 
                 <Typography
@@ -171,7 +175,7 @@ export default function BrandDetails() {
                         color: "text.primary",
                     }}
                 >
-                    {brand.name} Products
+                    {t("brandDetails.productsTitle", { brand: brand.name })}
                 </Typography>
 
                 <Typography
@@ -179,7 +183,9 @@ export default function BrandDetails() {
                     fontSize={14}
                     sx={{ mt: 1 }}
                 >
-                    Discover all available products from {brand.name}.
+                    {t("brandDetails.productsDescription", {
+                        brand: brand.name
+                    })}
                 </Typography>
             </Box>
 
@@ -191,7 +197,7 @@ export default function BrandDetails() {
                     color="text.secondary"
                     sx={{ py: 8 }}
                 >
-                    No products available for this brand.
+                   {t("brandDetails.empty")}
                 </Typography>
             ) : (
                 <Box
