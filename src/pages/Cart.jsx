@@ -8,11 +8,13 @@ import CartSummary from '../components/Cart/CartSummary';
 import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
 import useCleareItems from '../hooks/useCleareItems';
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { useTranslation } from 'react-i18next';
 export default function Cart() {
   const token = useAuthstore((state) => state.token);
   const { data, isPending, isError } = useCart();
   const { mutate: cleareCartItem, isPending: isClearPending } = useCleareItems();
 
+  const { t } = useTranslation();
   const handeleCleare = () => {
     cleareCartItem();
   };
@@ -20,9 +22,9 @@ export default function Cart() {
     return (
       <Box>
         <Typography>
-          Please login to view your cart
+          {t("cart.loginMessage")}
         </Typography>
-        <Button component={Link} to="/login">login</Button>
+        <Button component={Link} to="/login">{t("cart.login")}</Button>
       </Box>
     )
   }
@@ -32,7 +34,7 @@ export default function Cart() {
   }
 
   if (isError) {
-    return <Alert severity="error">Faild to load cart items</Alert>
+    return <Alert severity="error">{t("cart.loadingError")}</Alert>
   }
 
   return (
@@ -45,7 +47,7 @@ export default function Cart() {
           letterSpacing={1.5}
           sx={{ color: "text.links" }}
         >
-          REVIEW & CHECKOUT
+          {t("cart.eyebrow")}
         </Typography>
 
         <Typography
@@ -55,14 +57,16 @@ export default function Cart() {
             color: "text.tertiary",
           }}
         >
-          Your Shopping Bag
+          {t("cart.title")}
           <Typography
             component="span"
             fontSize={16}
             fontWeight={500}
             sx={{ ml: 1, color: "text.secondary" }}
           >
-            ({data?.items?.length || 0} items)
+            {t("cart.itemsCount", {
+              count: data?.items?.length || 0
+            })}
           </Typography>
         </Typography>
       </Box>
@@ -87,8 +91,8 @@ export default function Cart() {
                   display: "grid",
                 },
               },
-              gridTemplateColumns: 
-               "minmax(0, 2.4fr) minmax(100px, 0.7fr) minmax(130px, 0.8fr) minmax(130px, 0.8fr)",
+              gridTemplateColumns:
+                "minmax(0, 2.4fr) minmax(100px, 0.7fr) minmax(130px, 0.8fr) minmax(130px, 0.8fr)",
               alignItems: "center",
               bgcolor: "action.hover",
               p: 2,
@@ -96,18 +100,18 @@ export default function Cart() {
             }}
           >
             <Typography fontSize={12} fontWeight={700}>
-              PRODUCT DETAILS
+              {t("cart.productDetails")}
             </Typography>
-            <Typography fontSize={12} fontWeight={700} sx={{ transform: "translateX(clamp(0px, 2vw, 40px))"}}>
-              UNIT PRICE
-            </Typography>
-
-            <Typography fontSize={12} fontWeight={700} sx={{ transform: "translateX(clamp(0px, 2vw, 40px))"}}>
-              QUANTITY
+            <Typography fontSize={12} fontWeight={700} sx={{ transform: "translateX(clamp(0px, 2vw, 40px))" }}>
+              {t("cart.unitPrice")}
             </Typography>
 
-            <Typography fontSize={12} fontWeight={700} sx={{ transform: "translateX(clamp(0px, 2vw, 40px))"}}>
-              TOTAL
+            <Typography fontSize={12} fontWeight={700} sx={{ transform: "translateX(clamp(0px, 2vw, 40px))" }}>
+              {t("cart.quantity")}
+            </Typography>
+
+            <Typography fontSize={12} fontWeight={700} sx={{ transform: "translateX(clamp(0px, 2vw, 40px))" }}>
+              {t("cart.total")}
             </Typography>
 
           </Box>
@@ -140,7 +144,7 @@ export default function Cart() {
               }}
             >
               <ArrowBackIcon fontSize="small" />
-              Continue Shopping
+              {t("cart.continueShopping")}
             </Box>
 
             <Button
@@ -149,7 +153,9 @@ export default function Cart() {
               color="error"
               startIcon={<DeleteSweepIcon />}
             >
-              {isClearPending ? "Clearing..." : "Clear Cart"}
+              {isClearPending
+                ? t("cart.clearing")
+                : t("cart.clearCart")}
             </Button>
           </Box>
         </Box>
