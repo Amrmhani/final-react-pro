@@ -418,5 +418,13 @@
   "profileLayout": {
     "myProfile": "ملفي الشخصي",
     "myOrders": "طلباتي"
+  },
+   "cartSummary": {
+    "orderSummary": "ملخص الطلب",
+    "subtotal": "المجموع الفرعي",
+    "shipping": "الشحن",
+    "shippingCalculated": "يتم تحديد التكلفة من قبل المتجر",
+    "total": "الإجمالي",
+    "proceedToCheckout": "المتابعة إلى إتمام الشراء"
   }
 }
