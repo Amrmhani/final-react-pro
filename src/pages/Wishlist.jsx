@@ -7,6 +7,7 @@ import WishlistItem from '../components/Wishlist/WishlistItem';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import useAddToCart from "../hooks/useAddToCart";
+import { useTranslation } from 'react-i18next';
 
 export default function Wishlist() {
     const { data, isLoading, isError } = useWishlist();
@@ -16,7 +17,8 @@ export default function Wishlist() {
     const { mutate: clearWishlist, isPending: isClearing } = useClearWishlist();
 
     const { mutateAsync: addToCart, isPending: isAddingAll } = useAddToCart();
-
+    
+    const { t } = useTranslation();
     const handleMoveAllToCart = async () => {
         for (const item of data?.items || []) {
             await addToCart(item.productId);
@@ -44,15 +46,14 @@ export default function Wishlist() {
                                     fontWeight: 700,
                                     color: "text.primary",
                                 }}>
-                                My Wishlist
+                                {t("wishlist.title")}
                             </Typography>
                             <Typography className="font-secondery"
                                 sx={{
                                     fontSize: 14,
                                     color: "text.primary",
                                 }}>
-                                Curated wardrobe essentials and tactile objects saved for your personal
-                                archives.
+                                {t("wishlist.description")}
                             </Typography>
                         </Box>
                         {data?.count > 0 && (
@@ -69,10 +70,10 @@ export default function Wishlist() {
                                         }}
                                     >
                                         <ShoppingBagOutlinedIcon />
-                                        <Typography>Move all to cart</Typography>
+                                        <Typography>{t("wishlist.moveAll")}</Typography>
                                     </IconButton>
                                 </Tooltip>
-                                <Tooltip title="Clear Wishlist">
+                                <Tooltip title={t("wishlist.moveAllTooltip")}>
                                     <IconButton
                                         onClick={() => clearWishlist()}
                                         disabled={isClearing}
@@ -85,9 +86,7 @@ export default function Wishlist() {
                                         }}
                                     >
                                         <DeleteOutlinedIcon />
-                                        <Typography>
-                                            Clear list
-                                        </Typography>
+                                        <Typography>{t("wishlist.clearList")}</Typography>
                                     </IconButton>
                                 </Tooltip>
                             </Box>
