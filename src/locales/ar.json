@@ -362,5 +362,13 @@
     "easyReturns": "إرجاع سهل",
     "encryptedStorage": "تخزين مشفر",
     "support": "الدعم"
+  },
+  "collections": {
+    "loadingError": "حدث خطأ أثناء تحميل المنتجات.",
+    "eyebrow": "مجموعاتنا",
+    "title": "مجموعات {{name}}",
+    "defaultTitle": "المجموعة",
+    "description": "اكتشف المنتجات من هذه المجموعة.",
+    "empty": "لم يتم العثور على منتجات في هذه المجموعة."
   }
 }
