@@ -370,5 +370,20 @@
     "defaultTitle": "المجموعة",
     "description": "اكتشف المنتجات من هذه المجموعة.",
     "empty": "لم يتم العثور على منتجات في هذه المجموعة."
+  },
+  "productDetails": {
+    "loadingError": "فشل تحميل تفاصيل المنتج.",
+    "eyebrow": "تفاصيل المنتج",
+    "price": "السعر",
+    "inStock": "متوفر في المخزون ({{count}})",
+    "outOfStock": "غير متوفر في المخزون",
+    "description": "الوصف",
+    "noDescription": "لا يوجد وصف متاح لهذا المنتج.",
+    "addingToCart": "جارٍ الإضافة إلى السلة...",
+    "addToCart": "أضف إلى السلة",
+    "quality": "منتج عالي الجودة",
+    "delivery": "معلومات التوصيل",
+    "customerReviews": "تقييمات العملاء",
+    "reviewDescription": "شارك تجربتك مع هذا المنتج."
   }
 }
