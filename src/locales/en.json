@@ -355,5 +355,13 @@
     "easyReturns": "Easy Returns",
     "encryptedStorage": "Encrypted Storage",
     "support": "Support"
+  },
+  "collections": {
+    "loadingError": "Something went wrong while loading products.",
+    "eyebrow": "OUR COLLECTION",
+    "title": "{{name}} Collections",
+    "defaultTitle": "Collection",
+    "description": "Explore products from this collection.",
+    "empty": "No products found in this collection."
   }
 }
