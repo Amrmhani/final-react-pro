@@ -378,5 +378,13 @@
     "delivery": "Delivery Information",
     "customerReviews": "Customer Reviews",
     "reviewDescription": "Share your experience with this product."
+  },
+   "wishlist": {
+    "title": "My Wishlist",
+    "description": "Curated wardrobe essentials and tactile objects saved for your personal archives.",
+    "moveAllTooltip": "Move all products to cart",
+    "moveAll": "Move all to cart",
+    "clearTooltip": "Clear Wishlist",
+    "clearList": "Clear list"
   }
 }
