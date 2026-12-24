@@ -407,5 +407,9 @@
       "completed": "Completed",
       "cancelled": "Cancelled"
     }
+  },
+   "profileLayout": {
+    "myProfile": "My Profile",
+    "myOrders": "My Orders"
   }
 }
