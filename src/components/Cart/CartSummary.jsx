@@ -12,9 +12,11 @@ import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function CartSummary({ total }) {
-
+   
+    const { t } = useTranslation();
     return (
         <Paper
             elevation={0}
@@ -47,7 +49,7 @@ export default function CartSummary({ total }) {
                     fontWeight={700}
                     color="text.primary"
                 >
-                    Order Summary
+                    {t("cartSummary.orderSummary")}
                 </Typography>
             </Box>
 
@@ -61,7 +63,7 @@ export default function CartSummary({ total }) {
                 }}
             >
                 <Typography color="text.secondary" fontSize={14}>
-                    Subtotal
+                    {t("cartSummary.subtotal")}
                 </Typography>
 
                 <Typography fontWeight={600} fontSize={14}>
@@ -83,12 +85,12 @@ export default function CartSummary({ total }) {
                     />
 
                     <Typography color="text.secondary" fontSize={14}>
-                        Shipping
+                        {t("cartSummary.shipping")}
                     </Typography>
                 </Box>
 
                 <Typography fontSize={13} color="success.main" fontWeight={600}>
-                    Calculated by store
+                    {t("cartSummary.shippingCalculated")}
                 </Typography>
             </Box>
 
@@ -103,7 +105,7 @@ export default function CartSummary({ total }) {
                 }}
             >
                 <Typography fontWeight={700} fontSize={16}>
-                    Total
+                    {t("cartSummary.total")}
                 </Typography>
 
                 <Typography
@@ -133,7 +135,7 @@ export default function CartSummary({ total }) {
                     },
                 }}
             >
-                Proceed to Checkout
+                {t("cartSummary.proceedToCheckout")}
             </Button>
 
             
