@@ -288,5 +288,16 @@
     "description": "Discover products from your favorite brands.",
     "loadingError": "Failed to load brands.",
     "empty": "No brands available."
+  },
+   "brandDetails": {
+    "loadingError": "Failed to load brand details.",
+    "notFound": "Brand not found.",
+    "eyebrow": "BRAND COLLECTION",
+    "description": "Explore our products from {{brand}}.",
+    "productsCount": "{{count}} Products",
+    "discover": "DISCOVER",
+    "productsTitle": "{{brand}} Products",
+    "productsDescription": "Discover all available products from {{brand}}.",
+    "empty": "No products available for this brand."
   }
 }
