@@ -393,5 +393,26 @@
     "moveAll": "نقل الكل إلى السلة",
     "clearTooltip": "إفراغ قائمة الأمنيات",
     "clearList": "إفراغ القائمة"
+  },
+  "profileOrders": {
+    "loadingError": "فشل تحميل الطلبات.",
+    "title": "طلباتي",
+    "description": "عرض وتتبع طلباتك السابقة",
+    "empty": "لم تقم بإجراء أي طلبات حتى الآن.",
+    "orderId": "رقم الطلب",
+    "amountPaid": "المبلغ المدفوع",
+    "payment": "الدفع",
+    "status": "الحالة",
+    "orderDate": "تاريخ الطلب",
+    "unknown": "غير معروف",
+    "paymentStatus": {
+      "paid": "مدفوع",
+      "unpaid": "غير مدفوع"
+    },
+    "orderStatus": {
+      "pending": "قيد الانتظار",
+      "completed": "مكتمل",
+      "cancelled": "ملغي"
+    }
   }
 }
