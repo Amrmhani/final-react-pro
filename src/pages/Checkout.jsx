@@ -30,16 +30,19 @@ import useCart from "../hooks/useCart";
 import useCheckout from "../hooks/useCheckout";
 import { useAuthstore } from "../store/useAuthStore";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 export default function Checkout() {
     const token = useAuthstore((state) => state.token);
 
     const { data, isPending, isError } = useCart();
 
-    const {mutate: checkout,isPending: isPlacingOrder } = useCheckout();
+    const { mutate: checkout, isPending: isPlacingOrder } = useCheckout();
 
     const [paymentMethod, setPaymentMethod] = useState("Visa");
     const [sameAsShipping, setSameAsShipping] = useState(true);
+
+    const { t } = useTranslation();
 
     const items = data?.items || [];
     const total = Number(data?.cartTotal || 0);
@@ -52,12 +55,12 @@ export default function Checkout() {
                     return;
                 }
 
-                toast.success("Order placed successfully!");
+                toast.success(t("checkout.orderPlaced"));
             },
             onError: (error) => {
                 toast.error(
                     error?.response?.data?.message ||
-                    "Failed to place order"
+                    t("checkout.orderFailed")
                 );
             }
         });
@@ -67,7 +70,7 @@ export default function Checkout() {
         return (
             <Container maxWidth="md" sx={{ py: 8 }}>
                 <Alert severity="warning">
-                    Please login to continue with checkout.
+                    {t("checkout.loginRequired")}
                 </Alert>
 
                 <Button
@@ -76,7 +79,7 @@ export default function Checkout() {
                     variant="contained"
                     sx={{ mt: 2 }}
                 >
-                    Login
+                    {t("checkout.login")}
                 </Button>
             </Container>
         );
@@ -101,7 +104,7 @@ export default function Checkout() {
         return (
             <Container sx={{ py: 5 }}>
                 <Alert severity="error">
-                    Failed to load checkout information.
+                    {t("checkout.loadingError")}
                 </Alert>
             </Container>
         );
@@ -111,7 +114,7 @@ export default function Checkout() {
         return (
             <Container sx={{ py: 6 }}>
                 <Alert severity="info">
-                    Your cart is empty.
+                    {t("checkout.emptyCart")}
                 </Alert>
 
                 <Button
@@ -120,7 +123,7 @@ export default function Checkout() {
                     variant="contained"
                     sx={{ mt: 2 }}
                 >
-                    Continue Shopping
+                    {t("checkout.continueShopping")}
                 </Button>
             </Container>
         );
@@ -128,7 +131,7 @@ export default function Checkout() {
 
     return (
         <Container maxWidth="xl" sx={{ py: { xs: 3, md: 5 } }}>
-            
+
 
             <Box
                 sx={{
@@ -165,11 +168,11 @@ export default function Checkout() {
                                 fontWeight={700}
                                 color="text.secondary"
                             >
-                                DELIVERING TO
+                                {t("checkout.deliveringTo")}
                             </Typography>
 
                             <Typography fontWeight={600}>
-                                Your saved shipping address
+                                {t("checkout.savedAddress")}
                             </Typography>
                         </Box>
                     </Paper>
@@ -188,7 +191,7 @@ export default function Checkout() {
                                 fontWeight={700}
                                 color="text.primary"
                             >
-                                Payment Method
+                                {t("checkout.paymentMethod")}
                             </Typography>
 
                             <Typography
@@ -203,7 +206,7 @@ export default function Checkout() {
                                         mr: 0.5
                                     }}
                                 />
-                                SECURE PAYMENT
+                                {t("checkout.securePayment")}
                             </Typography>
                         </Box>
 
@@ -212,7 +215,7 @@ export default function Checkout() {
                             color="text.secondary"
                             sx={{ mb: 2 }}
                         >
-                            Choose your preferred payment method.
+                            {t("checkout.paymentDescription")}
                         </Typography>
 
                         <FormControl fullWidth>
@@ -262,14 +265,14 @@ export default function Checkout() {
                                                         fontWeight={700}
                                                         fontSize={14}
                                                     >
-                                                        Pay with Visa
+                                                        {t("checkout.visa")}
                                                     </Typography>
 
                                                     <Typography
                                                         fontSize={12}
                                                         color="text.secondary"
                                                     >
-                                                        Pay securely by card.
+                                                        {t("checkout.visaDescription")}
                                                     </Typography>
                                                 </Box>
 
@@ -325,14 +328,14 @@ export default function Checkout() {
                                                         fontWeight={700}
                                                         fontSize={14}
                                                     >
-                                                        Cash on delivery
+                                                        {t("checkout.cash")}
                                                     </Typography>
 
                                                     <Typography
                                                         fontSize={12}
                                                         color="text.secondary"
                                                     >
-                                                        Pay when you receive your order.
+                                                        {t("checkout.cashDescription")}
                                                     </Typography>
                                                 </Box>
 
@@ -364,7 +367,7 @@ export default function Checkout() {
                             fontWeight={700}
                             sx={{ mb: 1 }}
                         >
-                            Billing Address
+                            {t("checkout.billingAddress")}
                         </Typography>
 
                         <FormControlLabel
@@ -381,7 +384,7 @@ export default function Checkout() {
                                     fontWeight={600}
                                     fontSize={14}
                                 >
-                                    Same as shipping address
+                                    {t("checkout.sameAsShipping")}
                                 </Typography>
                             }
                         />
@@ -392,8 +395,8 @@ export default function Checkout() {
                             sx={{ ml: 4 }}
                         >
                             {sameAsShipping
-                                ? "Your shipping address will be used for billing."
-                                : "A different billing address is selected."}
+                                ? t("checkout.shippingAddressUsed")
+                                : t("checkout.differentBillingAddress")}
                         </Typography>
                     </Paper>
 
@@ -418,8 +421,8 @@ export default function Checkout() {
                         }}
                     >
                         {isPlacingOrder
-                            ? "Processing..."
-                            : `Place Order • $${total.toFixed(2)}`}
+                            ? t("checkout.processing")
+                            : `${t("checkout.placeOrder")} • $${total.toFixed(2)}`}
                     </Button>
 
                     <Typography
@@ -428,8 +431,9 @@ export default function Checkout() {
                         color="text.secondary"
                         sx={{ mt: 1.5 }}
                     >
-                        By clicking "Place Order", you agree to our
-                        Terms of Service and Privacy Policy.
+                        {t("checkout.termsAgreement")}{" "}
+                        {t("checkout.termsOfService")}{" "}
+                        {t("checkout.privacyPolicy")}.
                     </Typography>
                 </Box>
 
@@ -453,7 +457,7 @@ export default function Checkout() {
                                 variant="h6"
                                 fontWeight={700}
                             >
-                                Order Summary
+                                {t("checkout.orderSummary")}
                             </Typography>
 
                             <Typography
@@ -466,7 +470,7 @@ export default function Checkout() {
                                     fontWeight: 600
                                 }}
                             >
-                                Edit Cart
+                                {t("checkout.editCart")}
                             </Typography>
                         </Box>
 
@@ -527,7 +531,7 @@ export default function Checkout() {
                                                 fontWeight: 700
                                             }}
                                         >
-                                            {item.count}
+                                            {t("checkout.quantity", { count: item.count })}
                                         </Box>
                                     </Box>
 
@@ -578,7 +582,7 @@ export default function Checkout() {
                             }}
                         >
                             <Typography fontSize={13} color="text.secondary">
-                                Subtotal
+                                {t("checkout.subtotal")}
                             </Typography>
 
                             <Typography fontSize={13} fontWeight={600}>
@@ -594,11 +598,11 @@ export default function Checkout() {
                             }}
                         >
                             <Typography fontSize={13} color="text.secondary">
-                                Shipping
+                                {t("checkout.shipping")}
                             </Typography>
 
                             <Typography fontSize={13} fontWeight={600}>
-                                Calculated by store
+                                {t("checkout.shippingCalculated")}
                             </Typography>
                         </Box>
 
@@ -612,7 +616,7 @@ export default function Checkout() {
                             }}
                         >
                             <Typography fontWeight={700} fontSize={17}>
-                                Total
+                                {t("checkout.total")}
                             </Typography>
 
                             <Box sx={{ textAlign: "right" }}>
@@ -628,7 +632,7 @@ export default function Checkout() {
                                     fontSize={10}
                                     color="text.secondary"
                                 >
-                                    USD
+                                    {t("checkout.currency")}
                                 </Typography>
                             </Box>
                         </Box>
@@ -657,14 +661,14 @@ export default function Checkout() {
 
                             <Box>
                                 <Typography fontWeight={700} fontSize={14}>
-                                    Visa Secure & Protected
+                                    {t("checkout.visaProtected")}
                                 </Typography>
 
                                 <Typography
                                     fontSize={11}
                                     color="text.secondary"
                                 >
-                                    Your payment information is protected.
+                                    {t("checkout.paymentProtected")}
                                 </Typography>
                             </Box>
                         </Box>
@@ -684,7 +688,7 @@ export default function Checkout() {
                                         mr: 0.5
                                     }}
                                 />
-                                Buyer Protection
+                                {t("checkout.buyerProtection")}
                             </Typography>
 
                             <Typography fontSize={11} color="text.secondary">
@@ -695,7 +699,7 @@ export default function Checkout() {
                                         mr: 0.5
                                     }}
                                 />
-                                Easy Returns
+                                {t("checkout.easyReturns")}
                             </Typography>
 
                             <Typography fontSize={11} color="text.secondary">
@@ -706,7 +710,7 @@ export default function Checkout() {
                                         mr: 0.5
                                     }}
                                 />
-                                Encrypted Storage
+                                {t("checkout.encryptedStorage")}
                             </Typography>
 
                             <Typography fontSize={11} color="text.secondary">
@@ -717,7 +721,7 @@ export default function Checkout() {
                                         mr: 0.5
                                     }}
                                 />
-                                Support
+                                {t("checkout.support")}
                             </Typography>
                         </Box>
                     </Paper>
