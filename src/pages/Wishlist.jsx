@@ -8,6 +8,7 @@ import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import useAddToCart from "../hooks/useAddToCart";
 import { useTranslation } from 'react-i18next';
+import { toast } from 'react-toastify';
 
 export default function Wishlist() {
     const { data, isLoading, isError } = useWishlist();
@@ -25,7 +26,7 @@ export default function Wishlist() {
     }
 
     if (isError) {
-        <Alert>{t("wishlist.loadingError")}</Alert>
+        return <Alert>{t("wishlist.loadingError")}</Alert>
     }
     if (!data?.items?.length) {
         return (
@@ -43,8 +44,11 @@ export default function Wishlist() {
     };
 
     const handeleRemove = (productId) => {
-        removeWishlist(productId);
-    }
+        removeWishlist(productId, {
+            onSuccess: () => toast.success("Product removed from wishlist"),
+            onError: () => toast.error("Failed to remove product"),
+        });
+    };
     return (
         <Box sx={{ width: "100%" }}>
             <Container maxWidth="xl" sx={{ py: 5 }}>
@@ -92,7 +96,12 @@ export default function Wishlist() {
                                 </Tooltip>
                                 <Tooltip title={t("wishlist.moveAllTooltip")}>
                                     <IconButton
-                                        onClick={() => clearWishlist()}
+                                        onClick={() => {
+                                            clearWishlist(undefined, {
+                                                onSuccess: () => toast.success("Wishlist cleared successfully"),
+                                                onError: () => toast.error("Failed to clear wishlist"),
+                                            });
+                                        }}
                                         disabled={isClearing}
                                         sx={{
                                             p: 1.2,
