@@ -36,7 +36,7 @@ export default function SendCode() {
         try {
             const response = await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/SendCode', data)
             sessionStorage.setItem("resetEmail", data.email);
-            toast.successtoast.success(t("sendCode.success.codeSent"));
+            toast.success(t("sendCode.success.codeSent"));
             navigate('/reset-password');
         } catch (err) {
             setServerError(
