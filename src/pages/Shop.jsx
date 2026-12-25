@@ -77,7 +77,7 @@ export default function Shop() {
     }
 
     if (isError) {
-        return <Alert severity="error">Failed to load products</Alert>;
+        return <Alert severity="error">{t("shop.loadError")}</Alert>;
     }
 
     return (
@@ -286,14 +286,15 @@ export default function Shop() {
                     <Box
                         sx={{
                             display: "grid",
-                            gridTemplateColumns: {
-                                xs: "1fr",
-                                sm: "repeat(2, minmax(0, 1fr))",
-                                lg: "repeat(3, minmax(0, 1fr))",
-                            },
+                            gridTemplateColumns:
+                                viewMode === "grid"
+                                    ? {
+                                        xs: "1fr",
+                                        sm: "repeat(2, minmax(0, 1fr))",
+                                        lg: "repeat(3, minmax(0, 1fr))",
+                                    }
+                                    : "1fr",
                             gap: 3,
-                            width: "100%",
-                            minWidth: 0,
                         }}
                     >
                         {data?.data?.map((product) => (
