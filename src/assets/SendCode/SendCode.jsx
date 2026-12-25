@@ -13,18 +13,15 @@ import { useLanguageStore } from '../../store/languageStore';
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import { useThemeStore } from "../../store/themeStore";
-import { useTheme } from "@mui/material";
 
 
 
 export default function SendCode() {
-    const theme = useTheme();
     const toggleMode = useThemeStore((state) => state.toggleMode);
     const mode = useThemeStore((state) => state.mode);
 
     const navigate = useNavigate();
     const [serverError, setServerError] = useState(null);
-    const [succes, setsucces] = useState(false);
     const { t } = useTranslation();
     const language = useLanguageStore((state) => state.language);
     const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
@@ -34,16 +31,16 @@ export default function SendCode() {
         resolver: yupResolver(sendCodeSchema), mode: "onBlur"
     })
     const onSubmit = async (data) => {
-        console.log(data);
         setServerError(null);
         try {
             const response = await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/SendCode', data)
-            setsucces(true);
             sessionStorage.setItem("resetEmail", data.email);
             navigate('/reset-password');
         } catch (err) {
-            console.log(err.response);
-            setServerError(t("sendCode.errors.sendingFailed"));
+            setServerError(
+                err.response?.data?.message ||
+                t("sendCode.errors.sendingFailed")
+            );
         }
     }
 
@@ -113,7 +110,7 @@ export default function SendCode() {
                                 width: "100%",
                             }}
                         >
-                             <Tooltip title={mode === "light" ? "Dark mode" : "Light mode"}>
+                            <Tooltip title={mode === "light" ? "Dark mode" : "Light mode"}>
                                 <IconButton
                                     onClick={toggleMode}
                                     color="inherit"
@@ -196,7 +193,7 @@ export default function SendCode() {
                         </Box>
                         {serverError && (
                             <Alert severity="error" sx={{ mb: 2 }}>
-                                {t("sendCode.errors.sendingFailed")}
+                                {serverError}
                             </Alert>
                         )}
                         <Box
