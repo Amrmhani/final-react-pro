@@ -37,6 +37,23 @@ export default function Cart() {
     return <Alert severity="error">{t("cart.loadingError")}</Alert>
   }
 
+  if (!data?.items?.length) {
+    return (
+      <Container maxWidth="md" sx={{ py: 8 }}>
+        <Alert severity="info" sx={{ mb: 3 }}>
+          {t("cart.emptyCart")}
+        </Alert>
+
+        <Button
+          component={Link}
+          to="/shop"
+          variant="contained"
+        >
+          {t("cart.continueShopping")}
+        </Button>
+      </Container>
+    );
+  }
   return (
     <Container maxWidth="xl" sx={{ py: 5 }}>
 
