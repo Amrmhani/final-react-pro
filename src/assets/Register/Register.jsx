@@ -18,6 +18,7 @@ import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import { useThemeStore } from "../../store/themeStore";
 import { useTheme } from "@mui/material";
+import { toast } from "react-toastify";
 
 export default function Register() {
     const theme = useTheme();
@@ -27,7 +28,6 @@ export default function Register() {
 
     const navigate = useNavigate();
     const [serverError, setServerError] = useState(null);
-    const [succes, setucces] = useState(false);
     const { t } = useTranslation();
     const language = useLanguageStore((state) => state.language);
     const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
@@ -36,14 +36,15 @@ export default function Register() {
         resolver: yupResolver(registerSchema), mode: "onBlur"
     })
     const onSubmit = async (data) => {
-        console.log(data);
         try {
             const response = await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/Register', data)
-            setucces(true);
+            toast.success(t("register.success"));
             navigate('/login');
         } catch (err) {
-            console.log(err.response);
-            setServerError(t("register.errors.registrationFailed"));
+            setServerError(
+                err.response?.data?.message ||
+                t("register.errors.registrationFailed")
+            );
         }
     }
 
@@ -284,7 +285,7 @@ export default function Register() {
                                 lineHeight: 1.6,
                             }}>{t("register.haveAccount")}{" "}
                                 <RouterLink to="/login" >
-                                    <Typography sx={{color:"text.links"}}>
+                                    <Typography sx={{ color: "text.links" }}>
                                         {t("register.signIn")}
                                     </Typography>
                                 </RouterLink>
