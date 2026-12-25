@@ -1,4 +1,4 @@
-import { Box, Container, IconButton, Tooltip, Typography } from '@mui/material'
+import { Alert, Box, CircularProgress, Container, IconButton, Tooltip, Typography } from '@mui/material'
 import React from 'react'
 import useWishlist from '../hooks/useWishlist';
 import useRemoveWishlist from '../hooks/useRemoveWishlist';
@@ -17,8 +17,25 @@ export default function Wishlist() {
     const { mutate: clearWishlist, isPending: isClearing } = useClearWishlist();
 
     const { mutateAsync: addToCart, isPending: isAddingAll } = useAddToCart();
-    
+
     const { t } = useTranslation();
+
+    if (isLoading) {
+        return <CircularProgress />
+    }
+
+    if (isError) {
+        <Alert>{t("wishlist.loadingError")}</Alert>
+    }
+    if (!data?.items?.length) {
+        return (
+            <Container maxWidth="md" sx={{ py: 8 }}>
+                <Alert severity="info" sx={{ mb: 3 }}>
+                    {t("wishlist.emptyWishlist")}
+                </Alert>
+            </Container>
+        );
+    }
     const handleMoveAllToCart = async () => {
         for (const item of data?.items || []) {
             await addToCart(item.productId);
