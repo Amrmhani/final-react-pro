@@ -190,6 +190,9 @@
     "errors": {
       "sendingFailed": "فشل إرسال رمز التحقق"
     },
+    "success": {
+      "codeSent": "تم إرسال رمز التحقق بنجاح. يرجى تفقد بريدك الإلكتروني."
+    },
     "sidePanel": {
       "authentication": "المصادقة",
       "hardwareEncrypted": "تشفير عتادي 256 بت",
@@ -300,7 +303,7 @@
     "productsDescription": "اكتشف جميع المنتجات المتاحة من {{brand}}.",
     "empty": "لا توجد منتجات متاحة لهذه العلامة التجارية."
   },
-   "cart": {
+  "cart": {
     "loginMessage": "يرجى تسجيل الدخول لعرض سلة التسوق",
     "login": "تسجيل الدخول",
     "loadingError": "فشل تحميل منتجات السلة",
@@ -316,30 +319,25 @@
     "clearCart": "إفراغ السلة",
     "clearing": "جارٍ إفراغ السلة..."
   },
-   "checkout": {
+  "checkout": {
     "loginRequired": "يرجى تسجيل الدخول للمتابعة وإتمام عملية الشراء.",
     "login": "تسجيل الدخول",
     "loadingError": "فشل تحميل معلومات إتمام الشراء.",
     "emptyCart": "سلة التسوق فارغة.",
     "continueShopping": "متابعة التسوق",
-
     "deliveringTo": "التوصيل إلى",
     "savedAddress": "عنوان الشحن المحفوظ لديك",
-
     "paymentMethod": "طريقة الدفع",
     "securePayment": "دفع آمن",
     "paymentDescription": "اختر طريقة الدفع المفضلة لديك.",
-
     "visa": "الدفع باستخدام Visa",
     "visaDescription": "ادفع بأمان باستخدام البطاقة.",
     "cash": "الدفع عند الاستلام",
     "cashDescription": "ادفع عند استلام طلبك.",
-
     "billingAddress": "عنوان الفوترة",
     "sameAsShipping": "نفس عنوان الشحن",
     "shippingAddressUsed": "سيتم استخدام عنوان الشحن الخاص بك للفوترة.",
     "differentBillingAddress": "تم اختيار عنوان فوترة مختلف.",
-
     "processing": "جارٍ معالجة الطلب...",
     "placeOrder": "تأكيد الطلب",
     "orderPlaced": "تم تأكيد الطلب بنجاح!",
@@ -347,7 +345,6 @@
     "termsAgreement": "بالضغط على \"تأكيد الطلب\"، فإنك توافق على",
     "termsOfService": "شروط الخدمة",
     "privacyPolicy": "سياسة الخصوصية",
-
     "orderSummary": "ملخص الطلب",
     "editCart": "تعديل السلة",
     "quantity": "الكمية",
@@ -356,7 +353,6 @@
     "shippingCalculated": "يتم تحديده من قبل المتجر",
     "total": "الإجمالي",
     "currency": "دولار أمريكي",
-
     "visaProtected": "دفع Visa آمن ومحمي",
     "paymentProtected": "معلومات الدفع الخاصة بك محمية.",
     "buyerProtection": "حماية المشتري",
@@ -422,7 +418,7 @@
     "myProfile": "ملفي الشخصي",
     "myOrders": "طلباتي"
   },
-   "cartSummary": {
+  "cartSummary": {
     "orderSummary": "ملخص الطلب",
     "subtotal": "المجموع الفرعي",
     "shipping": "الشحن",

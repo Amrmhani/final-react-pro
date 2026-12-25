@@ -190,6 +190,9 @@
     "errors": {
       "sendingFailed": "Sending Code Failed"
     },
+    "success": {
+      "codeSent": "Verification code sent successfully. Please check your email."
+    },
     "sidePanel": {
       "authentication": "AUTHENTICATION",
       "hardwareEncrypted": "256-BIT Hardware Encrypted",
