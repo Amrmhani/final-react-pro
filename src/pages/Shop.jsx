@@ -315,20 +315,23 @@ export default function Shop() {
                     }}
                 >
                     <Pagination
-                        count={Math.ceil(
-                            (data?.totalCount ?? 0) / limit
-                        )}
+                        count={Math.ceil((data?.totalCount ?? 0) / limit)}
                         page={page}
                         onChange={(event, value) => {
                             const params = new URLSearchParams(searchParams);
-
                             params.set("page", String(value));
-
                             setSearchParams(params);
                         }}
+                        siblingCount={0}
+                        boundaryCount={1}
                         color="primary"
                         shape="rounded"
-                        size="large"
+                        size="small"
+                        sx={{
+                            "& .MuiPagination-ul": {
+                                flexWrap: "nowrap",
+                            },
+                        }}
                     />
                 </Box>
 
