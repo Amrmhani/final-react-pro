@@ -311,6 +311,7 @@
     "unitPrice": "UNIT PRICE",
     "quantity": "QUANTITY",
     "total": "TOTAL",
+    "emptyCart": "Your shopping cart is empty.",
     "continueShopping": "Continue Shopping",
     "clearCart": "Clear Cart",
     "clearing": "Clearing..."

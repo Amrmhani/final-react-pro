@@ -311,6 +311,7 @@
     "unitPrice": "سعر القطعة",
     "quantity": "الكمية",
     "total": "الإجمالي",
+    "emptyCart": "سلة التسوق فارغة.",
     "continueShopping": "متابعة التسوق",
     "clearCart": "إفراغ السلة",
     "clearing": "جارٍ إفراغ السلة..."
