@@ -13,6 +13,7 @@ import { useLanguageStore } from '../../store/languageStore';
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import { useThemeStore } from "../../store/themeStore";
+import { toast } from 'react-toastify';
 
 
 
@@ -35,6 +36,7 @@ export default function SendCode() {
         try {
             const response = await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/SendCode', data)
             sessionStorage.setItem("resetEmail", data.email);
+            toast.successtoast.success(t("sendCode.success.codeSent"));
             navigate('/reset-password');
         } catch (err) {
             setServerError(
