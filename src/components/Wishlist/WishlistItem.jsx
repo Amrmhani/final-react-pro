@@ -83,9 +83,8 @@ export default function WishlistItem({ item, onRemove, isRemoving }) {
             <CardContent sx={{ p: 2 }}>
                 <Typography
                     variant="subtitle1"
-                    fontWeight={700}
                     noWrap
-                    sx={{ mb: 1, color: "text.tertiary" }}
+                    sx={{ mb: 1, color: "text.tertiary" , fontWeight:700 }}
                 >
                     {item.name}
                 </Typography>
@@ -100,7 +99,7 @@ export default function WishlistItem({ item, onRemove, isRemoving }) {
                 >
                     <Typography
                         variant="h6"
-                        sx={{ color: "text.tertiary", fontWeight: "700px" }}
+                        sx={{ color: "text.tertiary", fontWeight:700 }}
 
                     >
                         {item.finalPrice}
@@ -143,16 +142,21 @@ export default function WishlistItem({ item, onRemove, isRemoving }) {
                 fullWidth
                 onClick={() => addToCart(item.productId)}
                 endIcon={<ShoppingBagOutlinedIcon />}
+                disabled={isPending || !item.inStock}
                 sx={{
                     borderRadius: 0,
                     py: 1.5,
                     fontWeight: 600,
                     textTransform: "none",
                     boxShadow: "none",
-                    color:"text.accent"
+                    color: "text.accent"
                 }}
             >
-                {isPending ? "Adding..." : "Move to Cart"}
+                {!item.inStock
+                    ? "Out of Stock"
+                    : isPending
+                        ? "Adding..."
+                        : "Move to Cart"}
             </CustomButton>
         </Card>
     );
