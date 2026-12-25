@@ -381,6 +381,8 @@
     "reviewDescription": "Share your experience with this product."
   },
   "wishlist": {
+    "loadingError": "Failed to load your wishlist. Please try again.",
+    "emptyWishlist": "Your wishlist is empty.",
     "title": "My Wishlist",
     "description": "Curated wardrobe essentials and tactile objects saved for your personal archives.",
     "moveAllTooltip": "Move all products to cart",
