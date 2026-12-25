@@ -14,6 +14,7 @@ import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import { useThemeStore } from "../../store/themeStore";
 import { useTheme } from "@mui/material";
+import { toast } from "react-toastify";
 
 export default function ResetPassword() {
   const theme = useTheme();
@@ -48,11 +49,14 @@ export default function ResetPassword() {
       );
 
       sessionStorage.removeItem("resetEmail");
+      toast.success(t("resetPassword.success.passwordReset"));
       navigate("/login");
 
     } catch (err) {
-      console.log(err.response);
-      setServerError(t("resetPassword.errors.resetFailed"));
+      setServerError(
+        err.response?.data?.message ||
+        t("resetPassword.errors.resetFailed")
+      );
     }
   };
 
@@ -81,8 +85,10 @@ export default function ResetPassword() {
       setResendMessage(t("resetPassword.success.codeSent"));
 
     } catch (err) {
-      console.log(err.response);
-      setResendError(t("resetPassword.errors.resendFailed"));
+      setResendError(
+        err.response?.data?.message ||
+        t("resetPassword.errors.resendFailed")
+      );
     } finally {
       setResendLoading(false);
     }
@@ -246,7 +252,7 @@ export default function ResetPassword() {
                     whiteSpace: "nowrap",
                     height: 56,
                     textTransform: "none",
-                    color:"text.links"
+                    color: "text.links"
                   }}
                 >
                   {resendLoading
