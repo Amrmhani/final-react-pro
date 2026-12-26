@@ -5,9 +5,10 @@ import SecondaryButton from "../../components/UI/Button/SecondaryButton";
 import heroPicture from "../../assets/Pictures/heroSectionPicture.jpg";
 import checkHome from "../../assets/Icons/checkhome.png"
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 export default function () {
     const { t } = useTranslation();
-
+    const navigate = useNavigate();
     return (
 
         <Box sx={{
@@ -72,7 +73,7 @@ export default function () {
                         </Typography>
                         <Box sx={{ flexDirection: "row", display: "flex", alignItems: "center", gap: 4, mt: 10 }}>
                             <CustomButton
-                                onClick={() => console.log("Shop Now")}
+                                onClick={() => navigate ('/shop') }
                                 sx={{
                                     backgroundColor:"background.surface",
                                     color:"text.accent",
@@ -86,6 +87,7 @@ export default function () {
                                 {t("home.hero.shopNow")}
                             </CustomButton>
                             <SecondaryButton
+                            onClick = {()=> navigate('/allCategories') }
                                 sx={{
                                     width: 160,
                                     height: 48,
